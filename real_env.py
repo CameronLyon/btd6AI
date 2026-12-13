@@ -1,0 +1,1229 @@
+"""The real BTD6 environment: drives the game through the screen, keyboard and mouse."""
+import logging
+import math
+import os
+import time
+
+import cv2
+
+from . import actions
+from . import prices as price_table
+from . import trackscan
+from .envbase import BaseEnv, GameStateError
+from .game_io import Game
+
+log = logging.getLogger("env")
+
+TAKE_AIM_SECS = 15.0     # how long Desperado's Take Aim buff lasts on the tower it was aimed at
+
+
+class RealEnv(BaseEnv):
+    def __init__(self, cfg, knowledge, rng, stop_check=None, calib_dir="calibration"):
+        super().__init__(cfg, knowledge, rng)
+        if (cfg.get("upgrade_prices") or {}).get("table", True):
+            self.model.enable_price_table()
+        self.model.limit_place_fails = bool(cfg.get("place_fail_cap", True))
+        self.game = Game(cfg, calib_dir, stop_check)
+        self.tm = cfg["timing"]
+        self.start_money = cfg["game"]["start_money"]
+        self._ff = False   # is fast-forward on? The button looks identical at 1x and 3x, so we track it ourselves
+        # first game of this run: the game on screen may be a leftover (see _reset_game) - except when the campaign
+        # has just launched it from the menu and checked the start money itself
+        self._unverified = not cfg["game"].get("fresh_launch", False)
+        self._aim_pending = {}      # slot -> failed tries: Dartlings whose aim is not locked yet (retried before each round)
+        self._aim_mortar = set()    # slots in _aim_pending that hold a Mortar (its target is SET with a click, not locked with Tab)
+        self._heat = None           # where the bloons really travel (trackscan.TrackHeat), learned while rounds run
+        self._heat_prev = None      # (frame, time) of the previous look
+        self._heat_saved = 0.0
+        self._heat_err = False
+
+    # ---- new game ------------------------------------------------------------------------
+    def _reset_game(self):
+        g = self.game
+        g.focus()
+        if not self.cfg["game"].get("ff_persists", False):
+            self._ff = False
+        self._cont_started = False                       # Apopalypse: has Play been pressed in this game yet?
+        self._aim_pending = {}
+        self._aim_mortar = set()
+        self._valid_pts = None          # the sweep may have just been rewritten; reload its cells on the next placement
+        self._heat_prev = None
+        self._pops_unreachable = {}
+        self._cont_hud = int(self.cfg["game"].get("first_round", 1))    # the round the HUD showed last
+        tried_menu = False
+        for attempt in range(5):
+            # first look: allow up to 30 s so a round that is still running (3x speed) can finish
+            st = g.wait_state(("idle", "defeat", "victory", "paused"), timeout=30 if attempt == 0 else 10)
+            if st == "paused":
+                log.info("pause menu is open - clicking Continue")
+                g.dismiss_pause()
+                continue
+            if st in ("defeat", "victory"):
+                log.info("on the %s screen - starting a new game", st)
+                g.end_screen_reset(st)
+                continue
+            if st == "idle":
+                money = g.read_money()
+                if self._unverified:
+                    # Money alone can't tell a fresh game from a leftover one (a game stopped mid-way happened to hold
+                    # ~$650), and a leftover game may also still be fast-forwarded - our Space press would then switch
+                    # it OFF. So the first game of every run is always a clean restart.
+                    self._unverified = False
+                    log.info("bot just started (money %s) - restarting the game so round, towers and speed are known", money)
+                    try:
+                        g.restart_game()
+                    except GameStateError as e:
+                        log.warning("restart did not go through: %s", e)
+                    continue
+                if abs(money - self.start_money) <= 0.1 * self.start_money:
+                    lives = g.read_lives(default=self.cfg["game"]["start_lives"])
+                    self._remember_hud(money, lives)
+                    return money, lives
+                log.warning("Play button visible but money is %s (expected ~%s) - a game is already in progress",
+                            money, self.start_money)
+                try:
+                    g.restart_game()
+                except GameStateError as e:
+                    log.warning("restart did not go through: %s", e)
+                continue
+            if g.try_recover():
+                continue
+            if not tried_menu and self.cfg["reset"].get("from_menu"):
+                # Unknown screen: maybe a restart dropped us on the main menu. Try Play -> map -> difficulty -> mode.
+                tried_menu = True
+                log.warning("unknown screen - trying the main-menu -> new game clicks")
+                try:
+                    g.menu_reset()
+                except GameStateError as e:
+                    log.warning("menu clicks did not get us into a game: %s", e)
+                continue
+            break
+        raise GameStateError("could not get BTD6 into a fresh game at round 1. Put the game on the map screen "
+                             "(Play button visible) or on the Defeat screen and start again.")
+
+    # ---- buying / upgrading --------------------------------------------------------------
+    def _money_after(self, before):
+        """Read the money right after a buy/upgrade click. When a purchase can't be afforded the counter
+        flashes red for about a second and the OCR returns junk (seen as 2201), so ignore readings that are
+        impossibly high and, if nothing sensible is readable, wait out the flash and look again."""
+        g = self.game
+        self.income_jump = False
+        overs = []
+        for i in range(3):
+            try:
+                val = g.read_money(ceiling=before + 300)
+                g.dump_money(str(val))
+                return val
+            except GameStateError as e:
+                overs.append(getattr(e, "over", None))
+                if i == 2:
+                    # Seen live (round 54, $946 -> $4,676 within two seconds): late-game rounds pay out thousands almost at
+                    # once, so a real balance sat above the +300 ceiling for every read and the stage declared the game lost.
+                    # The red flash of a refused purchase lasts about a second, so a value that was read stably on all three
+                    # looks (over 2 s) and never went down is real money, not junk.
+                    vals = [o[0] for o in overs if o and o[1] >= 2]
+                    if len(vals) == 3 and vals[0] <= vals[1] <= vals[2] and vals[2] <= before + 100000:
+                        log.warning("money went from %s to %s within a purchase and stayed there for three reads - "
+                                    "taking it as income, not junk", before, vals[2])
+                        self.income_jump = True
+                        return vals[2]
+                    raise
+                g.sleep(0.7)
+
+    # ---- selecting a tower ------------------------------------------------------------------
+    # A tower is drawn about 45 px ABOVE its slot point, and the hit area is around the body. Towers stacked close together
+    # (three Desperados 88 px apart in one column) can leave the bottom one's slot point on bare ground just under it, so a
+    # click there selects nothing - one Desperado ate 23 upgrade attempts that way. So when the slot point misses, click up the
+    # tower body, and remember the spot that worked.
+    BODY_PX = 42                        # where a tower's body is centred, above its slot point
+    CLICK_DYS = (0, -22, -42, -60)      # spots tried, in order (the remembered one first)
+
+    def _tower_on(self, slot):
+        for tw in self.model.towers:
+            if tw.slot == slot:
+                return tw
+        return None
+
+    def _click_key(self, slot):
+        tw = self._tower_on(slot)
+        return "%s|%d" % (self.model.name(tw.t) if tw else "?", slot)
+
+    def _click_spots(self, slot):
+        """[(dy, x, y)] to try on `slot`: the remembered spot first, the slot point, then up the body. A spot above the slot
+        point is only used if it is clearly nearer this tower's body than any other tower's body (never select a neighbour)."""
+        x, y = self._point(slot)
+        others = [self._point(o.slot) for o in self.model.towers if o.slot != slot]
+        hero = getattr(self, "hero_slot", None)
+        if hero is not None and hero != slot:
+            others.append(self._point(hero))
+        known = self.k.click_dy.get(self._click_key(slot))
+        order = ([known] if known is not None else []) + [d for d in self.CLICK_DYS if d != known]
+        spots = []
+        for dy in order:
+            cx, cy = x, y + dy
+            if dy != 0:
+                own = abs(dy + self.BODY_PX)
+                if any(math.hypot(cx - ox, cy - (oy - self.BODY_PX)) < own + 14 for ox, oy in others):
+                    continue
+            spots.append((dy, cx, cy))
+        return spots
+
+    def _select_tower(self, slot, wait=0.8):
+        """Click the tower on `slot` until its info panel opens. Returns the panel side ('left'/'right') or None when no spot
+        selected anything. The first spot that works is remembered for this tower type on this slot."""
+        g = self.game
+        spots = self._click_spots(slot)
+        for i, (dy, cx, cy) in enumerate(spots):
+            with actions.doing("select tower"):
+                g.click(cx, cy)
+            side = g.wait_panel(wait)
+            if side:
+                key = self._click_key(slot)
+                if dy != 0 and self.k.click_dy.get(key) != dy:
+                    self.k.click_dy[key] = dy
+                    log.info("slot %d: the slot point selects nothing, but a click %d px higher does - remembered", slot, -dy)
+                elif dy == 0 and key in self.k.click_dy:
+                    del self.k.click_dy[key]          # the plain point works after all (the tower changed?)
+                return side
+            if i < len(spots) - 1:
+                g.clear_placement()
+        self._select_fail_picture(slot, spots)
+        return None
+
+    def _select_fail_picture(self, slot, spots):
+        """Keep a picture (the spots tried are circled) of the first few towers that could not be selected."""
+        try:
+            seen = self.__dict__.setdefault("_select_fail_pics", {})
+            if seen.get(slot, 0) >= 1 or len(seen) >= 8:
+                return
+            seen[slot] = seen.get(slot, 0) + 1
+            img = self.game.frame().copy()
+            for _, cx, cy in spots:
+                cv2.circle(img, (int(cx), int(cy)), 10, (0, 0, 255), 2)
+            os.makedirs("debug", exist_ok=True)
+            cv2.imwrite(os.path.join("debug", "select_fail_slot%d.png" % slot), img)
+        except Exception:
+            pass
+
+    def _retarget(self, t):
+        """Select each tower of type t and press Tab once: that cycles its targeting (First -> Last -> Close -> Strong ...).
+        Returns how many towers it was pressed on."""
+        g = self.game
+        done = 0
+        for tw in [w for w in self.model.towers if w.t == t]:
+            try:
+                g.clear_placement()
+                g.ensure_closed()
+                if self._select_tower(tw.slot, wait=0.8):
+                    with actions.doing("targeting"):
+                        g.key("tab")
+                    g.sleep(0.25)
+                    done += 1
+            finally:
+                g.deselect()
+        if not getattr(self, "_retarget_logged", False) and done:
+            self._retarget_logged = True
+            log.info("targeting: pressed Tab on %d %s tower(s) (first switch of this run)", done, self.model.name(t))
+        return done
+
+    def _read_pops(self, slot):
+        g = self.game
+        g.clear_placement()
+        g.ensure_closed()
+        dead = self.__dict__.setdefault("_pops_unreachable", {})
+        if self.rounds_done - dead.get(slot, -99) < 10:
+            return None                                       # no spot selected it a moment ago: do not waste 3 s again
+        if not self._select_tower(slot, wait=0.6):
+            dead[slot] = self.rounds_done
+            return None
+        g.sleep(0.45)
+        dbg = None
+        if getattr(self, "_debug_pops", 0) > 0:          # keep screenshots of the first few readings for checking
+            self._debug_pops -= 1
+            dbg = "debug"
+            try:
+                os.makedirs(dbg, exist_ok=True)
+                cv2.imwrite(os.path.join(dbg, "pops_screen_%d.png" % self._debug_pops), g.frame())
+            except Exception:
+                pass
+        try:
+            return g.read_pops(debug_dir=dbg)
+        finally:
+            g.deselect()
+
+    def _review_pops(self):
+        """Defeat screen -> 'Review Map' (towers visible again) -> read every tower's pop counter -> back to the
+        Defeat screen so the normal restart clicks still work."""
+        g = self.game
+        rv = (self.cfg.get("pops") or {}).get("review")
+        if not rv:
+            return
+        g.sleep(self.tm["after_end_wait"])                   # let the defeat panel finish popping in
+        if g.state() != "defeat":
+            log.warning("expected the Defeat screen before the final pop check, saw %r - skipping it", g.state())
+            return
+        first = not getattr(self, "_review_seen", False)
+        if first:
+            self._review_seen = True
+            self._debug_pops = 2
+        shots = [("before", g.frame())]
+        for pt in [rv["open"]] + ([rv["open_alt"]] if rv.get("open_alt") else []):
+            with actions.doing("review map"):
+                g.click_checked(*pt)
+            g.sleep(rv.get("wait", 2.0))
+            if g.state() != "defeat":       # the map view is up (the Review Map button moves with the layout)
+                break
+            shots.append(("after_click_%d_%d" % tuple(pt), g.frame()))
+        else:
+            log.warning("Review Map did not open - skipping the final pop check")
+            # Keep what the Defeat screen looked like (first 4 misses only) so the button positions can be checked.
+            n = getattr(self, "_review_miss_snaps", 0)
+            if n < 4:
+                self._review_miss_snaps = n + 1
+                try:
+                    os.makedirs("debug", exist_ok=True)
+                    for tag, fr in shots:
+                        if fr is not None:
+                            cv2.imwrite(os.path.join("debug", "review_miss_%d_%s.png" % (n, tag)), fr)
+                    log.info("saved the Defeat screen to debug/review_miss_%d_*.png", n)
+                except Exception:
+                    pass
+            return
+        if first:
+            try:
+                os.makedirs("debug", exist_ok=True)
+                cv2.imwrite(os.path.join("debug", "review_open.png"), g.frame())
+            except Exception:
+                pass
+        try:
+            self.sample_pops()
+        finally:
+            self._click_review_continue(rv)
+
+    def _click_review_continue(self, rv):
+        g = self.game
+        pt = g.review_continue_at()
+        if pt is None:
+            pt = (int(rv["back"][0]), int(rv["back"][1]))
+        log.info("review map: clicking Continue at (%s, %s)", pt[0], pt[1])
+        with actions.doing("continue"):
+            g.click(pt[0], pt[1])
+        g.sleep(rv.get("wait", 2.0))
+        if g.wait_state(("defeat",), timeout=8) == "defeat":
+            return
+        log.warning("did not land back on the Defeat screen after Review Map - clicking Continue again")
+        again = g.review_continue_at() or pt
+        with actions.doing("continue"):
+            g.click(again[0], again[1])
+        g.sleep(2.0)
+        if g.wait_state(("defeat",), timeout=6) != "defeat":
+            raise GameStateError("could not get back to the Defeat screen after the Review Map pop check")
+
+    def _remember_hud(self, money, lives):
+        """Remember the numbers on the game's own counters, for the panel."""
+        self.hud_money = int(money)
+        self.hud_lives = int(lives)
+        try:
+            pair = self.game.read_round_range()
+        except GameStateError:
+            pair = None
+        if pair:
+            self.hud_round, self.hud_last = int(pair[0]), int(pair[1])
+
+    def _publish_hud(self, force=False):
+        """Read cash, lives and the round, and send them to the panel. A bad read keeps the previous number."""
+        g = self.game
+        hud = g.peek_hud()
+        money, lives, rnd = hud.get("money"), hud.get("lives"), hud.get("round")
+        if money is not None and 0 <= int(money) <= 500000:
+            self.hud_money = int(money)
+        if lives is not None and 0 <= int(lives) <= 500:
+            self.hud_lives = int(lives)
+        if rnd is not None:
+            rnd = int(rnd)
+            first = int(self.cfg["game"].get("first_round", 1))
+            last = int(self.cfg["game"].get("last_round", rnd))
+            prev = getattr(self, "hud_round", None)
+            if first - 1 <= rnd <= last + 1 and (prev is None or rnd <= prev + 8):
+                self.hud_round = rnd
+        feed = getattr(self, "feed", None)
+        if feed is not None:
+            feed.note_hud(self, force=force)
+
+    def _place(self, t, slot):
+        self._place_tag = "%s_slot%d" % (self.cfg["towers"][t]["name"], slot) if self.cfg["towers"][t].get("big") else None
+        tcfg = self.cfg["towers"][t]
+        if tcfg.get("water"):
+            near = "water"
+        elif tcfg.get("amphibious"):
+            near = "both"
+        else:
+            near = "land"
+        with actions.doing("place " + str(tcfg.get("name") or "tower").replace("_", " ")):
+            ok, after = self._place_key(tcfg["hotkey"], slot, self.model.place_cost(t), near=near)
+        self._place_tag = None
+        if not ok:
+            after = self._bank_after_refusal(after)
+        tcfg = self.cfg["towers"][t]
+        if ok and (tcfg.get("aim") or tcfg.get("target_point")):
+            mortar = bool(tcfg.get("target_point"))
+            if mortar:
+                self._aim_mortar.add(slot)
+            if not self._lock_aim(slot, mortar):
+                self._aim_pending[slot] = 0          # not locked: try again before the next round
+        return ok, after
+
+    def _bank_after_refusal(self, after):
+        """A placement was refused: look at the bank once more after a moment, so the next try is planned on what the counter
+        shows now (a read taken in the red flash or right after another purchase can be behind). Logs when it differs."""
+        try:
+            self.game.sleep(0.6)
+            later = self._money_after(after)
+        except Exception:
+            return after
+        if abs(later - after) > 5:
+            log.info("bank re-read after a refused placement: $%d (it read $%d a moment before)", later, after)
+            return later
+        return after
+
+    def _aim_point(self, slot):
+        """Where a Dartling on `slot` should be locked: the saved point on the track nearest to it. A map without one (an old
+        scan, or a [0, 0] placeholder) borrows the point of the nearest slot that has one, else the middle of the screen -
+        the Dartling is always locked somewhere, never left following the mouse."""
+        aims = self.cfg.get("slot_aim") or []
+        slots = self.model.slots
+        heat = self._heat_obj()
+        if heat is not None and heat.ready():            # the bloons' own path beats the guess from the placement scan
+            p = heat.aim_for(slots[slot][0], slots[slot][1], trackscan.DARTLING_REACH)
+            if p:
+                return p
+        a = aims[slot] if slot < len(aims) else None
+        if a and a[0] > 0 and a[1] > 0:
+            return list(a)
+        x, y = slots[slot]
+        best, bd = None, 1e18
+        for s, b in enumerate(aims):
+            if s == slot or s >= len(slots) or not b or b[0] <= 0 or b[1] <= 0:
+                continue
+            d = (slots[s][0] - x) ** 2 + (slots[s][1] - y) ** 2
+            if d < bd:
+                best, bd = list(b), d
+        if best:
+            return best
+        sc = self.cfg.get("screen") or {}
+        return [int(sc.get("w", 1920)) // 2, int(sc.get("h", 1080)) // 2]
+
+    def _target_point(self, slot):
+        """Where a Mortar's reticle goes: the busiest bit of the learned track (it reaches anywhere), else the same point a
+        Dartling would be aimed at."""
+        heat = self._heat_obj()
+        if heat is not None and heat.ready():
+            p = heat.mortar_aim(self.model.slots[slot][0], self.model.slots[slot][1])
+            if p:
+                return p
+        return self._aim_point(slot)
+
+    def _lock_aim(self, slot, mortar=False):
+        """A Dartling Gunner follows the mouse. Select it, point the mouse at the nearest bit of track and press Tab: that
+        locks it there ('Locked' targeting), so it keeps shooting at the track after the mouse has moved away.
+        A Mortar has a reticle instead ('Set Target'): select it, press Tab (that button's key), then CLICK the spot on the
+        track - without it the reticle stays wherever the game put it.
+        True once the keys were pressed (never pressed twice for the same tower: it may toggle)."""
+        g = self.game
+        x, y = self.model.slots[slot]
+        aim = self._target_point(slot) if mortar else self._aim_point(slot)
+        what = "Mortar" if mortar else "Dartling"
+        try:
+            g.ensure_closed()
+            if not self._select_tower(slot):
+                logging.getLogger("env").warning("could not select the %s at slot %s to lock its aim", what, slot)
+                return False
+            if mortar:
+                with actions.doing("set target"):
+                    g.key("tab")
+                    g.sleep(0.3)
+                    g.move(*aim)
+                    g.sleep(0.3)
+                    g.click(*aim)
+                    g.sleep(0.3)
+            else:
+                with actions.doing("lock aim"):
+                    g.move(*aim)
+                    g.sleep(0.3)
+                    g.key("tab")
+                    g.sleep(0.3)
+            if not getattr(self, "_lock_logged", False):
+                self._lock_logged = True
+                heat = self._heat_obj()
+                logging.getLogger("env").info("%s at slot %d aimed at the track at %s (%s)", what, slot, aim,
+                                              "learned from the bloons" if heat is not None and heat.ready() else "guessed")
+            return True
+        finally:
+            g.deselect()
+
+    def _retry_aim_locks(self):
+        """Dartlings whose first lock did not go through (panel would not open ...): try again, three times at most.
+        True if it had any to try."""
+        did = bool(self._aim_pending)
+        for slot in list(self._aim_pending):
+            if slot not in self.model.taken:
+                del self._aim_pending[slot]
+            elif self._lock_aim(slot, slot in self._aim_mortar):
+                del self._aim_pending[slot]
+                logging.getLogger("env").info("tower at slot %d: aim set on the retry", slot)
+            else:
+                self._aim_pending[slot] += 1
+                if self._aim_pending[slot] >= 3:
+                    del self._aim_pending[slot]
+                    logging.getLogger("env").warning("Dartling at slot %d: could not lock its aim after 3 retries", slot)
+        return did
+
+    def _place_hero(self, hero, slot):
+        # the hero is never free: money that did not move means he was NOT placed (a refused click looked like a free tower
+        # once - Silas "placed" at $826 when he costs $920, and the bot then played a whole game without him)
+        name = str(hero.get("name") or "hero").replace("_", " ")
+        with actions.doing("place " + name):
+            return self._place_key(hero["hotkey"], slot, self._hero_price(hero), allow_free=False)
+
+    # Where to click on a tower space (see campaign.SPACE_SIGNS): the nominal spot was measured off a screenshot, so a refused click
+    # on a space that must be open is retried a little to each side, and the offset that worked is remembered per space.
+    SPACE_RETRY_OFFSETS = ((0, 0), (0, 14), (0, -14), (16, 0), (-16, 0), (0, 28))
+    PLACE_NEAR_TRIES = 30          # a refused placement keeps trying the nearest valid cells until this many clicks
+
+    def _offsets_for(self, slot):
+        m = self.model
+        gate = m.slot_gate[slot] if slot < len(m.slot_gate) else None
+        if gate is None:
+            return [(0, 0)]
+        saved = m.k.space_off.get(str(slot))
+        offs = [tuple(saved)] if saved else []
+        if m.hud_rounds_done() < gate:
+            return offs or [(0, 0)]               # its tree may not have fallen yet: one try, no hunting around
+        return offs + [o for o in self.SPACE_RETRY_OFFSETS if o not in offs]
+
+    def _may_hunt(self, slot):
+        """A closed tower space is one click only. An open space, and every ordinary slot, may look nearby."""
+        m = self.model
+        gates = getattr(m, "slot_gate", None) or []
+        gate = gates[slot] if slot < len(gates) else None
+        if gate is None:
+            return True
+        return m.hud_rounds_done() >= gate
+
+    def _point(self, slot):
+        """Where the tower on `slot` actually stands. A placement that had to move off the spot is remembered for this game."""
+        stood = getattr(self.model, "stood", None)
+        if isinstance(stood, dict) and slot in stood:
+            return stood[slot]
+        return self.model.slots[slot]
+
+    def _valid_points(self):
+        """(land cells, water cells) from this map's last sweep, in screen pixels. Empty when there is no sweep."""
+        cached = getattr(self, "_valid_pts", None)
+        if cached is not None:
+            return cached
+        empty = ([], [])
+        self._valid_pts = empty
+        cfg = getattr(self, "cfg", None)
+        if not cfg:
+            return empty
+        slug = str(cfg.get("run_name") or "").split("__", 1)[0]
+        if not slug:
+            return empty
+        try:
+            import numpy as np
+            from .slotscan import load_scan, zone_arrays
+            info = load_scan(slug)
+            if not info:
+                return empty
+            sc = cfg.get("screen") or {}
+            w, h = int(sc.get("w") or 0), int(sc.get("h") or 0)
+            if w < 100 or h < 100:
+                scr = getattr(getattr(self, "game", None), "screen", None)
+                if scr is not None:
+                    w, h = int(scr.w), int(scr.h)
+            got = zone_arrays(info, w, h) if w > 100 and h > 100 else None
+            if not got:
+                return empty
+            land, water, xs, ys, hud, step = got
+
+            def cells(mask):
+                out = []
+                jj, ii = np.nonzero(mask)
+                for j, i in zip(jj.tolist(), ii.tolist()):
+                    x, y = int(xs[i]), int(ys[j])
+                    if any(a <= x <= c and b <= y <= d for a, b, c, d in hud):
+                        continue
+                    out.append((x, y))
+                return out
+
+            self._valid_step = int(step)
+            self._valid_pts = (cells(land), cells(water))
+        except Exception as e:
+            log.warning("could not load the map's valid spots: %s", e)
+        return self._valid_pts
+
+    def _nearby_points(self, x0, y0, near, limit, skip):
+        """The closest cells the last sweep called valid, of the kind this tower needs, that are not already under a tower."""
+        if limit <= 0:
+            return []
+        land, water = self._valid_points()
+        if near == "water":
+            pool = water
+        elif near == "both":
+            pool = list(land) + list(water)
+        else:
+            pool = land
+        if not pool:
+            return []
+        blocked = []
+        for s in getattr(self.model, "taken", ()) or ():
+            blocked.append(tuple(self._point(s)))
+        hero = getattr(self, "hero_slot", None)
+        if hero is not None:
+            blocked.append(tuple(self._point(hero)))
+        step = int(getattr(self, "_valid_step", 60) or 60)
+        gap = max(40, int(step * 0.55))
+        gap2 = gap * gap
+        ranked = sorted(pool, key=lambda p: (p[0] - x0) ** 2 + (p[1] - y0) ** 2)
+        out = []
+        for x, y in ranked:
+            if any(abs(x - sx) <= 12 and abs(y - sy) <= 12 for sx, sy in skip):
+                continue
+            if any((x - bx) ** 2 + (y - by) ** 2 < gap2 for bx, by in blocked):
+                continue
+            out.append((int(x), int(y)))
+            if len(out) >= limit:
+                break
+        return out
+
+    def _place_key(self, hotkey, slot, expect_cost, allow_free=True, near="land"):
+        g = self.game
+        g.clear_placement()
+        g.ensure_closed()               # an open tower panel can cover the slot we are about to click
+        x0, y0 = self.model.slots[slot]
+        after = self.money
+        offsets = self._offsets_for(slot)
+        planned = [(x0 + dx, y0 + dy, dx, dy) for dx, dy in offsets]
+        # A short bank fails the same way on every cell. Hunt only when the click itself was the problem.
+        can_pay = allow_free or self.money >= max(20, 0.5 * expect_cost)
+        if self._may_hunt(slot) and can_pay:
+            extra = self._nearby_points(x0, y0, near, self.PLACE_NEAR_TRIES - len(planned),
+                                        [(x, y) for x, y, _, _ in planned])
+            planned += [(x, y, x - x0, y - y0) for x, y in extra]
+        planned = planned[: self.PLACE_NEAR_TRIES]
+        n_off = len(offsets)
+        for n, (x, y, dx, dy) in enumerate(planned):
+            ok, after, spent = self._place_try(hotkey, x, y, expect_cost, allow_free)
+            if ok:
+                if n < n_off and (dx, dy) != (0, 0):
+                    self.model.k.space_off[str(slot)] = [dx, dy]
+                    log.info("tower space at slot %d takes the click at offset (%+d,%+d) - remembered", slot, dx, dy)
+                elif n >= n_off:
+                    stood = getattr(self.model, "stood", None)
+                    if isinstance(stood, dict):
+                        stood[slot] = (int(x), int(y))
+                    log.info("slot %d refused the click - placed %d px away at (%d,%d) on try %d",
+                             slot, int(math.hypot(x - x0, y - y0)), x, y, n + 1)
+                return True, after
+            if spent > 5:
+                break                   # money moved: not a refused click, so do not try again
+            if n == 0 and len(planned) > 1:
+                log.info("placement at slot %d (%d,%d) was refused - trying %d nearby valid spots",
+                         slot, x0, y0, len(planned) - 1)
+            g.clear_placement()
+        return False, after
+
+    def _place_try(self, hotkey, x, y, expect_cost, allow_free):
+        g = self.game
+        before = self.money
+        try:
+            g.key(hotkey)
+            g.sleep(self.tm["after_hotkey"])
+            g.move(x, y)
+            g.sleep(self.tm["after_move"])
+            g.click()
+            g.sleep(self.tm["after_click"])
+            after = self._money_after(before)
+        except GameStateError:
+            g.cancel_placement()   # don't leave a tower glued to the cursor
+            raise
+        spent = before - after
+        ok = spent >= max(20, 0.5 * expect_cost)
+        if not ok and allow_free and spent <= 5 and g.placing_calibrated():
+            # Some towers can be free (e.g. the first Dart Monkey): money didn't move, but if the red
+            # cancel-X is gone the placement went through.
+            g.sleep(0.15)
+            # ... but only if the new tower really exists: a freshly placed tower is auto-selected, so its info
+            # panel must show. (A lost hotkey leaves nothing on the cursor either - seen as a phantom 'ok'.)
+            ok = g.placing_visible() is False and g.wait_panel(0.8) is not None
+            if not ok and g.placing_visible() is False:
+                # The ghost is gone (a refused click leaves it on the cursor) but the panel did not show in time. Seen on One Two
+                # Tree: the free first Glue Gunner went onto a tower space, was logged as a failed buy and never recorded, and the
+                # bot then tried to buy onto the occupied space. Click the tower itself: a panel that opens means it is there.
+                for dy in (-42, -22, 0):
+                    g.click(x, y + dy)
+                    if g.wait_panel(0.8) is not None:
+                        ok = True
+                        break
+        if ok:
+            g.deselect()
+        else:
+            self._save_place_fail()
+            g.cancel_placement()
+        return ok, after, spent
+
+    def _save_place_fail(self):
+        """A big tower (Heli, Ace, Super, Farm) that would not place: keep what the screen looked like with its ghost still on
+        the cursor (red outline or not), so the reason can be seen. Three pictures per tower and slot at most."""
+        tag = getattr(self, "_place_tag", None)
+        self._place_tag = None
+        if not tag:
+            return
+        try:
+            import os
+            import cv2
+            seen = self.__dict__.setdefault("_place_fail_pics", {})
+            if seen.get(tag, 0) >= 2 or len(seen) >= 40:
+                return
+            seen[tag] = seen.get(tag, 0) + 1
+            os.makedirs("debug", exist_ok=True)
+            cv2.imwrite(os.path.join("debug", "place_fail_%s_%d.png" % (tag, seen[tag])), self.game.frame())
+        except Exception:
+            pass          # a picture must never cost a placement
+
+    def _upgrade(self, tw, path):
+        g = self.game
+        g.clear_placement()
+        x, y = self.model.slots[tw.slot]
+        before = self.money
+        key = self.model.ukey(tw.t, path, tw.tiers[path] + 1)
+        known = self.k.upg_cost.get(key)
+        self.blameless_fail = False
+        self.select_failed = False
+        self.wrong_panel = False
+        self.last_upgrade_price = None         # the price printed on the button, when it could be read (see below)
+        seen_price = None
+        bought_by_button = None
+        try:
+            g.ensure_closed()                  # a panel left open could be sitting on top of this tower
+            selected = self._select_tower(tw.slot)     # its info panel opens only if the click really hit the tower
+            if not selected:
+                self.select_failed = True
+                # Click missed (or something covers the tower). Do NOT press the hotkey blind, and don't blame the
+                # upgrade itself - the knowledge base must not learn 'this upgrade can't be bought' from a misclick.
+                log.warning("clicking slot %s did not select a tower - skipping this upgrade", tw.slot)
+                self.blameless_fail = True
+                return False, before
+            g.sleep(0.15)
+            seen_price = self._learn_prices(tw, path)
+            self.last_upgrade_price = seen_price
+            if self._wrong_panel(path):
+                # The panel that opened is another tower's (seen live: a click on a Tack Shooter's slot opened the Sniper's panel
+                # and the upgrade key bought the SNIPER's $1,405 upgrade). Do not press anything.
+                log.warning("slot %s (%s): the panel that opened is not this tower's (its buttons read %s, no price of this "
+                            "tower) - not pressing, leaving this slot alone for a few rounds", tw.slot, self.model.name(tw.t),
+                            {q: int(v) for q, v in self._ignored_reads.items()})
+                self.stats["wrong_panel"] = self.stats.get("wrong_panel", 0) + 1
+                self.blameless_fail = True
+                self.wrong_panel = True
+                self.last_upgrade_price = None
+                return False, before
+            known = self.k.upg_cost.get(key)
+            if seen_price is not None and seen_price > before:
+                # The button says what it costs and the bank is short: do not press it (the game would refuse, and the old
+                # code learnt the price by being refused over and over). The price is now remembered, so the mask holds
+                # this upgrade back until the money is there. Not the agent's fault: no penalty, no 'can't buy' lesson.
+                log.info("upgrade %s@slot %s path %d costs $%d, bank is $%d - not pressed", self.model.name(tw.t), tw.slot,
+                         path + 1, seen_price, before)
+                self.stats["price_skip"] = self.stats.get("price_skip", 0) + 1
+                self.blameless_fail = True
+                return False, before
+            with actions.doing("upgrade"):
+                g.key(self.cfg["keys"]["upgrade"][path])
+            g.sleep(self.tm["after_click"])
+            if seen_price is not None:
+                # The money counter can not tell a purchase from a refusal while a round runs (pops pay in at the same moment: a
+                # $160 upgrade with $200 coming in reads as the bank going UP). The button can: its price moves on to the next tier.
+                bought_by_button = self._button_moved(path, seen_price, tw.tiers[path] + 1)
+        finally:
+            g.deselect()      # click off and verify the panel closed (it covers other slots and the pop digits)
+        # What the button said beats a remembered price that income may have skewed: a stale $500 in memory for a $205 upgrade
+        # made a real $205 drop look too small to be a purchase (seen live: the record of the tower fell a tier behind).
+        ref = seen_price if seen_price else known
+        after = self._money_after(before)
+        ok = (before - after) >= max(20, 0.5 * ref if ref else 0)
+        if not ok and bought_by_button:
+            log.info("upgrade %s@slot %s path %d: the bank did not drop ($%d -> $%d, income lands during a round) but the price on "
+                     "the button moved on from $%d - the purchase went through", self.model.name(tw.t), tw.slot, path + 1,
+                     before, after, seen_price)
+            self.stats["upg_rescued"] = self.stats.get("upg_rescued", 0) + 1
+            return True, after
+        if not ok and getattr(self, "income_jump", False):
+            # Income landed during the click, so the balance says nothing about whether the purchase went through:
+            # don't let the knowledge base learn 'can't buy this' from it.
+            self.blameless_fail = True
+        if ok:
+            # Looks like a purchase. A refused upgrade makes the counter flash red and the OCR has misread that
+            # as a small number (e.g. '20'), which looked like a huge purchase. Look again once the flash is over.
+            g.sleep(1.0)
+            after2 = self._money_after(before)
+            if abs(after2 - after) > 5:
+                log.info("money read %s then %s - using the settled value", after, after2)
+                after = after2
+                ok = (before - after) >= max(20, 0.5 * ref if ref else 0)
+        return ok, after
+
+    def _wrong_panel(self, path):
+        """True when the last panel read (see _learn_prices) holds a price that fits no tier of this tower - and a second look at
+        the panel says the same number (one OCR misread would not repeat). A Monkey Village's discount is not 'wrong'."""
+        bad = getattr(self, "_ignored_reads", None)
+        if not bad:
+            return False
+        try:
+            again = self.game.read_upgrade_prices(want={path}, tries=2)
+        except Exception:
+            return False
+        return any(q in again and abs(again[q] - v) <= max(2, 0.02 * v) for q, v in bad.items())
+
+    def _button_moved(self, path, price_before, new_tier):
+        """Right after an upgrade key press, with the tower's panel still open: True = the price on that button moved (or the
+        button is gone because the path is maxed out) so the upgrade was bought, False = it still shows the same price,
+        None = nothing readable to go by (never guess). Only ever used to rescue a purchase the money counter missed."""
+        try:
+            later = self.game.read_upgrade_prices(want={path}, tries=2)
+        except Exception:
+            return None
+        if not later:
+            return None
+        p = later.get(path)
+        if p is None:
+            return True if new_tier >= 5 else None
+        return abs(p - price_before) > max(2, 0.02 * price_before)
+
+    def _learn_prices(self, tw, path):
+        """With the tower's panel open, read the prices printed on its three upgrade buttons and remember every price the
+        knowledge base does not have yet (key = tower|path|next tier). Returns the price of `path`'s button or None (not
+        readable: locked, closed, maxed, or the reader is switched off) - the caller then falls back to learning by buying."""
+        self._ignored_reads = {}                     # q -> price: reads that fit no tier of this tower (see _check_against_table)
+        if not (self.cfg.get("upgrade_prices") or {}).get("enabled", True):
+            return None
+        try:
+            prices = self.game.read_upgrade_prices(want={path})
+        except Exception as e:                       # a reading problem must never cost an upgrade
+            log.warning("could not read the upgrade prices: %s", e)
+            return None
+        n_seen = getattr(self, "_price_seen_log", 0)
+        if n_seen < 60:                              # the first reads of a run: shows that the reader works on live frames
+            self._price_seen_log = n_seen + 1
+            log.info("panel prices for %s@slot %s (wanted path %d): %s", tw.t, tw.slot, path,
+                     {q: int(p) for q, p in prices.items()} or "nothing readable")
+        for q, price in prices.items():
+            if tw.tiers[q] >= 5:
+                continue
+            k = self.model.ukey(tw.t, q, tw.tiers[q] + 1)
+            if self.model.table_knows(tw.t) and self._check_against_table(tw, q, k, price):
+                continue
+            old = self.k.upg_cost.get(k)
+            if old is None:
+                self.k.upg_cost[k] = int(price)
+                self.stats["price_read"] = self.stats.get("price_read", 0) + 1
+                log.info("price read off the panel: %s = $%d", k, price)
+            elif abs(old - price) > max(2, 0.02 * old):
+                pend = self.__dict__.setdefault("_price_pending", {})
+                if pend.get(k) == int(price):
+                    # the button said the same different price on two separate looks: the remembered one (measured from
+                    # a money change, which income or a lagging counter can skew) is the wrong one
+                    self.k.upg_cost[k] = int(price)
+                    pend.pop(k, None)
+                    self.stats["price_fixed"] = self.stats.get("price_fixed", 0) + 1
+                    log.info("price corrected: %s was $%d, the panel says $%d", k, old, price)
+                else:
+                    pend[k] = int(price)
+                    n = getattr(self, "_price_mismatch", 0)
+                    self._price_mismatch = n + 1
+                    if n < 20:
+                        log.warning("price check: %s reads $%d on the panel but $%d is remembered", k, price, old)
+            else:
+                self.__dict__.setdefault("_price_pending", {}).pop(k, None)
+        if path in self._ignored_reads:              # the panel was another tower's: its number says nothing about this purchase
+            return None
+        return prices.get(path)
+
+    def _check_against_table(self, tw, q, key, price):
+        """With the wiki's price table on: judge one price read off the panel against it. True = dealt with here (the caller must
+        not learn it the old way); False = the table has nothing for this tower/path (learn it as before).
+          * it is the price of the tier the bot expects -> keep the exact number the game shows (rounding can differ by $5)
+          * it is another tier's price of this path -> the bot's tier record is out of step with the tower (a purchase the
+            money counter misjudged): after two identical looks the record is corrected
+          * it is nothing like any tier -> the panel belongs to another tower (a slot click can select a neighbour) or was
+            misread: ignored, never stored or 'corrected' into the knowledge base"""
+        name = self.model.name(tw.t)
+        mult = self.model.cost_mult
+        exp = tw.tiers[q] + 1
+        if price_table.upgrade_price(name, q, exp, mult) is None:
+            return False                             # the table has a gap at this tier: nothing to judge by, learn it as before
+        near = price_table.tiers_matching(name, q, price, mult)
+        if exp in near:
+            self.k.upg_cost[key] = int(price)
+            self.__dict__.setdefault("_lag_pending", {}).pop((id(tw), q), None)
+            return True
+        if not near:
+            if price_table.plausible_tiers(name, q, price, mult):
+                return True                          # a price cut (Monkey Village in range): this tower's panel; keep the table price
+            self._ignored_reads[q] = price
+            n = getattr(self, "_price_odd", 0)
+            self._price_odd = n + 1
+            if n < 40:
+                log.warning("price check: %s reads $%d on the panel, which is no price of this tower - another tower's "
+                            "panel or a misread", key, price)
+            return True
+        if len(near) == 1 and near[0] > exp:
+            # the panel is ahead of the record: purchases the bot thought had failed went through. (A panel BEHIND the record
+            # is left alone - it is as likely a neighbouring tower of the same kind as a wrong record.)
+            pend = self.__dict__.setdefault("_lag_pending", {})
+            true_next = near[0]
+            if pend.get((id(tw), q)) == true_next:
+                was = tw.tiers[q]
+                tw.tiers[q] = true_next - 1
+                pend.pop((id(tw), q), None)
+                self.stats["tier_healed"] = self.stats.get("tier_healed", 0) + 1
+                log.warning("tier record corrected: %s@slot %s path %d was tier %d, but the panel's $%d is the price of tier %d "
+                            "- now tier %d", name, tw.slot, q + 1, was, price, true_next, true_next - 1)
+            else:
+                pend[(id(tw), q)] = true_next
+        return True
+
+    def _merge(self, donor, recipient, path):
+        """Select the donor Beast Handler, press its purple Merge button, then click the handler to merge into.
+        The game shows the same red X as for a tower on the cursor while it waits for that click, so the X going away
+        again means the merge went through."""
+        g = self.game
+        g.clear_placement()
+        x, y = self._point(donor.slot)
+        rx, ry = self._point(recipient.slot)
+        try:
+            g.ensure_closed()
+            side = None
+            for _ in range(2):
+                with actions.doing("merge"):
+                    g.click(x, y)
+                side = g.wait_panel(1.0)
+                if side:
+                    break
+            if not side:
+                log.warning("merge: clicking slot %s did not select the donor", donor.slot)
+                return False
+            g.sleep(0.3)
+            btn = g.find_merge_button(g.frame(), side)
+            if btn is None:
+                log.warning("merge: no Merge button next to the panel of slot %s (the game sees no handler to merge into)",
+                            donor.slot)
+                return False
+            with actions.doing("merge"):
+                g.click(*btn)
+            g.sleep(0.6)
+            if g.placing_visible() is False:
+                log.warning("merge: the Merge button did not start merge mode")
+                return False
+            with actions.doing("merge"):
+                g.click(rx, ry)
+            g.sleep(1.0)
+            if g.placing_visible() is True:            # still waiting for a target: that click was not on the handler
+                log.warning("merge: the click on slot %s did not complete the merge", recipient.slot)
+                g.cancel_placement()
+                return False
+            return True
+        finally:
+            g.clear_placement()
+            g.deselect()
+
+    # ---- one round -----------------------------------------------------------------------
+    def _hover_farms(self):
+        """Bananas from a Banana Farm are only collected while the mouse is over them: park the cursor on the farm(s) while
+        a round runs (see BuildModel.hover_point)."""
+        try:
+            self._hover_i = getattr(self, "_hover_i", -1) + 1
+            pt = self.model.hover_point(self._hover_i)
+            if pt is not None:
+                with actions.doing("collect bananas"):
+                    self.game.move(*pt)
+        except Exception as e:                          # a stray mouse move must never cost a round
+            logging.getLogger("env").warning("could not move the mouse onto the farm: %s", e)
+
+    def _fire_abilities(self, ab):
+        """Press the ability hotkeys (1..0). Abilities that are cooling down, or don't exist, ignore the key."""
+        g = self.game
+        if not getattr(self, "_ab_logged", False):
+            self._ab_logged = True
+            logging.getLogger("env").info("abilities: pressing %s every %.0fs while a round runs",
+                                          "/".join(ab["keys"]), ab.get("interval", 4.0))
+        for k in ab["keys"]:
+            with actions.doing("ability"):
+                g.key(k)
+            g.sleep(ab.get("gap", 0.12))
+            if g.placing_visible() is True:
+                self._aim_ability()
+
+    def _aim_ability(self):
+        """Some abilities ask for a target (Desperado's Take Aim: 'select any tower'). The game then waits for a click,
+        which looks just like a tower stuck to the cursor. Click the tower that has popped the most (not one still
+        under the buff from an earlier press); with no candidate, cancel so the ability stays ready."""
+        g = self.game
+        now = time.time()
+        aimed = self.__dict__.setdefault("_aimed", {})
+        cands = [tw for tw in self.model.towers if now - aimed.get(tw.slot, -1e9) > TAKE_AIM_SECS + 1.0]
+        if not cands:
+            g.cancel_placement()
+            return
+        tw = max(cands, key=lambda t: (t.pops or 0, sum(t.tiers)))
+        x, y = self._point(tw.slot)
+        with actions.doing("ability target"):
+            g.click(x, y)
+        g.sleep(0.25)
+        if g.placing_visible() is True:        # still waiting for a target: that click did not land on a tower
+            g.cancel_placement()
+            return
+        aimed[tw.slot] = now
+        g.ensure_closed()                      # the target click may have opened that tower's panel
+        if not getattr(self, "_aim_logged", False):
+            self._aim_logged = True
+            logging.getLogger("env").info("ability asked for a target (Take Aim): buffing %s at slot %d",
+                                          self.model.name(tw.t), tw.slot)
+
+    def _press_play(self):
+        """Press the start key until the Play button is gone (the round runs). Raises if it never does."""
+        from btd6ai import winutil
+        g = self.game
+        tm = self.tm
+        presses, waits = 0, 0
+        while presses < 3:
+            g.press_start()
+            presses += 1
+            t0 = time.time()
+            while time.time() - t0 < tm["start_confirm_timeout"]:
+                g.sleep(0.25)
+                if g.state() != "idle":
+                    return
+            if winutil.foreground_state() is False and waits < 3:
+                # Another window (a dialog, Spotify, ...) is in front, so the key went there and the game is fine. Seen live: a
+                # pop-up at round 13 made the bot "lose track" and restart its best game. Wait for BTD6 to be in front again
+                # (the focus guard tries too) and press again; this does not count as a failed press.
+                waits += 1
+                presses -= 1
+                log.warning("the start key went to another window (%s) - waiting for BTD6 to come back to the front",
+                            winutil.foreground_name() or "?")
+                t_wait = time.time()
+                while winutil.foreground_state() is False and time.time() - t_wait < 150:
+                    g.focus()
+                    g.sleep(3.0)
+        raise GameStateError("pressed the start key but the round never started (game not focused? "
+                             "start key wrong? Play button anchor wrong?)")
+
+    def _play_continuous(self):
+        """Apopalypse: rounds start by themselves and never wait for the player, so there is no idle Play button to wait
+        for. Play is pressed once per game; after that a 'round' here is: let the game run until the HUD round counter
+        moves on (the bot buys and upgrades in real time between these calls), or until the game is won or lost."""
+        g = self.game
+        tm = self.tm
+        gc = self.cfg["game"]
+        g.clear_placement()
+        self._retry_aim_locks()
+        if not self._cont_started:
+            self._press_play()
+            self._cont_started = True
+            if gc.get("continuous_ff") and not self._ff:
+                g.press_start()          # Space toggles fast-forward; off by default: every purchase takes real time here
+                g.sleep(0.4)
+                self._ff = True
+        first = int(gc.get("first_round", 1))
+        last = int(gc.get("last_round", first + gc["max_round"] - 1))
+        ab = self.cfg.get("abilities") or {}
+        ab_on = bool(ab.get("enabled")) and bool(ab.get("keys")) and self.rounds_done + 1 >= ab.get("from_round", 1)
+        ab_last = last_read = hover_last = 0.0
+        t0 = time.time()
+        idle_hits = 0
+        last_hud = 0.0
+        while True:
+            g.sleep(tm["poll"])
+            st = g.state()
+            if time.time() - last_hud >= 1.0:
+                last_hud = time.time()
+                self._publish_hud()
+            if st == "defeat":
+                self._publish_hud(force=True)
+                first = int(gc.get("first_round", 1))
+                hud_r = getattr(self, "hud_round", None)
+                jumped = 0 if hud_r is None else max(0, int(hud_r) - first - self.rounds_done)
+                if jumped > 40:
+                    jumped = 0
+                return {"status": "defeat", "money": int(getattr(self, "hud_money", 0) or 0),
+                        "lives": 0, "rounds": jumped}
+            if st == "victory":
+                return {"status": "victory", "money": self.money, "lives": self.lives}
+            if st == "reward":
+                g.dismiss_reward()
+                idle_hits = 0
+                continue
+            idle_hits = idle_hits + 1 if st == "idle" else 0
+            if idle_hits >= max(3, tm["idle_confirm"]):
+                # a Play button that stays: the game is waiting for us (a popup closed it, or round 1 was not started)
+                log.info("Apopalypse: the Play button is showing again - pressing it")
+                g.press_start()
+                idle_hits = 0
+            if ab_on and st != "idle" and time.time() - ab_last >= ab.get("interval", 4.0):
+                self._fire_abilities(ab)
+                ab_last = time.time()
+            if st != "idle" and time.time() - hover_last >= 0.5:
+                self._hover_farms()
+                hover_last = time.time()
+            if time.time() - last_read >= gc.get("hud_poll", 1.0):
+                try:
+                    r = g.read_round(tries=2)
+                except GameStateError:
+                    r = None
+                last_read = time.time()
+                # a plausible forward step only: OCR junk (a lone digit, a far jump) is ignored
+                if r is not None and self._cont_hud < r <= min(last, self._cont_hud + 6):
+                    n = r - self._cont_hud
+                    self._cont_hud = r
+                    money = self._read_money_or_carry_on()
+                    lives = min(g.read_lives(default=self.lives), self.lives)
+                    return {"status": "ok", "money": money, "lives": lives, "rounds": n}
+            if time.time() - t0 > tm["round_timeout"]:
+                if self._cont_hud >= last and "victory" not in g.anchors:
+                    return {"status": "victory", "money": self.money, "lives": self.lives}
+                raise GameStateError(f"Apopalypse: the round counter did not move for {tm['round_timeout']:.0f}s "
+                                     f"(stuck at round {self._cont_hud} of {last}; first={first})")
+
+    BLIND_ROUNDS_MAX = 3
+
+    def _read_money_or_carry_on(self):
+        """The balance at the end of a round. Some amounts will not OCR: two thin 1s ('$11') fuse into a blob that reads as '30'
+        or '33', and nothing changes between retries, so 'lost track of the game' six times ended the stage at round 12 of
+        One Two Tree. Carry on with the last balance instead - the bot then buys nothing it cannot afford and starts the next
+        round - and read the counter again when the round is over. Only a counter that stays unreadable for a few rounds in a
+        row is a real problem."""
+        try:
+            val = self.game.read_money()
+            self._blind_rounds = 0
+            return val
+        except GameStateError:
+            self._blind_rounds = getattr(self, "_blind_rounds", 0) + 1
+            if self._blind_rounds > self.BLIND_ROUNDS_MAX:
+                raise
+            log.warning("money counter unreadable at the end of the round (%d/%d in a row) - carrying on with the last balance, $%s",
+                        self._blind_rounds, self.BLIND_ROUNDS_MAX, self.money)
+            return self.money
+
+    def _heat_obj(self):
+        """The learned track of this map (maps/<slug>_track.json), or None for a run without one (not a campaign stage)."""
+        if self._heat is None:
+            path = self.cfg.get("track_file")
+            if not path:
+                return None
+            self._heat = trackscan.TrackHeat(path)
+            log.info("track map: %d bloon sightings so far%s", int(self._heat.total()),
+                     " - ready" if self._heat.ready() else "")
+        return self._heat
+
+    def _watch_track(self):
+        """While a round runs: compare this frame with the last one and count where coloured things moved (= the bloons'
+        path). Never allowed to disturb the game: any error switches the watching off for this run."""
+        if self._heat_err:
+            return
+        try:
+            heat = self._heat_obj()
+            if heat is None or heat.done():
+                return
+            now = time.time()
+            cur = self.game.frame()
+            prev = self._heat_prev
+            self._heat_prev = (cur, now)
+            if prev is not None and now - prev[1] <= trackscan.MAX_GAP:
+                towers = [self._point(tw.slot) for tw in self.model.towers]
+                was_ready = heat.ready()
+                heat.add_points(trackscan.moving_points(prev[0], cur, towers))
+                if not was_ready and heat.ready():
+                    log.info("track map ready: %d sightings on %d cells", int(heat.total()), len(heat.cells()))
+            if now - self._heat_saved > 30.0:
+                heat.save()
+                self._heat_saved = now
+        except Exception as e:                      # (a picture problem must never stop a game)
+            self._heat_err = True
+            log.warning("track watching switched off: %s", e)
+
+    def _heat_flush(self):
+        heat = self._heat
+        if heat is not None:
+            heat.save()
+            self._heat_saved = time.time()
+        self._heat_prev = None
+
+    def _play_round(self):
+        g = self.game
+        tm = self.tm
+        if self.cfg["game"].get("continuous"):
+            return self._play_continuous()
+        g.clear_placement()
+        if self._retry_aim_locks():
+            g.clear_placement()
+        self._press_play()
+        if not self._ff:
+            # Space toggles fast-forward and the speed sticks for the rest of the game, so press it once per game.
+            g.press_start()
+            g.sleep(0.4)
+            self._ff = True
+
+        last_round = (self.rounds_done + 1) >= self.cfg["game"]["max_round"]
+        ab = self.cfg.get("abilities") or {}
+        ab_on = bool(ab.get("enabled")) and bool(ab.get("keys")) and (self.rounds_done + 1) >= ab.get("from_round", 1)
+        ab_last = hover_last = 0.0
+        t0 = time.time()
+        idle_hits = 0
+        last_hud = 0.0
+        while True:
+            g.sleep(tm["poll"])
+            st = g.state()
+            if time.time() - last_hud >= 1.0:
+                last_hud = time.time()
+                self._publish_hud()
+            if st == "defeat":
+                self._heat_flush()
+                self._publish_hud(force=True)
+                first = int(self.cfg["game"].get("first_round", 1))
+                hud_r = getattr(self, "hud_round", None)
+                jumped = 0 if hud_r is None else max(0, int(hud_r) - first - self.rounds_done)
+                if jumped > 40:
+                    jumped = 0
+                return {"status": "defeat", "money": int(getattr(self, "hud_money", self.money) or 0),
+                        "lives": 0, "rounds": jumped}
+            if st == "victory":
+                self._heat_flush()
+                return {"status": "victory", "money": self.money, "lives": self.lives}
+            if st == "reward":                  # level-up / Insta Monkey splash: click through, the Victory card follows
+                g.dismiss_reward()
+                idle_hits = 0
+                continue
+            if st != "idle":
+                self._watch_track()
+            idle_hits = idle_hits + 1 if st == "idle" else 0
+            # The last round never ends in an idle Play button - it ends in the Victory card, which can lag a few
+            # seconds behind the splash. So on the last round an 'idle' look must persist much longer to count.
+            if idle_hits >= tm["idle_confirm"] * (15 if last_round else 1):
+                break
+            if ab_on and st != "idle" and time.time() - ab_last >= ab.get("interval", 4.0):
+                self._fire_abilities(ab)
+                ab_last = time.time()
+            if st != "idle" and time.time() - hover_last >= 0.5:
+                self._hover_farms()
+                hover_last = time.time()
+            if time.time() - t0 > tm["round_timeout"]:
+                if last_round and "victory" not in g.anchors:
+                    return {"status": "victory", "money": self.money, "lives": self.lives}
+                raise GameStateError(f"round took longer than {tm['round_timeout']:.0f}s - game stuck or on an unknown screen")
+        self._heat_flush()
+        g.sleep(0.3)
+        money = self._read_money_or_carry_on()
+        lives = min(g.read_lives(default=self.lives), self.lives)   # lives never go up: ignore a misread high value
+        return {"status": "ok", "money": money, "lives": lives}

@@ -1,0 +1,1227 @@
+"""Everything that touches the real screen / keyboard / mouse (Windows).
+
+  Screen   - fast screen capture (mss)
+  Inputs   - game-friendly mouse + keyboard (pydirectinput sends scancodes, which Unity games accept)
+  Anchor   - "is this picture on screen right now?" via template matching (play button, defeat banner, ...)
+  OCR      - reads the money / lives / round numbers from the HUD
+  Game     - ties them together: state detection, reading numbers, placing/upgrading, reset sequences
+"""
+import logging
+import os
+import re
+import threading
+import time
+from collections import Counter
+
+import cv2
+import numpy as np
+
+from . import actions
+from .envbase import GameStateError, UserStop
+
+log = logging.getLogger("game")
+
+
+# ------------------------------------------------------------------------------------ parsing
+_CONF = str.maketrans({"O": "0", "o": "0", "D": "0", "Q": "0", "l": "1", "I": "1", "|": "1", "i": "1",
+                       "S": "5", "s": "5", "B": "8", "Z": "2", "z": "2", "g": "9", "G": "6"})
+
+
+def trim_to_text(img, gap=14, pad=5):
+    """HUD numbers are white glyphs with a dark outline. Crop a (deliberately too wide) strip down to the
+    first run of white glyphs, so a 5-digit '$12,345' fits and the map behind it isn't read as text."""
+    white = img.min(axis=2) >= 215
+    dark = img.max(axis=2) <= 70
+    # A glyph column has white AND its black outline. Bare white scenery (the barn roof along the top of One Two Tree sits
+    # right next to the counter) is white with no outline, and counted as text it made the strip 219 px of 'glyphs' that
+    # read as '' - 'could not read the money counter' six times running on a clearly readable '$46'.
+    cols = np.where((white.sum(axis=0) >= 2) & (dark.sum(axis=0) >= 2))[0]
+    if cols.size == 0:
+        cols = np.where(white.sum(axis=0) >= 2)[0]
+    if cols.size == 0:
+        return img
+    end = cols[0]
+    for c in cols[1:]:
+        if c - end > gap:
+            break
+        end = c
+    return img[:, max(0, cols[0] - pad): min(img.shape[1], end + pad + 1)]
+
+
+def parse_int(text):
+    """'$1,250' -> 1250, 'S0O' -> 500 (common OCR confusions fixed); None if there are no digits."""
+    digits = re.sub(r"[^0-9]", "", (text or "").translate(_CONF))
+    return int(digits) if digits else None
+
+
+def money_votes(text):
+    """The HUD shows money with a thousands separator ('$3,887'). The two OCR binarisations disagree about that
+    comma: one keeps it ('3.887'), the other reads it as a '1' ('31887'). Return [(value, weight)] so the
+    voting settles on the right number: a reading with a real separator counts double; a separator-less
+    reading with a '1' where the comma should be has that '1' dropped."""
+    t = (text or "").translate(_CONF).strip()
+    digits = re.sub(r"[^0-9]", "", t)
+    if not digits:
+        return []
+    if re.search(r"\d[.,:;']\d{3}$", t):
+        return [(int(digits), 2)]
+    if len(digits) >= 5 and digits[-4] == "1":
+        return [(int(digits[:-4] + digits[-3:]), 1)]
+    return [(int(digits), 1)]
+
+
+def parse_round(text, max_round):
+    """'12/40' -> 12. Also copes with the slash being read as a digit ('1240')."""
+    text = text or ""
+    m = re.search(r"(\d+)\s*[/\\]\s*(\d+)", text)
+    if m:
+        return int(m.group(1))
+    digits = re.sub(r"[^0-9]", "", text.translate(_CONF))
+    mx = str(max_round)
+    if digits.endswith(mx) and len(digits) > len(mx):
+        digits = digits[: -len(mx)]
+    return int(digits) if digits else None
+
+
+# ------------------------------------------------------------------------------------ upgrade prices
+_PRICE_CONF = str.maketrans({"O": "0", "o": "0", "I": "1", "l": "1", "|": "1", "S": "5", "s": "5", "B": "8", "Z": "2"})
+
+
+def price_digits_images(crop):
+    """The price of an upgrade button is '$' + digits in white (affordable) or red (not), outlined in dark green, on a green
+    or blue-grey button. `crop` = a 40-px-high strip centred on where the price sits. Returns the digits alone as
+    black-on-white images for the OCR (two renderings), or [] when the strip does not hold a price.
+
+    The '$' glyph is short (12-14 px) and the digits are tall (18-22), the OCR keeps misreading the '$' as a 5 or an S
+    so it is cut off by shape, and so is everything else that is not a digit: the thousands comma sits low, 'Needs Water'
+    and 'Upgrade Locked' sit above the band, a selection frame or a gleam is far too wide. Found on real frames of both
+    panel sides."""
+    if crop is None or crop.ndim != 3 or crop.shape[0] < 36:
+        return []
+    b, g, r = (crop[..., i].astype(np.int16) for i in range(3))
+    mask = ((crop.min(axis=2) >= 215) | ((r >= 170) & (g <= 90) & (b <= 90))).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(mask, connectivity=8)
+    keep = []
+    for i in range(1, n):
+        x, y, w, h, a = (int(v) for v in st[i])
+        if a >= 6 and 4 <= w <= 40 and h >= 10 and y <= 20 <= y + h:        # the glyph crosses the strip's middle row
+            keep.append((x, y, w, h, i))
+    keep.sort()
+    if len(keep) < 3:                                   # the '$' and at least two digits
+        return []
+    if keep[0][3] > 16 or any(k[3] < 16 for k in keep[1:]):
+        return []                                       # not '$' followed by digit-sized glyphs
+    digits = keep[1:]
+    only = np.zeros_like(mask)
+    for _, _, _, _, i in digits:
+        only[lab == i] = 255
+    x0, x1 = max(0, digits[0][0] - 4), digits[-1][0] + digits[-1][2] + 4
+    sub = only[:, x0:x1]
+    out = []
+    for scale, grow in ((3, 3), (4, 0)):
+        im = cv2.resize(sub, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        _, im = cv2.threshold(im, 127, 255, cv2.THRESH_BINARY)
+        if grow:
+            im = cv2.dilate(im, np.ones((grow, grow), np.uint8))
+        out.append(cv2.copyMakeBorder(255 - im, 12, 12, 12, 12, cv2.BORDER_CONSTANT, value=255))
+    return out
+
+
+def price_from_text(text):
+    """OCR text of the digits of a price -> int, or None if it is not a plausible upgrade price (letters, nothing, < 20)."""
+    t = (text or "").translate(_PRICE_CONF)
+    if re.search(r"[A-Za-z]", t):
+        return None
+    digits = re.sub(r"[^0-9]", "", t)
+    if len(digits) < 2 or len(digits) > 5:
+        return None
+    v = int(digits)
+    return v if 20 <= v <= 99999 else None
+
+
+# ------------------------------------------------------------------------------------ screen
+def is_reward_splash(frame):
+    """The full-screen purple starfield of the reward screens (Insta Monkey!, Level up!, medal ...). There is no HUD on
+    them, so a normal game screen never looks like this: >55% of the picture is dark purple (seen: 0.59-0.75 on the
+    splashes, 0.00-0.005 on the game, the Victory card and the Defeat screen)."""
+    small = cv2.resize(frame, (192, 108), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
+    h, s_, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    mask = (h >= 115) & (h <= 150) & (s_ >= 50) & (v >= 25) & (v <= 200)
+    return float(mask.mean()) >= 0.35
+
+
+# BitBlt fails when two captures run at once, or when one mss handle is used from a different thread
+# than the one that opened it. One lock covers every grab; a failed handle is thrown away and opened again.
+_CAPTURE_LOCK = threading.Lock()
+
+
+class Screen:
+    def __init__(self):
+        self.sct = None
+        self.mon = None
+        self.w = self.h = 0
+        self.layout = []
+        self._open()
+
+    def _open(self):
+        import mss
+        self.sct = mss.mss()
+        mons = self.sct.monitors[1:]
+        if not mons:
+            raise RuntimeError("no monitors found")
+        # The primary monitor always sits at the virtual-desktop origin (0,0) - the same coordinate system the
+        # mouse uses. mss does NOT guarantee it is listed first, so pick it by position (not monitors[1]).
+        self.mon = next((m for m in mons if m["left"] == 0 and m["top"] == 0), mons[0])
+        self.w, self.h = self.mon["width"], self.mon["height"]
+        self.layout = [(m["left"], m["top"], m["width"], m["height"]) for m in mons]
+
+    def close(self):
+        sct, self.sct = self.sct, None
+        if sct is not None:
+            try:
+                sct.close()
+            except Exception:
+                pass
+
+    def _grab_once(self, rect):
+        x, y, w, h = (0, 0, self.w, self.h) if rect is None else [int(v) for v in rect]
+        box = {"left": self.mon["left"] + x, "top": self.mon["top"] + y, "width": max(1, w), "height": max(1, h)}
+        return np.ascontiguousarray(np.asarray(self.sct.grab(box))[:, :, :3])  # BGR
+
+    def grab(self, rect=None):
+        with _CAPTURE_LOCK:
+            try:
+                return self._grab_once(rect)
+            except Exception as exc:
+                if "bitblt" not in str(exc).lower() and "graphics function" not in str(exc).lower():
+                    raise
+                log.warning("screen capture failed (%s) - reopening it", exc)
+                self.close()
+                self._open()
+                return self._grab_once(rect)
+
+
+def compute_safe_points(cfg, n=3):
+    """Empty-ground spots to click so a selected tower's info panel closes.
+
+    BTD6 puts that panel on the far left (x < ~430) or - when the tower is on the left half - on the right, in the
+    strip just left of the shop (x ~1245-1650). A click that lands ON the panel does not close it, so only the middle
+    band is usable: the points are the spots in it that are furthest from every tower slot."""
+    pc = cfg.get("pops") or {}
+    x0, x1 = pc.get("safe_x", [480, 1215])
+    y0, y1 = pc.get("safe_y", [130, 990])
+    slots = np.array(cfg.get("slots") or [], dtype=float).reshape(-1, 2)
+    pts = []
+    sc = cfg.get("safe_click")
+    if sc and x0 <= sc[0] <= x1 and y0 <= sc[1] <= y1:
+        pts.append((int(sc[0]), int(sc[1])))
+    grid = np.array([(x, y) for x in range(int(x0), int(x1) + 1, 15) for y in range(int(y0), int(y1) + 1, 15)],
+                    dtype=float)
+    if len(slots):
+        d = np.min(np.linalg.norm(grid[:, None, :] - slots[None, :, :], axis=2), axis=1)
+    else:
+        d = np.full(len(grid), 999.0)
+    while len(pts) < n:
+        score = d.copy()
+        for p in pts:
+            score = np.minimum(score, 0.5 * np.linalg.norm(grid - np.array(p, dtype=float), axis=1))
+        i = int(np.argmax(score))
+        pts.append((int(grid[i][0]), int(grid[i][1])))
+    return pts
+
+
+# ------------------------------------------------------------------------------------ input
+class FailSafeException(Exception):
+    """Raised when the cursor is parked in the top-left corner (the manual kill switch)."""
+
+
+NEVER_KEYS = ("esc", "escape")       # the bot clicks instead: the Claude app reads a synthetic Escape as the user's stop
+
+
+def refuse_escape(k):
+    if str(k).strip().lower() in NEVER_KEYS:
+        raise GameStateError("the bot never presses Escape - click the on-screen button instead (settings cog, back arrow)")
+
+
+class Inputs:
+    def __init__(self):
+        import pydirectinput as pdi
+        pdi.PAUSE = 0.02
+        # pydirectinput's own failsafe fires on EVERY screen corner (the window minimize / close
+        # buttons live in the top-right one), so it is replaced by our own top-left-only check.
+        pdi.FAILSAFE = False
+        self.p = pdi
+
+    def _failsafe(self):
+        try:
+            pos = tuple(self.p.position())
+        except Exception:
+            return
+        if pos == (0, 0):  # fling the mouse into the TOP-LEFT corner to kill the bot
+            raise FailSafeException("cursor is in the top-left corner")
+
+    def move(self, x, y):
+        self._failsafe()
+        self.p.moveTo(int(x), int(y))
+
+    def click(self, x=None, y=None, button="left"):
+        self._failsafe()
+        if x is not None:
+            self.move(x, y)
+            time.sleep(0.08)
+        self.p.mouseDown(button=button)
+        time.sleep(0.04)
+        self.p.mouseUp(button=button)
+
+    def key(self, k, hold=0.05):
+        refuse_escape(k)
+        self._failsafe()
+        self.p.keyDown(k)
+        time.sleep(hold)
+        self.p.keyUp(k)
+
+
+# ------------------------------------------------------------------------------------ anchors
+class Anchor:
+    """A small reference picture that should appear (almost) where it was recorded."""
+
+    def __init__(self, name, rect, template, threshold=0.8, pad=14):
+        self.name, self.rect, self.template, self.threshold, self.pad = name, tuple(rect), template, threshold, pad
+
+    def score(self, frame):
+        x, y, w, h = self.rect
+        H, W = frame.shape[:2]
+        x0, y0 = max(0, x - self.pad), max(0, y - self.pad)
+        x1, y1 = min(W, x + w + self.pad), min(H, y + h + self.pad)
+        win = frame[y0:y1, x0:x1]
+        th, tw = self.template.shape[:2]
+        if win.shape[0] < th or win.shape[1] < tw:
+            return 0.0
+        res = cv2.matchTemplate(win, self.template, cv2.TM_CCOEFF_NORMED)
+        return float(np.nan_to_num(res, nan=0.0, posinf=0.0, neginf=0.0).max())
+
+    def matches(self, frame):
+        return self.score(frame) >= self.threshold
+
+
+def load_anchors(cfg, calib_dir):
+    out = {}
+    for name, spec in cfg.get("anchors", {}).items():
+        path = os.path.join(calib_dir, spec["file"])
+        img = cv2.imread(path)
+        if img is None:
+            log.warning("anchor '%s': template image %s missing - re-run calibrate.py", name, path)
+            continue
+        out[name] = Anchor(name, spec["rect"], img, spec.get("threshold", 0.8), spec.get("pad", 14))
+    return out
+
+
+# ------------------------------------------------------------------------------------ OCR
+class OCR:
+    def __init__(self, ocfg):
+        self.threshold = ocfg.get("threshold", 190)
+        self.scale = ocfg.get("scale", 3)
+        self.backend = None
+        want = ocfg.get("backend", "auto")
+        errors = []
+        if want in ("auto", "rapidocr"):
+            try:
+                from rapidocr_onnxruntime import RapidOCR
+                self.engine = RapidOCR()
+                self.backend = "rapidocr"
+            except Exception as e:
+                errors.append(f"rapidocr: {e}")
+        if self.backend is None and want in ("auto", "tesseract"):
+            try:
+                import pytesseract
+                pytesseract.get_tesseract_version()
+                self.pt = pytesseract
+                self.backend = "tesseract"
+            except Exception as e:
+                errors.append(f"tesseract: {e}")
+        if self.backend is None:
+            raise RuntimeError("No OCR backend available. Run: pip install rapidocr-onnxruntime   (" + "; ".join(errors) + ")")
+
+    def variants(self, img):
+        """Two binarisations of a HUD crop (fixed threshold for bright outlined text, and Otsu)."""
+        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+        gray = cv2.resize(gray, None, fx=self.scale, fy=self.scale, interpolation=cv2.INTER_CUBIC)
+        _, t1 = cv2.threshold(gray, self.threshold, 255, cv2.THRESH_BINARY_INV)      # bright text -> black on white
+        _, t2 = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+        return [cv2.copyMakeBorder(v, 12, 12, 12, 12, cv2.BORDER_CONSTANT, value=255) for v in (t1, t2)]
+
+    def text(self, img):
+        if self.backend == "rapidocr":
+            bgr = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR) if img.ndim == 2 else img
+            try:
+                # the crop is already a single line of text, so skip the (slow, edge-clipping) detector
+                res, _ = self.engine.text_recognizer([bgr])
+                return str(res[0][0]) if res else ""
+            except Exception:  # other rapidocr versions: use the full pipeline
+                res, _ = self.engine(bgr)
+                return " ".join(r[1] for r in res) if res else ""
+        return self.pt.image_to_string(img, config="--psm 7 -c tessedit_char_whitelist=0123456789/$,")
+
+
+# ------------------------------------------------------------------------------------ the game
+class Game:
+    def __init__(self, cfg, calib_dir="calibration", stop_check=None):
+        self.cfg = cfg
+        self.tm = cfg["timing"]
+        self.stop_check = stop_check or (lambda: False)
+        self.screen = Screen()
+        self.io = Inputs()
+        self.ocr = OCR(cfg["ocr"])
+        self.anchors = load_anchors(cfg, calib_dir)
+        self._defeat_restart = cv2.imread(os.path.join(calib_dir, "defeat_restart.png"))
+        self.max_round = cfg["game"]["max_round"]
+        self._check_setup()
+        self.safe_pts = compute_safe_points(cfg)
+        log.info("click-off spots (to close a tower's panel): %s", self.safe_pts)
+
+    def _check_setup(self):
+        problems = []
+        if "money" not in self.cfg["regions"]:
+            problems.append("HUD region 'money' not calibrated")
+        if "play_idle" not in self.anchors:
+            problems.append("anchor 'play_idle' (the Play button) not calibrated")
+        if not self.cfg["slots"]:
+            problems.append("no tower slots recorded")
+        if not self.cfg["safe_click"]:
+            problems.append("no safe_click spot recorded")
+        if (self.screen.w, self.screen.h) != (self.cfg["screen"]["w"], self.cfg["screen"]["h"]):
+            problems.append(f"screen is {self.screen.w}x{self.screen.h} but calibration was done at "
+                            f"{self.cfg['screen']['w']}x{self.cfg['screen']['h']}")
+        if problems:
+            raise GameStateError("Setup incomplete: " + "; ".join(problems) + ". Run calibrate.py.")
+        if "defeat" not in self.anchors and self._defeat_restart is None:
+            log.warning("anchor 'defeat' not calibrated - the bot can't see that screen (strongly recommended)")
+
+    # ---- timing / control ---------------------------------------------------------------
+    def sleep(self, secs):
+        end = time.time() + secs
+        while True:
+            if self.stop_check():
+                raise UserStop()
+            left = end - time.time()
+            if left <= 0:
+                return
+            time.sleep(min(0.1, left))
+
+    def key(self, k):
+        refuse_escape(k)
+        self.io.key(k, self.tm["key_hold"])
+        actions.note("key", "key %s" % k)
+
+    def _in_never_click(self, x, y):
+        for rx, ry, rw, rh in self.cfg.get("never_click") or []:
+            if rx <= x <= rx + rw and ry <= y <= ry + rh:
+                return True
+        return False
+
+    def click(self, x=None, y=None, button="left"):
+        # Safety net for every click: while the Defeat screen is up, nothing may touch its 'Retry Last Round' button.
+        if x is not None and self._in_never_click(x, y) and self.state() == "defeat":
+            raise GameStateError("refusing to click (%s, %s): that is the Defeat screen's Retry Last Round button" % (x, y))
+        self.io.click(x, y, button)
+        if x is not None:
+            self._act_at = (int(x), int(y))
+        at = getattr(self, "_act_at", None)
+        kind = "right click" if button == "right" else "click"
+        actions.note(kind, "click" if at is None else "(%d, %d)" % at)
+
+    def move(self, x, y):
+        self.io.move(x, y)
+        self._act_at = (int(x), int(y))
+        actions.note("move", "move (%d, %d)" % self._act_at)
+
+    # ---- seeing -------------------------------------------------------------------------
+    def frame(self):
+        return self.screen.grab()
+
+    def defeat_restart_at(self, frame=None):
+        """Center of the yellow Restart button on the Defeat screen, or None.
+
+        Retry Last Round adds a fourth button and slides Restart to the left, so a saved picture of the
+        three-button layout does not match. The button is the square yellow one in that row. The pause
+        menu's Restart is blue, and Retry Last Round is green, so neither is taken for it."""
+        f = self.frame() if frame is None else frame
+        H, W = f.shape[:2]
+        y0, y1 = int(H * 0.60), int(H * 0.88)
+        x0, x1 = int(W * 0.20), int(W * 0.78)
+        win = f[y0:y1, x0:x1]
+        hsv = cv2.cvtColor(win, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (8, 90, 120), (40, 255, 255))
+        min_side = int(W * 0.045)
+        max_side = int(W * 0.12)
+        best = None
+        for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(c)
+            if w < min_side or h < min_side or w > max_side or h > max_side:
+                continue
+            # The real button is a solid square in the bottom row. A patch of grass on a bright map
+            # (Monkey Meadow) is the same yellow and nearly the same size, but it is taller than it
+            # is wide, its outline is ragged, and it sits above the button row.
+            if abs(w - h) > 0.12 * max(w, h):
+                continue
+            if cv2.contourArea(c) < 0.88 * w * h:
+                continue
+            cx, cy = x0 + x + w // 2, y0 + y + h // 2
+            if cy < H * 0.70 or cy > H * 0.84:
+                continue
+            if self._in_never_click(cx, cy):
+                continue
+            area = w * h
+            if best is None or area > best[0]:
+                best = (area, int(cx), int(cy))
+        if best is None:
+            return None
+        return best[1], best[2]
+
+    def restart_confirm_at(self, frame=None):
+        """Center of the green RESTART on 'Are you sure you wish to restart?'.
+
+        That dialog is a yellow Cancel beside a green Restart. The pause menu's green Continue has no
+        yellow button beside it, so it is not treated as this dialog."""
+        f = self.frame() if frame is None else frame
+        H, W = f.shape[:2]
+        y0, y1 = int(H * 0.55), int(H * 0.78)
+        x0, x1 = int(W * 0.25), int(W * 0.75)
+        win = f[y0:y1, x0:x1]
+        hsv = cv2.cvtColor(win, cv2.COLOR_BGR2HSV)
+        green = cv2.inRange(hsv, (40, 90, 90), (95, 255, 255))
+        yellow = cv2.inRange(hsv, (10, 120, 140), (35, 255, 255))
+        def wide_button(w, h):
+            # The dialog's Cancel and Restart are wide and short. The round Restart icon on the
+            # Defeat row is square, so it must not count as Cancel.
+            return w >= 280 and 50 <= h <= 180 and w > h * 1.6
+
+        greens, yellows = [], []
+        for c in cv2.findContours(green, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(c)
+            if wide_button(w, h):
+                greens.append((x, y, w, h))
+        for c in cv2.findContours(yellow, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(c)
+            if wide_button(w, h):
+                yellows.append((x, y, w, h))
+        for gx, gy, gw, gh in greens:
+            gcy = gy + gh / 2.0
+            for yx, yy, yw, yh in yellows:
+                if yx + yw < gx + 40 and abs((yy + yh / 2.0) - gcy) < 80:
+                    pt = (int(x0 + gx + gw / 2), int(y0 + gy + gh / 2))
+                    if not self._in_never_click(pt[0], pt[1]):
+                        return pt
+        return None
+
+    def state(self, frame=None):
+        f = self.frame() if frame is None else frame
+        # Defeat is checked before the Play button. The greyed Play button can still sit in the corner
+        # of the Defeat screen, and Retry Last Round moves the yellow Restart off its old spot.
+        # The pause menu leaves the Play button on screen, and a bright map's grass can look like
+        # the yellow Restart button, so the menu is recognised before either of those.
+        if self.pause_restart_at(f) is not None:
+            return "paused"
+        if self.defeat_restart_at(f) is not None or self.restart_confirm_at(f) is not None:
+            return "defeat"
+        for name, label in (("defeat", "defeat"), ("victory", "victory"), ("play_idle", "idle")):
+            a = self.anchors.get(name)
+            if a is not None and a.matches(f):
+                return label
+        if is_reward_splash(f):
+            return "reward"
+        return "other"
+
+    def dismiss_reward(self):
+        """Full-screen reward splash (Insta Monkey!, Level up!, medal ...): any click moves on to the next screen."""
+        if not getattr(self, "_reward_logged", False):
+            self._reward_logged = True
+            log.info("a reward splash is on screen (Insta Monkey / Level up / ...) - clicking through it")
+        with actions.doing("dismiss reward"):
+            self.click(960, 540)
+        self.sleep(1.2)
+
+    def placing_calibrated(self):
+        return "placing" in self.anchors
+
+    def placing_visible(self, frame=None):
+        """True while a tower is glued to the cursor (the red cancel-X shows above the shop)."""
+        a = self.anchors.get("placing")
+        if a is None:
+            return None
+        return a.matches(self.frame() if frame is None else frame)
+
+    def wait_state(self, accept, timeout, poll=0.5):
+        end = time.time() + timeout
+        st = "other"
+        while True:
+            st = self.state()
+            if st in accept or time.time() > end:
+                return st
+            if st == "reward":
+                self.dismiss_reward()
+                continue
+            self.sleep(poll)
+
+    def _read_number(self, region_name, parser, tries=4, need=2, ceiling=None, votes=None):
+        """OCR a HUD number. Each screen capture is read through several image variants; the value
+        wins once at least `need` readings agree and it leads the runner-up. None if it never settles."""
+        rect = self.cfg["regions"].get(region_name)
+        if rect is None:
+            return None
+        if region_name == "money":      # digits only (no $ sign); widen so 4-5 digit amounts aren't clipped
+            rect = [rect[0], rect[1], min(rect[2] + 120, self.screen.w - rect[0]), rect[3]]
+        elif region_name == "round":
+            # The counter is right-aligned: '6/100' (Impoppable, CHIMPS) or '12/60' is a character or two wider than the
+            # '3/80' the box was calibrated on and its left end falls outside it (seen live: the box held only '/100').
+            rect = [max(0, rect[0] - 70), rect[1], rect[2] + 70, rect[3]]
+        seen = Counter()
+        over = Counter()        # votes that were thrown away for being above the ceiling (read_money may still accept them)
+        self.last_over = None
+        first = Counter()       # the same votes, from the fixed-threshold variant alone (it suits the bright outlined digits)
+        # Money: first the text-trimmed strip; if the readings never settle (a lone '$5' trims to a 27px sliver
+        # that one binarisation reads as '3'), fall back to the untrimmed strip, which gives more context.
+        plan = [(True, tries), (False, 2)] if region_name == "money" else [(False, tries)]
+        for trim, n_tries in plan:
+            for _ in range(n_tries):
+                img = self.screen.grab(rect)
+                if trim and region_name == "money":
+                    img = trim_to_text(img)
+                for vi, v in enumerate(self.ocr.variants(img)):
+                    txt = self.ocr.text(v)
+                    if votes is not None:
+                        cands = votes(txt)
+                    else:
+                        val = parser(txt)
+                        cands = [] if val is None else [(val, 1)]
+                    for val, wt in cands:
+                        if ceiling is not None and val > ceiling:
+                            over[val] += wt
+                            self._note_rejected(region_name, img, txt, val, ceiling)
+                            continue
+                        seen[val] += wt
+                        if vi == 0:
+                            first[val] += wt
+                top = seen.most_common(2)
+                if top and top[0][1] >= need and (len(top) == 1 or top[0][1] > top[1][1]):
+                    return top[0][0]
+                self.sleep(0.1)
+        # A dead heat. Seen live on a clean '$45' over the sand of Middle Of The Road: the fixed-threshold variant read
+        # '45' every time while Otsu read '05' / '5', so the vote tied for ever, the stage lost track of the game and
+        # gave up. Settle it for the value only the fixed-threshold variant produced.
+        top = seen.most_common(2)
+        if len(top) == 2 and top[0][1] == top[1][1] and top[0][1] >= need:
+            (a, _), (b, _) = top
+            if first[a] > 0 and first[b] == 0:
+                return a
+            if first[b] > 0 and first[a] == 0:
+                return b
+        if over:
+            # Nothing under the ceiling settled, but one over-ceiling value was read again and again: remember it, the
+            # caller can decide whether it is real (late-game income arrives in thousands within a couple of seconds).
+            val, cnt = over.most_common(1)[0]
+            self.last_over = (val, cnt)
+        return None
+
+    def _note_rejected(self, name, img, txt, val, ceiling):
+        """A HUD reading far above what is possible right now (e.g. a stray glyph next to the digits):
+        ignore it, but keep a few crops so the cause can be inspected."""
+        n = getattr(self, "_rejected", 0)
+        self._rejected = n + 1
+        if n < 20:
+            log.warning("ignored %s reading %r -> %s (ceiling %s)", name, txt, val, ceiling)
+            try:
+                os.makedirs("debug", exist_ok=True)
+                cv2.imwrite(os.path.join("debug", f"{name}_rejected_{n}.png"), img)
+            except Exception:
+                pass
+
+    # ---- tower pop counter ------------------------------------------------------------------
+    # Colour of the panel's title bar when it is tan (BGR). Most panels have a purple bar, but some towers' panels have a tan
+    # one - and with only the purple test those towers could never be selected as far as the bot could tell: a Desperado, a
+    # Dart Monkey and a Monkey Sub each ate 9-23 'did not select a tower' misses in one game, with the tower on screen selected.
+    TAN_BAR = (94, 153, 192)
+
+    def _panel_side(self, frame):
+        """The tower info panel opens on the left or right of the map (opposite the tower). Find it by its title bar - purple,
+        or tan for some towers. Returns 'left', 'right' or None (no panel open)."""
+        pc = self.cfg["pops"]
+        y0, y1 = pc["bar_y"], pc["bar_y"] + pc["bar_h"]
+        best, side = 0.0, None
+        tan = np.array(self.TAN_BAR, dtype=int)
+        for name in ("left", "right"):
+            cx = pc[name + "_cx"]
+            patch = frame[y0:y1, max(0, cx - 140): cx + 140].astype(int)
+            if patch.size == 0:
+                continue
+            b, g, r = patch[..., 0], patch[..., 1], patch[..., 2]
+            purple = float(((b - g > 35) & (r - g > 20)).mean())
+            tan_frac = float((np.abs(patch - tan).max(axis=2) <= 18).mean())      # (bare ground is never this uniform)
+            frac = max(purple, 0.6 * tan_frac)                                    # tan needs a quarter of the strip
+            if frac > best:
+                best, side = frac, name
+        return side if best >= 0.15 else None
+
+    @staticmethod
+    def _blank_pop_icon(crop):
+        """The red pop icon (plus its spiky white burst) sits left of the number. Find the red fist and paint out
+        its whole column band, so only the digits stay white."""
+        b, g, r = crop[..., 0].astype(int), crop[..., 1].astype(int), crop[..., 2].astype(int)
+        red = (r > 170) & (g < 90) & (b < 90) & (r - g > 100)
+        band = ((r > 200) & (g > 150) & (b < 130)) | ((b - g > 35) & (r - g > 20))     # gold / purple title-bar edge
+        if band.any():
+            band = cv2.dilate(band.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            crop = crop.copy()
+            crop[band] = 0
+        per_col = red.sum(axis=0)
+        cols = np.where(per_col >= 2)[0]
+        if cols.size == 0:
+            return crop
+        runs, start, prev = [], cols[0], cols[0]
+        for c in cols[1:]:
+            if c - prev > 3:
+                runs.append((start, prev))
+                start = c
+            prev = c
+        runs.append((start, prev))
+        lo, hi = max(runs, key=lambda ab: per_col[ab[0]: ab[1] + 1].sum())     # the biggest red blob = the icon
+        out = crop.copy()
+        out[:, max(0, lo - 6): min(crop.shape[1], hi + 16)] = 0      # burst reaches ~14px past the red, digits start ~19
+        return out
+
+    def read_pops(self, tries=3, debug_dir=None):
+        """Pop count of the tower whose info panel is open. None if there is no panel or the digits never settle."""
+        pc = self.cfg["pops"]
+        frame = None
+        side = None
+        for _ in range(3):                                  # the panel slides in; give it a moment
+            frame = self.frame()
+            side = self._panel_side(frame)
+            if side:
+                break
+            self.sleep(0.25)
+        if side is None:
+            return None
+        cx = pc[side + "_cx"]
+        seen = Counter()
+        for trim, n_tries in ((True, tries), (False, 2)):
+            for i in range(n_tries):
+                if i or not trim:
+                    frame = self.frame()
+                crop = frame[pc["y"]: pc["y"] + pc["h"], max(0, cx - pc["half_w"]): cx + pc["half_w"]]
+                masked = self._blank_pop_icon(crop)
+                img = trim_to_text(masked) if trim else masked
+                if debug_dir:
+                    os.makedirs(debug_dir, exist_ok=True)
+                    tag = ("trim" if trim else "full") + str(i)
+                    cv2.imwrite(os.path.join(debug_dir, f"pops_{tag}_crop.png"), crop)
+                    cv2.imwrite(os.path.join(debug_dir, f"pops_{tag}_in.png"), img)
+                for v in self.ocr.variants(img):
+                    txt = self.ocr.text(v)
+                    if debug_dir:
+                        log.info("pops OCR (%s%d): %r", "trim" if trim else "full", i, txt)
+                    for val, wt in money_votes(txt):
+                        seen[val] += wt
+                top = seen.most_common(2)
+                if top and top[0][1] >= 2 and (len(top) == 1 or top[0][1] > top[1][1]):
+                    return top[0][0]
+                self.sleep(0.1)
+        return None
+
+    def read_upgrade_prices(self, want=None, tries=3):
+        """Prices printed on the three upgrade buttons of the open tower panel: {path index: price}. A path with no price on
+        it (locked, closed, needs water, maxed) is simply missing. A price counts once two looks agree and none disagrees.
+        `want` = the paths that matter (stops early once they are settled, the others are read on the way)."""
+        uc = self.cfg.get("upgrade_prices") or {}
+        rows = uc.get("rows", [537, 687, 836])
+        dx, hw, hh = uc.get("dx", 108), uc.get("half_w", 64), uc.get("half_h", 20)
+        pc = self.cfg["pops"]
+        seen = [Counter() for _ in rows]
+
+        def settled(i):
+            top = seen[i].most_common(2)
+            return bool(top) and top[0][1] >= 2 and (len(top) == 1 or top[0][1] > top[1][1])
+
+        for n in range(tries):
+            frame = self.frame()
+            side = self._panel_side(frame)
+            if side is None:
+                self.sleep(0.2)
+                continue
+            cx = pc[side + "_cx"] + dx
+            for i, py in enumerate(rows):
+                crop = frame[max(0, py - hh): py + hh, max(0, cx - hw): cx + hw]
+                for img in price_digits_images(crop):
+                    v = price_from_text(self.ocr.text(img))
+                    if v:
+                        seen[i][v] += 1
+            targets = [i for i in range(len(rows)) if want is None or i in want]
+            if n >= 1 and all(settled(i) for i in targets) and (n >= 2 or all(settled(i) or not seen[i] for i in range(len(rows)))):
+                break
+            self.sleep(0.12)
+        return {i: seen[i].most_common(1)[0][0] for i in range(len(rows)) if settled(i)}
+
+    def dump_money(self, tag, limit=40):
+        """Debug aid: save the money strip (and log what each OCR variant reads) for the first few actions."""
+        n = getattr(self, "_dumped", 0)
+        rect = self.cfg["regions"].get("money")
+        if n >= limit or not rect:
+            return
+        self._dumped = n + 1
+        rect = [rect[0], rect[1], min(rect[2] + 120, self.screen.w - rect[0]), rect[3]]
+        img = self.screen.grab(rect)
+        texts = [self.ocr.text(v) for v in self.ocr.variants(trim_to_text(img))]
+        try:
+            os.makedirs("debug", exist_ok=True)
+            cv2.imwrite(os.path.join("debug", f"after_{n:02d}_{tag}.png"), img)
+        except Exception:
+            pass
+        log.info("money strip %s -> %s", tag, texts)
+
+    def read_money(self, ceiling=None):
+        v = self._read_number("money", parse_int, ceiling=ceiling, votes=money_votes)
+        if v is None:
+            n = getattr(self, "_failed", 0)
+            self._failed = n + 1
+            if n < 10:
+                try:
+                    rect = self.cfg["regions"]["money"]
+                    rect = [rect[0], rect[1], min(rect[2] + 120, self.screen.w - rect[0]), rect[3]]
+                    os.makedirs("debug", exist_ok=True)
+                    cv2.imwrite(os.path.join("debug", f"money_unreadable_{n}.png"), self.screen.grab(rect))
+                    cv2.imwrite(os.path.join("debug", f"money_unreadable_{n}_full.png"), self.frame())
+                except Exception:
+                    pass
+            err = GameStateError("could not read the money counter (check the 'money' region with diagnose.py)")
+            err.over = getattr(self, "last_over", None)      # (value, votes) of a stable reading above the ceiling, if any
+            raise err
+        return v
+
+    def read_lives(self, default=None):
+        # No mode has more than ~225 lives. A glowing heart (the '+25' bonus-lives badge, seen on Deflation) bleeds into the
+        # left edge of the box and one binarisation then reads '1200' for '200': the two readings tied and the read failed.
+        v = self._read_number("lives", parse_int, tries=4, ceiling=500)
+        return default if v is None else v
+
+    def read_round(self, tries=4):
+        return self._read_number("round", lambda t: parse_round(t, self.max_round), tries=tries)
+
+    def read_round_range(self):
+        """The HUD round counter reads 'first/last' at the start of a game ('3/80', '6/100', '31/40'): (3, 80) etc."""
+        def parse(t):
+            m = re.search(r"(\d+)\s*[/\\]\s*(\d+)", t or "")
+            return (int(m.group(1)), int(m.group(2))) if m else None
+        return self._read_number("round", parse, tries=4)
+
+    def peek_hud(self):
+        """One quick look at cash, lives and the round. A miss is None; nothing is written to disk."""
+        return {
+            "money": self._read_number("money", parse_int, tries=2, need=1, votes=money_votes),
+            "lives": self._read_number("lives", parse_int, tries=2, need=1, ceiling=500),
+            "round": self._read_number("round", lambda t: parse_round(t, max(self.max_round, 140)), tries=2, need=1),
+        }
+
+    def review_continue_at(self, frame=None):
+        """Center of the blue Continue button on the Review Map screen.
+
+        The word under the magnifying glass is part of the picture but not the button, so the click goes
+        on the blue icon itself."""
+        f = self.frame() if frame is None else frame
+        H, W = f.shape[:2]
+        y0, x0 = int(H * 0.75), int(W * 0.78)
+        win = f[y0:, x0:]
+        hsv = cv2.cvtColor(win, cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, (90, 180, 160), (120, 255, 255))
+        best = None
+        for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(c)
+            if w < 50 or h < 50 or w > 260 or h > 260:
+                continue
+            if abs(w - h) > 0.45 * max(w, h):
+                continue
+            if cv2.contourArea(c) < 0.35 * w * h:
+                continue
+            area = w * h
+            if best is None or area > best[0]:
+                best = (area, int(x0 + x + w / 2), int(y0 + y + h / 2))
+        if best is None:
+            return None
+        return best[1], best[2]
+
+    # ---- acting -------------------------------------------------------------------------
+    def press_start(self):
+        with actions.doing("start round"):
+            self.key(self.cfg["keys"]["start"])
+
+    def ensure_fast_forward(self):
+        a = self.anchors.get("ff_on")
+        if a is None:
+            return
+        for _ in range(3):
+            f = self.frame()
+            if a.matches(f):
+                return
+            if self.state(f) != "other":
+                return  # round already over - don't press space and start another
+            with actions.doing("fast forward"):
+                self.key(self.cfg["keys"]["start"])
+            self.sleep(0.6)
+
+    def panel_open(self):
+        """'left' / 'right' while a tower's info panel is showing, else None."""
+        return self._panel_side(self.frame())
+
+    def wait_panel(self, timeout=1.0):
+        """Wait for a tower's info panel to slide in (i.e. the click really selected a tower)."""
+        end = time.time() + timeout
+        while True:
+            side = self.panel_open()
+            if side or time.time() >= end:
+                return side
+            self.sleep(0.15)
+
+    def deselect(self):
+        """Click off the selected tower and make sure its panel really closed. (The old fixed click-off spot sat
+        inside the right-hand panel, so for towers on the left half the panel stayed open and covered the slots
+        behind it - later clicks hit the panel instead of the monkeys.)"""
+        for i, (x, y) in enumerate(self.safe_pts):
+            with actions.doing("close panel"):
+                self.click(x, y)
+            self.sleep(0.25)
+            if self.panel_open() is None:
+                return True
+            if i == 0:
+                self.sleep(0.25)          # maybe just a slow slide-out: look once more before the next spot
+                if self.panel_open() is None:
+                    return True
+        log.warning("a tower panel is still open after clicking off at %s", self.safe_pts)
+        return False
+
+    def ensure_closed(self):
+        """Close any tower panel left open before clicking a slot (it can sit right on top of the slot)."""
+        if self.panel_open() is not None:
+            self.deselect()
+
+    def focus(self):
+        """Click an empty patch of ground so BTD6 (not the console window the bot was started from)
+        owns keyboard focus. Harmless on the map and on the Defeat/Victory screens."""
+        from btd6ai import winutil
+        ok = winutil.focus_window()
+        if ok is False and not getattr(self, "_focus_warned", False):
+            self._focus_warned = True
+            log.warning("could not bring the BTD6 window to the front (title not found?) - clicking it instead")
+        elif ok:
+            self.sleep(0.2)
+        x, y = self.safe_pts[0]
+        with actions.doing("focus"):
+            self.click(x, y)
+        self.sleep(0.3)
+
+    def bring_to_front(self):
+        """Raise the BTD6 window (and restore it if minimized) WITHOUT clicking anything - on a menu screen a click could
+        press a button. The campaign starts from a console window or File Explorer sitting on top of the game; without
+        this its Escape key and clicks went to that window instead of the game."""
+        from btd6ai import winutil
+        ok = winutil.focus_window()
+        if ok is False and not getattr(self, "_front_warned", False):
+            self._front_warned = True
+            log.warning("could not bring the BTD6 window to the front: %s", winutil.LAST_WHY or "unknown")
+        elif ok:
+            self.sleep(0.3)
+        return ok
+
+    @staticmethod
+    def find_merge_button(frame, side):
+        """The Beast Handler's purple 'Merge' button. It floats just outside the info panel (left of it when the panel is
+        on the right, right of it when the panel is on the left), level with the path row that can merge. It only
+        exists while the game knows a handler to merge into. Returns (x, y) in frame pixels, or None."""
+        h, w = frame.shape[:2]
+        s = w / 1456.0                                    # the layout below was measured on a 1456-wide frame
+        x0, x1 = (820, 960) if side == "right" else (300, 440)
+        y0, y1 = 300, 700
+        hsv = cv2.cvtColor(frame[int(y0 * s):int(y1 * s), int(x0 * s):int(x1 * s)], cv2.COLOR_BGR2HSV)
+        mask = ((hsv[..., 0] >= 125) & (hsv[..., 0] <= 150) & (hsv[..., 1] >= 110) & (hsv[..., 2] >= 120)).astype(np.uint8)
+        n, _, stats, cent = cv2.connectedComponentsWithStats(mask)
+        best = None
+        for i in range(1, n):
+            bw, bh, area = stats[i, cv2.CC_STAT_WIDTH], stats[i, cv2.CC_STAT_HEIGHT], stats[i, cv2.CC_STAT_AREA]
+            if area < 1500 * s * s or not (40 * s <= bw <= 95 * s and 40 * s <= bh <= 95 * s):
+                continue                                  # a purple bloon or a speck, not a ~65 px square button
+            if best is None or area > best[0]:
+                best = (area, cent[i][0] + x0 * s, cent[i][1] + y0 * s)
+        return None if best is None else (int(round(best[1])), int(round(best[2])))
+
+    def cancel_placement(self):
+        """Drop a tower that is stuck to the cursor: right-click, and if the red cancel-X above the shop is
+        still there, click that X. (A banana farm once stayed glued to the cursor after a plain right-click.)"""
+        for _ in range(3):
+            if self.placing_calibrated():
+                # Seen live: a right-click does NOT cancel a ghost tower in this game, the red X does.
+                x, y, w, h = self.anchors["placing"].rect
+                with actions.doing("cancel placement"):
+                    self.click(x + w // 2, y + h // 2)
+                self.sleep(0.25)
+                if self.placing_visible() is not True:
+                    return
+            with actions.doing("cancel placement"):
+                self.click(button="right")
+            self.sleep(0.2)
+            if self.placing_visible() is not True:
+                return
+        log.warning("could not get rid of the tower attached to the cursor")
+
+    def clear_placement(self):
+        """Call before any action: if a ghost tower is still attached from an earlier failure, drop it."""
+        if self.placing_visible() is True:
+            log.warning("a tower was still attached to the cursor - cancelling it")
+            self.cancel_placement()
+
+    def click_checked(self, x, y):
+        """Click that refuses to touch a never-click area. The CHIMPS Defeat screen has a 'Retry Last Round' button;
+        using it would void the black medal, so no scripted menu click may ever land on it."""
+        if self._in_never_click(x, y):
+            raise GameStateError("refusing to click (%s, %s): inside a never-click area (Retry Last Round)" % (x, y))
+        self.click(x, y)
+
+    def run_sequence(self, steps):
+        from contextlib import nullcontext
+        for st in steps:
+            name = st.get("what")
+            with actions.doing(name) if name else nullcontext():
+                if st.get("type") == "key":
+                    self.key(st["key"])
+                else:
+                    self.click_checked(st["x"], st["y"])
+            self.sleep(st.get("wait", 2.0))
+
+    def end_screen_reset(self, kind):
+        if kind == "defeat":
+            self._leave_defeat()
+            return
+        seq = self.cfg["reset"].get(kind) or []
+        if not seq:
+            raise GameStateError(f"game is on the {kind} screen but no '{kind}' reset sequence was recorded "
+                                 f"(python calibrate.py --only reset_{kind})")
+        self.sleep(self.tm["after_end_wait"])
+        # reset.<kind>_alt = further sequences to try when the first one left us on the same screen (a click that
+        # landed between two buttons does nothing, so a wrong guess is harmless).
+        seqs = [seq] + list(self.cfg["reset"].get(kind + "_alt") or [])
+        with actions.doing(kind):
+            for i, s in enumerate(seqs):
+                self.run_sequence(s)
+                if i == len(seqs) - 1 or self.state() != kind:
+                    break
+                log.info("still on the %s screen - trying the alternative button layout", kind)
+        self._wait_fresh_game()
+
+    def _leave_defeat(self):
+        """Click the yellow Restart, then the green confirm. The button moves when Retry Last Round is shown,
+        so the click follows the button instead of a fixed spot."""
+        self.focus()
+        self.sleep(self.tm["after_end_wait"])
+        confirm = self.restart_confirm_at()
+        if confirm is None:
+            found = self.defeat_restart_at()
+            if found is not None:
+                pt = found
+            else:
+                seq = (self.cfg["reset"].get("defeat") or [{}])[0]
+                pt = (int(seq.get("x", 0)), int(seq.get("y", 0)))
+            log.info("defeat screen: clicking Restart at (%s, %s)", pt[0], pt[1])
+            with actions.doing("defeat restart"):
+                self.click(pt[0], pt[1])
+            self.sleep(1.2)
+            if self.state() == "idle":
+                self._wait_fresh_game()
+                return
+            confirm = self.restart_confirm_at()
+        if confirm is None:
+            seq = self.cfg["reset"].get("defeat") or []
+            if len(seq) > 1:
+                confirm = (int(seq[1]["x"]), int(seq[1]["y"]))
+        if confirm is not None:
+            log.info("defeat screen: confirming restart at (%s, %s)", confirm[0], confirm[1])
+            with actions.doing("confirm restart"):
+                self.click(confirm[0], confirm[1])
+        self._wait_fresh_game()
+
+    def _colored_squares(self, frame, lo, hi, y0f, y1f, min_frac, max_frac):
+        """Centers of roughly square saturated buttons in a horizontal band of `frame`."""
+        H, W = frame.shape[:2]
+        y0, y1 = int(H * y0f), int(H * y1f)
+        if y1 <= y0:
+            return []
+        hsv = cv2.cvtColor(frame[y0:y1], cv2.COLOR_BGR2HSV)
+        mask = cv2.inRange(hsv, lo, hi)
+        out = []
+        min_side, max_side = int(W * min_frac), int(W * max_frac)
+        for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
+            x, y, w, h = cv2.boundingRect(c)
+            if w < min_side or h < min_side or w > max_side or h > max_side:
+                continue
+            if abs(w - h) > 0.35 * max(w, h):
+                continue
+            if cv2.contourArea(c) < 0.45 * w * h:
+                continue
+            out.append((int(x + w // 2), int(y0 + y + h // 2), int(w), int(h)))
+        return out
+
+    def settings_at(self, frame=None):
+        """Center of the bright blue settings gear, or None. It sits by the round counter and slides left
+        while a tower's panel is open, so a saved point is only a fallback."""
+        f = self.frame() if frame is None else frame
+        found = self._colored_squares(f, (85, 150, 180), (115, 255, 255), 0.0, 0.16, 0.02, 0.06)
+        if not found:
+            return None
+        return max(found, key=lambda b: b[0])[:2]
+
+    def pause_restart_at(self, frame=None):
+        """Center of the pause menu's blue RESTART: the cyan square just left of the green Continue.
+        None when that menu is not open. The Defeat screen's Restart is yellow, so it is not this button."""
+        f = self.frame() if frame is None else frame
+        greens = self._colored_squares(f, (40, 120, 140), (85, 255, 255), 0.62, 0.92, 0.04, 0.12)
+        cyans = self._colored_squares(f, (85, 150, 180), (115, 255, 255), 0.62, 0.92, 0.04, 0.12)
+        if not greens or not cyans:
+            return None
+        gx, gy = max(greens, key=lambda b: b[2] * b[3])[:2]
+        left = [b for b in cyans if b[0] < gx - 30 and abs(b[1] - gy) < 50]
+        if not left:
+            return None
+        # RESTART is the cyan square just left of Continue, and HOME sits one gap further left.
+        # The Defeat screen's Review Map is also a blue square left of a green button, but the
+        # button beside that is yellow, so the gap to the next blue square is twice as wide.
+        restart = max(left, key=lambda b: b[0])
+        gap = gx - restart[0]
+        if not any(abs((restart[0] - b[0]) - gap) < 80 and abs(b[1] - gy) < 40 for b in left if b is not restart):
+            return None
+        return restart[:2]
+
+    def pause_continue_at(self, frame=None):
+        """Center of the pause menu's green Continue, or None when that menu is not open."""
+        f = self.frame() if frame is None else frame
+        if self.pause_restart_at(f) is None:
+            return None
+        greens = self._colored_squares(f, (40, 120, 140), (85, 255, 255), 0.62, 0.92, 0.04, 0.12)
+        if not greens:
+            return None
+        return max(greens, key=lambda b: b[2] * b[3])[:2]
+
+    def dismiss_pause(self):
+        """Close the pause menu with Continue. Restart is the other button, and clicking it asks to start over."""
+        pt = self.pause_continue_at()
+        if pt is None:
+            return False
+        log.info("pause menu: clicking Continue at (%s, %s)", pt[0], pt[1])
+        with actions.doing("continue"):
+            self.click(pt[0], pt[1])
+        self.sleep(0.8)
+        return True
+
+    def restart_game(self):
+        """Open the pause menu with the settings gear, then Restart, then the green confirm.
+
+        The gear is a toggle: clicking it while the menu is already open closes the menu, and the
+        following Restart click then lands on the map. So the gear is only pressed when the menu
+        is not already showing, and the click follows the gear the screen actually has."""
+        seq = self.cfg["reset"].get("restart") or []
+        if len(seq) < 3:
+            raise GameStateError("need to restart the game but no 'restart' sequence was recorded "
+                                 "(python calibrate.py --only reset_restart)")
+        self.clear_placement()
+        self.ensure_closed()
+        saved_gear = (int(seq[0]["x"]), int(seq[0]["y"]))
+        saved_confirm = (int(seq[2]["x"]), int(seq[2]["y"]))
+        restart = self.pause_restart_at()
+        if restart is None:
+            seen = self.settings_at()
+            gear = seen or saved_gear
+            if seen is None:
+                log.info("settings gear not seen - clicking the saved point (%s, %s)", gear[0], gear[1])
+            else:
+                log.info("settings gear at (%s, %s)", gear[0], gear[1])
+            with actions.doing("settings"):
+                self.click(gear[0], gear[1])
+            self.sleep(seq[0].get("wait", 1.2))
+            deadline = time.time() + 2.5
+            while restart is None and time.time() < deadline:
+                restart = self.pause_restart_at()
+                if restart is None:
+                    self.sleep(0.25)
+            if restart is None:
+                raise GameStateError("the settings click at (%s, %s) did not open the pause menu" % (gear[0], gear[1]))
+        else:
+            log.info("pause menu is already open - not pressing the settings gear again")
+        log.info("pause menu: clicking Restart at (%s, %s)", restart[0], restart[1])
+        with actions.doing("restart"):
+            self.click(restart[0], restart[1])
+        self.sleep(seq[1].get("wait", 1.2))
+        confirm = None
+        deadline = time.time() + 2.5
+        while confirm is None and time.time() < deadline:
+            confirm = self.restart_confirm_at()
+            if confirm is None:
+                self.sleep(0.25)
+        if confirm is None:
+            confirm = saved_confirm
+            log.info("restart confirm not seen - clicking the saved point (%s, %s)", confirm[0], confirm[1])
+        else:
+            log.info("confirming restart at (%s, %s)", confirm[0], confirm[1])
+        with actions.doing("confirm restart"):
+            self.click(confirm[0], confirm[1])
+        self._wait_fresh_game()
+
+    def menu_reset(self):
+        """From the main menu: Play -> map -> difficulty -> mode (recorded as reset.from_menu)."""
+        seq = self.cfg["reset"].get("from_menu") or []
+        if not seq:
+            raise GameStateError("no 'from_menu' sequence configured")
+        with actions.doing("menu"):
+            self.run_sequence(seq)
+        self._wait_fresh_game()
+
+    def _wait_fresh_game(self):
+        st = self.wait_state(("idle", "paused"), self.tm["reset_idle_timeout"])
+        if st == "paused":
+            self.dismiss_pause()
+            st = self.wait_state(("idle",), 20)
+        if st != "idle" and self.try_recover():
+            st = self.wait_state(("idle",), 30)
+        if st != "idle":
+            raise GameStateError("after the reset sequence the Play button never appeared")
+        self.sleep(1.0)
+        self.dismiss_popup()
+
+    def dismiss_popup(self):
+        """Some modes open an info popup at the start of every game (Half Cash: 'HALF CASH ... OK'). It blocks all
+        input, so click its OK button (reset.popup_ok = [x, y]); harmless on the plain map if it isn't there."""
+        spot = self.cfg["reset"].get("popup_ok")
+        if not spot:
+            return
+        for _ in range(2):
+            with actions.doing("dismiss popup"):
+                self.click(spot[0], spot[1])
+            self.sleep(1.2)
+
+    def try_recover(self):
+        """Click through popups (level-ups, rewards, ...) using the spots recorded in calibration."""
+        spots = self.cfg["reset"].get("recover") or []
+        for st in spots:
+            with actions.doing("dismiss popup"):
+                self.run_sequence([st])
+            if self.state() in ("idle", "defeat", "victory"):
+                return True
+        return False
+
+    # ---- debugging ----------------------------------------------------------------------
+    def dump_debug(self, out_dir):
+        os.makedirs(out_dir, exist_ok=True)
+        cv2.imwrite(os.path.join(out_dir, "full.png"), self.frame())
+        for name in ("money", "lives", "round"):
+            rect = self.cfg["regions"].get(name)
+            if rect is None:
+                continue
+            img = self.screen.grab(rect)
+            cv2.imwrite(os.path.join(out_dir, f"{name}_raw.png"), img)
+            for i, v in enumerate(self.ocr.variants(img)):
+                cv2.imwrite(os.path.join(out_dir, f"{name}_v{i}.png"), v)
