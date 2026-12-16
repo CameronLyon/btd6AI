@@ -27,6 +27,38 @@ def send_command(runs_dir, cmd):
     os.replace(tmp, path)
 
 
+def send_remote(runs_dir, cmd):
+    """A command for the trainer window itself (start, stop, shut down). The training loop does not read these."""
+    folder = os.path.join(ui_dir(runs_dir), "remote")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "cmd_%d.json" % time.time_ns())
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(cmd, f)
+    os.replace(tmp, path)
+
+
+def take_remote(runs_dir):
+    """Commands waiting for the trainer window, oldest first. Each one is removed as it is read."""
+    folder = os.path.join(runs_dir, "_ui", "remote")
+    if not os.path.isdir(folder):
+        return []
+    out = []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(folder, name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                item = json.load(f)
+            os.remove(path)
+        except (OSError, ValueError):
+            continue
+        if isinstance(item, dict):
+            out.append(item)
+    return out
+
+
 def heartbeat_path(runs_dir):
     return os.path.join(runs_dir, "_ui", "heartbeat")
 
@@ -176,6 +208,17 @@ class Presence:
             pass
 
 
+def _threats(env):
+    """Special bloons in the round being played, or about to be started."""
+    model = getattr(env, "model", None)
+    if model is None or not hasattr(model, "threat_text"):
+        return "—"
+    try:
+        return model.threat_text(getattr(env, "rounds_done", 0))
+    except Exception:
+        return "—"
+
+
 class LiveFeed:
     def __init__(self, runs_dir, run_name, log_path=""):
         self.runs = runs_dir
@@ -239,6 +282,20 @@ class LiveFeed:
             if isinstance(item, dict):
                 out.append(item)
         return out
+
+    def note_net_update(self, finished):
+        """A network update is about to start. `finished` is how many updates have already completed."""
+        self._net_seq = int(getattr(self, "_net_seq", 0)) + 1
+        path = os.path.join(ui_dir(self.runs), "net_update.json")
+        payload = {"n": int(finished) + 1, "seq": self._net_seq, "ts": time.time(), "run": self.run}
+        tmp = path + ".tmp"
+        try:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(payload, f)
+            os.replace(tmp, path)
+        except OSError:
+            pass
 
     def note_decision(self, env, agent, obs, mask, action, reason, info, force=False):
         now = time.time()
@@ -334,10 +391,13 @@ class LiveFeed:
             "curiosity_left": round(float(getattr(env, "_curiosity_left", 0.0)), 2),
             "disabled": disabled[:12],
             "towers": env.model.describe() if getattr(env, "model", None) is not None else "",
+            "threats": _threats(env),
             "best": self.meta.get("best", 0),
             "avg10": self.meta.get("avg10", 0),
             "wins": self.meta.get("wins", 0),
             "recent": self.meta.get("recent") or [],
+            "last_score": self.meta.get("last_score") or "",
+            "learned": self.meta.get("learned") or "",
             "loss": self.meta.get("loss", ""),
             "gamma": float(agent.cfg.get("gamma", 0.0)),
             "n_step": int(agent.cfg.get("n_step", 0)),
@@ -357,6 +417,8 @@ class LiveFeed:
             payload["event"] = info.get("event") or ""
             payload["detail"] = info.get("desc") or ""
             payload["step_reward"] = round(float(info.get("reward") or 0.0), 3)
+            if info.get("status") == "defeat" and info.get("desc"):
+                payload["did"] = info["desc"]
         want = []
         q = None
         try:

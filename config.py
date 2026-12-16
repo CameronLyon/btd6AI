@@ -75,8 +75,11 @@ DEFAULT_CONFIG = {
     # a text file saying what the bot is saving up for (keep it open in Notepad on the other monitor); path is relative to the
     # bot's folder
     "notepad": {"enabled": True, "file": "saving_for.txt"},
+    # The live score is btd6ai/scoring.py: +1 a round, +1.1 when that round loses no lives,
+    # +50 for a win, -20 for a loss, -0.1 per life lost, +0.1 per life gained.
+    # The keys below stay so an older config.json still loads. The trainer does not pay them.
     "reward": {
-        "progress": 1.0,        # per round survived
+        "progress": 1.0,        # unused by the trainer; the round points live in scoring.py
         "life_penalty": 0.02,   # per life leaked
         "defeat_penalty": 10.0,       # losing the game: this flat part (was 3.0 in all: a loss cost less than three rounds of progress) ...
         "defeat_per_round": 0.5,      # ... plus this for every round of the mode that was never played (the mode's own last round counts)
@@ -93,12 +96,6 @@ DEFAULT_CONFIG = {
         "zero_pop_penalty": 1.0,
         "zero_pop_cash_scale": 0.0,
         "zero_pop_cap": 2.0,
-        # OFF: a per-tower sum of pops-per-dollar paid more for spreading the same money over more towers (it leaned to a full
-        # board of 15) and flattened every upgrade (each dollar put into a tower lowers its ratio). The code stays for a rerun.
-        "pop_ratio_coef": 0.0,    # per tower, at game end: reward = coef x min(pops / $ spent on it, cap), given to the step that bought it
-        "pop_ratio_cap": 3.0,     # (pops per dollar) so one lucky tower can not swamp everything else; 0 coef = switched off
-        "income_ratio_coef": 0.0,   # towers that make money (Banana Farm: its counter is cash generated, not pops): reward =
-        "income_ratio_cap": 3.0,    # coef x min(cash generated / $ spent on it, cap), same step, same scale. Only ever a bonus.
         # Paid on the upgrade step itself, for ANY tower: the upgrade that takes a path to tier 4, and a bigger one for the
         # upgrade that takes it to tier 5 (a tower that gets all the way there earns both). 0 = off.
         "tier4_bonus": 2.0,
@@ -110,11 +107,26 @@ DEFAULT_CONFIG = {
         "tier5_end_coef": 2.0,
         "tier5_end_scale": 20000.0,
         "tier5_end_cross_min": 2,
-        # End of a game: each tower that actually popped (or a farm that made cash) earns
-        # min(cap, coef * log(pops) / log(money spent)) on the step that bought it. Bounded, so a full board
-        # cannot drown the +1 per round. 0 = off.
+        # End of a game: each tower that popped (or a farm that made cash) and stood at least 2 rounds earns
+        # min(cap, coef * log(pops per round stood) / log(money spent)) on the step that bought it.
+        # Per round, so a tower placed early is not paid more than one placed later for the same rate.
+        # Bounded, so a full board cannot drown the +1 per round. 0 = off.
         "outcome_coef": 0.45,
         "outcome_cap": 1.25,
+        # When on, the three lessons above (0 pops, stuck below tier 3, the log outcome) are replaced by one grade:
+        # pops per $1,000 per round the tower stood, split across the buy and its upgrades, capped so it stays in the tens.
+        # A tower with 0 pops scores 0. Village and Glue have their own grades (see btd6ai/grading.py).
+        "job_grade": True,
+        "grade_per_eff": 0.15,
+        "grade_cap": 20.0,
+        "special_penalty": 3.0,
+        "village_per_neighbor": 1.5,
+        "village_place_cap": 8.0,
+        "village_lift_scale": 0.12,
+        "village_lift_cap": 12.0,
+        "glue_min_games": 3,
+        "glue_cap": 12.0,
+        "glue_lead_bonus": 4.0,
         # While playing: the first time this map tries an action it earns `curiosity_bonus` (start earns the smaller
         # `curiosity_start`). Repeats pay bonus/sqrt(times tried). The whole game cannot earn more than `curiosity_cap`.
         "curiosity_bonus": 0.30,

@@ -49,9 +49,11 @@ TOWER_LIST = [
     {"name": "monkey_sub", "hotkey": "x", "base_cost": 325, "water": True},
     {"name": "monkey_buccaneer", "hotkey": "c", "base_cost": 500, "water": True},
     {"name": "monkey_ace", "hotkey": "v", "base_cost": 800, "big": True},
-    # must_have: the top path to tier 2 (Quad Darts, then Pursuit) comes first - until then the Heli just follows the mouse; the
-    # game switches it to Pursuit by itself when that upgrade is bought
-    {"name": "heli_pilot", "hotkey": "b", "base_cost": 1600, "big": True, "must_have": [[0, 2]], "no_target": True},
+    # buy_with: do not offer the Heli until the bank covers the place plus Quad Darts and Pursuit (Hard: 1620+865+540 = 3025).
+    # Those two are bought in the same action as the placement, then Tab is pressed pursuit_tabs times (Follow Mouse, Lock,
+    # Patrol, Pursuit). must_have is the fallback if one of those buys does not go through.
+    {"name": "heli_pilot", "hotkey": "b", "base_cost": 1600, "big": True, "must_have": [[0, 2]],
+     "buy_with": [[0, 2]], "pursuit_tabs": 3, "no_target": True},
     {"name": "super_monkey", "hotkey": "s", "base_cost": 2500, "big": True},
     {"name": "ninja_monkey", "hotkey": "d", "base_cost": 500},
     {"name": "alchemist", "hotkey": "f", "base_cost": 550},
@@ -195,7 +197,12 @@ MODES = [
     {"id": "hard_chimps", "diff": "hard", "name": "CHIMPS", "node": (1218, 550), "needs": "hard_impoppable",
      "roster": "no_income", "cost_mult": 1.08, "budget": 150, "one_life": True},
 ]
+# Not a medal. Plays whatever game is already on screen (a CHIMPS game with 200 lives included) and does not
+# check that the lives, cash or round match a real mode. With nothing on screen it opens Hard Standard.
+TEST_MODE = {"id": "test", "diff": "hard", "name": "Test", "node": (483, 437), "needs": None,
+             "roster": "no_income", "cost_mult": 1.08, "budget": 150, "test": True}
 MODE_BY_ID = {m["id"]: m for m in MODES}
+MODE_BY_ID[TEST_MODE["id"]] = TEST_MODE
 MODES_OF = {d: [m for m in MODES if m["diff"] == d] for d in ("easy", "medium", "hard")}
 
 
@@ -644,6 +651,22 @@ class Navigator:
             first = fixed
         return money, lives, first, last
 
+    def read_playing_hud(self):
+        """The counters as they are now. A game that is not at its first round, or that does not have the mode's usual
+        lives, is left as it reads. Test mode uses this so a 200-life game is played instead of rejected."""
+        g = self.g
+        rr = g.read_round_range()
+        if not rr:
+            raise CampaignError("could not read the round counter")
+        money = g.read_money()
+        lives = g.read_lives(default=None)
+        if money is None or lives is None:
+            raise CampaignError("could not read the money or the lives")
+        first, last = int(rr[0]), int(rr[1])
+        if last < first:
+            raise CampaignError("the round counter reads %d/%d" % (first, last))
+        return int(money), int(lives), first, last
+
 
 # ------------------------------------------------------------------------------------------------- the memory
 class CampaignState:
@@ -829,7 +852,10 @@ def hero_cost(cost_mult):
 def check_hud_matches_mode(mode, hud):
     """A freshly launched game must look like the mode that was clicked: Impoppable and CHIMPS have 1 life, every other mode
     has many. Seen live (Logs, Hard - Magic Monkeys Only): the launch ended up in a 1-life game of a mode that was already
-    won, and the bot trained in it as if it were the stage. `hud` = (money, lives, first_round, last_round)."""
+    won, and the bot trained in it as if it were the stage. `hud` = (money, lives, first_round, last_round).
+    Test mode plays the game it is handed, including a CHIMPS game whose lives were changed."""
+    if mode.get("test"):
+        return
     lives = hud[1]
     if bool(mode.get("one_life")) != (lives <= 1):
         raise CampaignError("the game on screen has %s life(s) but %s should have %s - the wrong mode seems to have started"
@@ -857,6 +883,20 @@ def fingerprint_distance(a, b):
     return float(np.abs(a - b).mean())
 
 
+def map_json_slugs(maps_dir):
+    """Map ids that have a maps/<slug>.json. Slot backups (slug_kept.json) are not maps."""
+    try:
+        names = os.listdir(maps_dir)
+    except OSError:
+        return []
+    out = []
+    for name in names:
+        if not name.endswith(".json") or name.endswith("_ref.json") or name.endswith("_kept.json"):
+            continue
+        out.append(name[:-5])
+    return sorted(out)
+
+
 def _map_picture(maps_dir, slug):
     """The saved picture of a map: its ref file, else the slot-scan overlay - but only for a map whose slots were scanned
     (a discarded scan leaves no slots, and its picture must not be trusted)."""
@@ -873,7 +913,10 @@ def _map_picture(maps_dir, slug):
                 return None
     except (OSError, ValueError):
         return None
-    png = cv2.imread(os.path.join(maps_dir, slug + "_scan.png"))
+    png_path = os.path.join(maps_dir, slug + "_scan.png")
+    if not os.path.isfile(png_path):
+        return None
+    png = cv2.imread(png_path)
     return None if png is None else map_fingerprint(png)
 
 
@@ -881,10 +924,7 @@ def check_map_identity(frame, slug, maps_dir):
     """Raise CampaignError when the fresh game on screen is another map's (or clearly not this one's). Returns the
     fingerprint of the frame."""
     fp = map_fingerprint(frame)
-    try:
-        names = sorted(n[:-5] for n in os.listdir(maps_dir) if n.endswith(".json") and not n.endswith("_ref.json"))
-    except OSError:
-        names = []
+    names = map_json_slugs(maps_dir)
     for other in names:
         if other == slug:
             continue
@@ -937,6 +977,7 @@ def retire_runs(runs_dir, slug):
 
 def stage_overrides(m, mode, hud, map_info, seed_from, base_cfg, budget_total=None, roster=None):
     """Config overrides for one (map, mode) stage, to be deep-merged over the base config."""
+    from .rounds import set_for_mode
     money, lives, first, last = hud
     played = last - first + 1
     roster = ROSTERS[mode["roster"]] if roster is None else roster
@@ -996,6 +1037,9 @@ def stage_overrides(m, mode, hud, map_info, seed_from, base_cfg, budget_total=No
                  "max_tier": 5, "fresh_launch": True, "first_round": first, "last_round": last,
                  "continuous": bool(mode.get("continuous")),
                  "spend_all_first": mode.get("roster") == "no_income",      # Deflation: buy everything before round one
+                 "mode_id": mode["id"],
+                 "round_set": set_for_mode(mode["id"]),
+                 "round_alt": set_for_mode(mode["id"]) == "alt",
                  "label": "%s - %s - %s (rounds %d-%d, %d played, %d lives, $%d)"
                           % (m["name"], mode["diff"].title(), mode["name"], first, last, played, lives, money)},
         # a stage never starts from a leftover Victory card: the campaign itself walks home after a win

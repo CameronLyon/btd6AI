@@ -10,7 +10,7 @@ from . import actions
 from . import prices as price_table
 from . import trackscan
 from .envbase import BaseEnv, GameStateError
-from .game_io import Game
+from .game_io import Game, save_debug_image
 
 log = logging.getLogger("env")
 
@@ -64,6 +64,15 @@ class RealEnv(BaseEnv):
                 continue
             if st == "idle":
                 money = g.read_money()
+                if self.cfg["game"].get("test"):
+                    # Play the game that is already up. A CHIMPS game with the lives changed still counts.
+                    lives = g.read_lives(default=self.cfg["game"].get("start_lives", 1))
+                    self._unverified = False
+                    self.start_money = int(money)
+                    log.info("test mode: playing the game on screen ($%s, %s lives), not checking it against a mode",
+                             money, lives)
+                    self._remember_hud(money, lives)
+                    return money, lives
                 if self._unverified:
                     # Money alone can't tell a fresh game from a leftover one (a game stopped mid-way happened to hold
                     # ~$650), and a leftover game may also still be fast-forwarded - our Space press would then switch
@@ -194,16 +203,35 @@ class RealEnv(BaseEnv):
         """Keep a picture (the spots tried are circled) of the first few towers that could not be selected."""
         try:
             seen = self.__dict__.setdefault("_select_fail_pics", {})
-            if seen.get(slot, 0) >= 1 or len(seen) >= 8:
+            if seen.get(slot, 0) >= 1 or len(seen) >= 2:
                 return
             seen[slot] = seen.get(slot, 0) + 1
             img = self.game.frame().copy()
             for _, cx, cy in spots:
                 cv2.circle(img, (int(cx), int(cy)), 10, (0, 0, 255), 2)
-            os.makedirs("debug", exist_ok=True)
-            cv2.imwrite(os.path.join("debug", "select_fail_slot%d.png" % slot), img)
+            save_debug_image("select_fail_slot%d.png" % slot, img, keep_prefix="select_fail_", keep=2)
         except Exception:
             pass
+
+    def _set_pursuit(self, tw):
+        """Follow Mouse, Lock in Place, Patrol, Pursuit: three Tabs from the default lands on Pursuit once that upgrade exists."""
+        n = int(self.model.towers_cfg[tw.t].get("pursuit_tabs") or 0)
+        if n <= 0:
+            return
+        g = self.game
+        g.clear_placement()
+        g.ensure_closed()
+        if not self._select_tower(tw.slot, wait=0.8):
+            log.warning("%s at slot %s: placed, but it could not be selected to set Pursuit", self.model.name(tw.t), tw.slot)
+            return
+        try:
+            with actions.doing("set pursuit"):
+                for _ in range(n):
+                    g.key("tab")
+                    g.sleep(0.2)
+            log.info("%s at slot %s: pressed Tab %d times to reach Pursuit", self.model.name(tw.t), tw.slot, n)
+        finally:
+            g.deselect()
 
     def _retarget(self, t):
         """Select each tower of type t and press Tab once: that cycles its targeting (First -> Last -> Close -> Strong ...).
@@ -241,15 +269,38 @@ class RealEnv(BaseEnv):
         if getattr(self, "_debug_pops", 0) > 0:          # keep screenshots of the first few readings for checking
             self._debug_pops -= 1
             dbg = "debug"
-            try:
-                os.makedirs(dbg, exist_ok=True)
-                cv2.imwrite(os.path.join(dbg, "pops_screen_%d.png" % self._debug_pops), g.frame())
-            except Exception:
-                pass
+            save_debug_image("pops_screen_%d.png" % self._debug_pops, g.frame(), keep_prefix="pops_", keep=4)
         try:
-            return g.read_pops(debug_dir=dbg)
+            pops = g.read_pops(debug_dir=dbg)
+            self._check_targeting(slot)
+            return pops
         finally:
             g.deselect()
+
+    def _check_targeting(self, slot):
+        """While the tower panel is open for the pop check, read the targeting and compare it with the belief."""
+        tw = next((w for w in self.model.towers if w.slot == slot), None)
+        if tw is None or self.model.towers_cfg[tw.t].get("no_target"):
+            return
+        try:
+            seen = self.game.read_targeting()
+        except Exception as exc:
+            log.warning("targeting check failed on %s@%d: %s", self.model.name(tw.t), slot, exc)
+            return
+        if not seen:
+            log.warning("targeting check: %s@%d panel was open but the targeting word could not be read (believed %s)",
+                        self.model.name(tw.t), slot, self.model.target_name(tw) or "?")
+            return
+        mismatch = self.model.apply_target_reading(tw, seen)
+        if mismatch is None:
+            return
+        log.warning("targeting mismatch: %s@%d believed %s, screen shows %s",
+                    mismatch["tower"], slot, mismatch["believed"], mismatch["seen"])
+        book = getattr(self, "target_mismatches", None)
+        if book is None:
+            self.target_mismatches = []
+            book = self.target_mismatches
+        book.append(mismatch)
 
     def _review_pops(self):
         """Defeat screen -> 'Review Map' (towers visible again) -> read every tower's pop counter -> back to the
@@ -278,23 +329,15 @@ class RealEnv(BaseEnv):
             log.warning("Review Map did not open - skipping the final pop check")
             # Keep what the Defeat screen looked like (first 4 misses only) so the button positions can be checked.
             n = getattr(self, "_review_miss_snaps", 0)
-            if n < 4:
+            if n < 1:
                 self._review_miss_snaps = n + 1
-                try:
-                    os.makedirs("debug", exist_ok=True)
-                    for tag, fr in shots:
-                        if fr is not None:
-                            cv2.imwrite(os.path.join("debug", "review_miss_%d_%s.png" % (n, tag)), fr)
-                    log.info("saved the Defeat screen to debug/review_miss_%d_*.png", n)
-                except Exception:
-                    pass
+                for tag, fr in shots:
+                    if fr is not None:
+                        save_debug_image("review_miss_%d_%s.png" % (n, tag), fr, keep_prefix="review_miss_", keep=2)
+                log.info("saved the Defeat screen to debug/review_miss_%d_*.png", n)
             return
         if first:
-            try:
-                os.makedirs("debug", exist_ok=True)
-                cv2.imwrite(os.path.join("debug", "review_open.png"), g.frame())
-            except Exception:
-                pass
+            save_debug_image("review_open.png", g.frame())
         try:
             self.sample_pops()
         finally:
@@ -349,6 +392,60 @@ class RealEnv(BaseEnv):
         feed = getattr(self, "feed", None)
         if feed is not None:
             feed.note_hud(self, force=force)
+
+    def _peek_cash(self):
+        g = getattr(self, "game", None)
+        fn = getattr(g, "peek_money", None)
+        if fn is None:
+            return None
+        try:
+            return fn()
+        except Exception:
+            return None
+
+    def _set_bank(self, val):
+        val = int(val)
+        old = int(self.money)
+        self.money = val
+        self.hud_money = val
+        if abs(val - old) > 20:
+            log.info("bank is $%d (was $%d)", val, old)
+        return val
+
+    def sync_bank(self):
+        """Plan the next buy on what the counter says now.
+
+        The figure kept from the end of a round is one OCR look. A high misread ($1,466 held while the counter
+        said $981, or $228 held while it said $8) made every buy and upgrade in the gap look affordable, so the
+        bot spent that gap opening panels and hunting placement spots the game refused. When this look disagrees
+        with the figure we were holding, a second look is taken. Two looks that agree are trusted, including a
+        rise (the old figure was the misread). Two looks that disagree: keep the lower one, and skip the buy.
+        """
+        old = int(self.money)
+        a = self._peek_cash()
+        if a is None or not (0 <= int(a) <= 500000):
+            return self.money
+        a = int(a)
+        if abs(a - old) <= 20:
+            return self._set_bank(a)
+        b = self._peek_cash()
+        if b is None or not (0 <= int(b) <= 500000):
+            if a < old:
+                self._set_bank(a)
+            return self.money
+        b = int(b)
+        tol = max(20, int(0.05 * max(a, b)))
+        if abs(a - b) > tol:
+            log.info("cash reads disagreed ($%d and $%d) - planning on $%d", a, b, min(a, b))
+        return self._set_bank(min(a, b))
+
+    def _confirmed_money(self, fallback):
+        """The balance the next buys are planned on. `fallback` is the end-of-round read; a fresh look drops a high misread."""
+        try:
+            self.money = int(fallback)
+        except (TypeError, ValueError):
+            pass
+        return self.sync_bank()
 
     def _place(self, t, slot):
         self._place_tag = "%s_slot%d" % (self.cfg["towers"][t]["name"], slot) if self.cfg["towers"][t].get("big") else None
@@ -598,6 +695,19 @@ class RealEnv(BaseEnv):
         return out
 
     def _place_key(self, hotkey, slot, expect_cost, allow_free=True, near="land"):
+        self.cash_short = False
+        sync = getattr(self, "sync_bank", None)
+        if sync is not None:
+            sync()
+        self.bank_before = self.money
+        expect_cost = int(expect_cost or 0)
+        # A short bank fails the same way on every cell. Do not hunt, and do not click at all unless this tower
+        # can be free (the first Dart on some modes): one click then, to see if the game gave it away.
+        short = expect_cost > 0 and self.money < max(20, int(0.5 * expect_cost))
+        if short and not allow_free:
+            log.info("not placing: bank is $%d, this tower costs about $%d", self.money, expect_cost)
+            self.cash_short = True
+            return False, self.money
         g = self.game
         g.clear_placement()
         g.ensure_closed()               # an open tower panel can cover the slot we are about to click
@@ -605,13 +715,15 @@ class RealEnv(BaseEnv):
         after = self.money
         offsets = self._offsets_for(slot)
         planned = [(x0 + dx, y0 + dy, dx, dy) for dx, dy in offsets]
-        # A short bank fails the same way on every cell. Hunt only when the click itself was the problem.
-        can_pay = allow_free or self.money >= max(20, 0.5 * expect_cost)
+        can_pay = not short
         if self._may_hunt(slot) and can_pay:
             extra = self._nearby_points(x0, y0, near, self.PLACE_NEAR_TRIES - len(planned),
                                         [(x, y) for x, y, _, _ in planned])
             planned += [(x, y, x - x0, y - y0) for x, y in extra]
         planned = planned[: self.PLACE_NEAR_TRIES]
+        if short:
+            planned = planned[:1]
+            self.cash_short = True
         n_off = len(offsets)
         for n, (x, y, dx, dy) in enumerate(planned):
             ok, after, spent = self._place_try(hotkey, x, y, expect_cost, allow_free)
@@ -684,27 +796,45 @@ class RealEnv(BaseEnv):
             import os
             import cv2
             seen = self.__dict__.setdefault("_place_fail_pics", {})
-            if seen.get(tag, 0) >= 2 or len(seen) >= 40:
+            if seen.get(tag, 0) >= 1 or len(seen) >= 2:
                 return
             seen[tag] = seen.get(tag, 0) + 1
-            os.makedirs("debug", exist_ok=True)
-            cv2.imwrite(os.path.join("debug", "place_fail_%s_%d.png" % (tag, seen[tag])), self.game.frame())
+            save_debug_image("place_fail_%s_%d.png" % (tag, seen[tag]), self.game.frame(), keep_prefix="place_fail_", keep=2)
         except Exception:
             pass          # a picture must never cost a placement
 
     def _upgrade(self, tw, path):
         g = self.game
-        g.clear_placement()
-        x, y = self.model.slots[tw.slot]
-        before = self.money
-        key = self.model.ukey(tw.t, path, tw.tiers[path] + 1)
-        known = self.k.upg_cost.get(key)
+        self.cash_short = False
         self.blameless_fail = False
         self.select_failed = False
         self.wrong_panel = False
         self.last_upgrade_price = None         # the price printed on the button, when it could be read (see below)
+        sync = getattr(self, "sync_bank", None)
+        if sync is not None:
+            sync()
+        before = self.money
+        self.bank_before = before
+        key = self.model.ukey(tw.t, path, tw.tiers[path] + 1)
+        known = self.k.upg_cost.get(key)
+        tier = tw.tiers[path] + 1
+        if known is not None and int(known) > before:
+            # The price is already known and the bank is short. Opening the panel and pressing the key only
+            # burns the gap between rounds (the game flashes the counter and refuses).
+            log.info("upgrade %s@slot %s path %d costs $%d, bank is $%d - not opened", self.model.name(tw.t),
+                     tw.slot, path + 1, int(known), before)
+            self.cash_short = True
+            return False, before
+        if (known is None and tier >= 2 and self.model.table_knows(tw.t)
+                and before < self.model.place_cost(tw.t)):
+            log.info("upgrade %s@slot %s path %d tier %d has no listed price and the bank is $%d "
+                     "(below the tower's $%d) - not opened", self.model.name(tw.t), tw.slot, path + 1, tier,
+                     before, self.model.place_cost(tw.t))
+            self.cash_short = True
+            return False, before
         seen_price = None
         bought_by_button = None
+        g.clear_placement()
         try:
             g.ensure_closed()                  # a panel left open could be sitting on top of this tower
             selected = self._select_tower(tw.slot)     # its info panel opens only if the click really hit the tower
@@ -739,7 +869,9 @@ class RealEnv(BaseEnv):
                 self.stats["price_skip"] = self.stats.get("price_skip", 0) + 1
                 self.blameless_fail = True
                 return False, before
-            with actions.doing("upgrade"):
+            # The three path hotkeys (comma, period, slash by default). The tower is already selected;
+            # the upgrade button itself is not clicked.
+            with actions.doing("upgrade path %d" % (path + 1)):
                 g.key(self.cfg["keys"]["upgrade"][path])
             g.sleep(self.tm["after_click"])
             if seen_price is not None:
@@ -1087,9 +1219,10 @@ class RealEnv(BaseEnv):
                 if r is not None and self._cont_hud < r <= min(last, self._cont_hud + 6):
                     n = r - self._cont_hud
                     self._cont_hud = r
-                    money = self._read_money_or_carry_on()
-                    lives = min(g.read_lives(default=self.lives), self.lives)
-                    return {"status": "ok", "money": money, "lives": lives, "rounds": n}
+                    money = self._confirmed_money(self._read_money_or_carry_on())
+                    raw_lives = g.read_lives(default=self.lives)
+                    lives = min(raw_lives, self.lives)
+                    return {"status": "ok", "money": money, "lives": lives, "lives_seen": int(raw_lives), "rounds": n}
             if time.time() - t0 > tm["round_timeout"]:
                 if self._cont_hud >= last and "victory" not in g.anchors:
                     return {"status": "victory", "money": self.money, "lives": self.lives}
@@ -1224,6 +1357,9 @@ class RealEnv(BaseEnv):
                 raise GameStateError(f"round took longer than {tm['round_timeout']:.0f}s - game stuck or on an unknown screen")
         self._heat_flush()
         g.sleep(0.3)
-        money = self._read_money_or_carry_on()
-        lives = min(g.read_lives(default=self.lives), self.lives)   # lives never go up: ignore a misread high value
-        return {"status": "ok", "money": money, "lives": lives}
+        money = self._confirmed_money(self._read_money_or_carry_on())
+        raw_lives = g.read_lives(default=self.lives)
+        # Gameplay keeps the lower figure so one high misread does not look like a pile of lives.
+        # lives_seen is the number on the counter, so a real gain still scores.
+        lives = min(raw_lives, self.lives)
+        return {"status": "ok", "money": money, "lives": lives, "lives_seen": int(raw_lives)}

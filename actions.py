@@ -31,10 +31,30 @@ def record(text):
         _lines.append(str(text))
 
 
+def key_label(k):
+    """The key as it should read in the actions list: the letter, or a name for a key that is easy to miss."""
+    s = str(k)
+    names = {
+        " ": "space",
+        "space": "space",
+        ",": "comma (,)",
+        ".": "period (.)",
+        "/": "slash (/)",
+        "tab": "tab",
+        "enter": "enter",
+        "return": "enter",
+        "backspace": "backspace",
+    }
+    return names.get(s, names.get(s.lower(), s))
+
+
 def note(fallback, detail):
-    """One line: the purpose, then the coordinates or the key."""
+    """One line: the purpose, then the coordinates or the key that was pressed."""
     name = current() or fallback
-    record("%s  %s" % (name, detail))
+    if name == detail:
+        record(name)
+    else:
+        record("%s  %s" % (name, detail))
 
 
 def recent(n=16):

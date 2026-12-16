@@ -6,6 +6,7 @@ import logging
 import numpy as np
 
 from .buildmodel import BuildModel
+from .scoring import LOSS, Ledger
 
 
 class GameStateError(RuntimeError):
@@ -72,9 +73,18 @@ class BaseEnv:
         self.hero_placed_round = None
         self.hero_pops = None
         self.hero_pops_round = None
+        self.lost_to = []
+        self.death_round = None
         self._low_sampled = False
         self._final_sampled = False
         self._curiosity_left = float(self.rw.get("curiosity_cap", 0.0))
+        self.lives_at_start = int(self.lives)
+        self.lives_obs = int(self.lives)
+        self._startup_judged = False
+        self.dud_startup = ""
+        self.ledger = Ledger()
+        self.score_text = ""
+        self.target_mismatches = []
         self._hero_step()
         self.model.update_trial(self.rounds_done)
         return self.features()
@@ -95,7 +105,9 @@ class BaseEnv:
         """Rule-based (not learned): put the hero down as soon as he is affordable. While he is not affordable
         and the game is past `save_from_round`, spending is put on hold so the money can pile up for him."""
         hero = self._hero_cfg()
-        if hero is None or self.hero_done:
+        # as_tower: he is a normal buy the network can choose. This rule only runs for the
+        # older setups that place him the moment he is affordable.
+        if hero is None or self.hero_done or hero.get("as_tower"):
             self.model.hold_spending = False
             return
         log = logging.getLogger("env")
@@ -113,20 +125,21 @@ class BaseEnv:
                     self.model.taken.add(slot)
                     self.hero_slot, self.hero_done = slot, True
                     self.hero_placed_round = self.rounds_done
-                    spent = before - after
+                    spent = getattr(self, "bank_before", before) - after
                     if 0.6 * hero.get("cost", 650) <= spent <= 1.6 * hero.get("cost", 650):
                         self.k.place_cost["hero:" + str(name)] = int(spent)      # the real price, for the next games
                     log.info("hero %s placed at slot %d for $%d, money now %d (%s)", name, slot, spent, after,
                              why if slot == free[0] else "his first choice was refused")
                     break
             else:
-                if before < 1.3 * cost:
+                bank = self.money
+                if bank < 1.3 * cost:
                     # probably just short of his real price: wait for more money (and keep saving for him)
-                    self._hero_floor = before + 1
-                    log.warning("hero %s was not placed with $%d: he must cost more than that - saving up for more", name, before)
+                    self._hero_floor = bank + 1
+                    log.warning("hero %s was not placed with $%d: he must cost more than that - saving up for more", name, bank)
                 else:
                     self.hero_tries += 1
-                    log.warning("hero %s was not placed with $%d (try %d of 3)", name, before, self.hero_tries)
+                    log.warning("hero %s was not placed with $%d (try %d of 3)", name, bank, self.hero_tries)
                 if self.hero_tries >= 3:
                     log.warning("could not place the hero %s - playing without him", name)
                     self.hero_done = True
@@ -136,6 +149,44 @@ class BaseEnv:
     def _place_hero(self, hero, slot):
         """Try to place the hero at slot. Return (ok, money_after)."""
         return False, self.money
+
+    def _set_pursuit(self, tw):
+        """Press Tab until a just-finished Heli is on Pursuit. The real game does this; the simulator has no targeting."""
+        return
+
+    def _buy_with(self, tw):
+        """Buy the upgrades this tower is placed together with (Heli: top path to tier 2), then set Pursuit.
+
+        If one does not go through, stop. The must-have rule then
+        keeps offering that upgrade before anything else. These buys do not add points."""
+        spec = self.model.towers_cfg[tw.t].get("buy_with") or ()
+        if not spec:
+            return 0.0
+        log = logging.getLogger("env")
+        done = True
+        for p, tier in spec:
+            while tw.tiers[p] < int(tier):
+                before = self.money
+                ok, after = self._upgrade(tw, p)
+                self.money = after
+                before = getattr(self, "bank_before", before)
+                if not ok:
+                    log.warning("%s@slot %s: the bundled upgrade on path %d did not go through - it stays first in line",
+                                self.model.name(tw.t), tw.slot, p + 1)
+                    done = False
+                    break
+                cost = before - after
+                panel = getattr(self, "last_upgrade_price", None)
+                if panel:
+                    cost = panel
+                self.model.apply_upgrade_ok(tw, p, cost)
+                self.stats["upg_ok"] += 1
+                log.info("bundled upgrade %s@slot %s path %d -> tier %d", self.model.name(tw.t), tw.slot, p + 1, tw.tiers[p])
+            if not done:
+                break
+        if done:
+            self._set_pursuit(tw)
+        return 0.0
 
     def _read_pops(self, slot):
         """Select the tower on `slot`, read its pop counter, deselect. Return int or None."""
@@ -252,10 +303,6 @@ class BaseEnv:
         """Towers that ended the game below `min_tier` - see BuildModel.low_tier_towers."""
         return self.model.low_tier_towers(min_tier, min_rounds)
 
-    def pop_ratio_rewards(self, coef, cap, income_coef=0.0, income_cap=3.0):
-        """[(tower, per-$ ratio, reward)] - see BuildModel.pop_ratio_rewards."""
-        return self.model.pop_ratio_rewards(coef, cap, income_coef=income_coef, income_cap=income_cap)
-
     def features(self):
         return self.model.features(self.money, self.lives, self.rounds_done)
 
@@ -275,15 +322,37 @@ class BaseEnv:
         return self.model.forced_upgrade(self.money, declined=True)
 
     def defeat_cost(self):
-        """What losing the game costs: a flat part, plus defeat_per_round for every round of THIS mode that was never played.
-        Modes end at different rounds (Easy 40, Medium 60, CHIMPS 100), so the cost is counted in unplayed rounds, not in a
-        fixed number: the earlier the loss, the worse, and the break-even point (where the rounds survived pay for the
-        loss) sits at about the same share of every mode."""
-        left = max(0, int(self.model.max_round) - int(self.rounds_done))
-        return float(self.rw["defeat_penalty"]) + float(self.rw.get("defeat_per_round", 0.0)) * left
+        """Losing the game costs 20, whatever round it happened on. Rounds already survived keep their own points."""
+        return abs(float(LOSS))
+
+    def _score_rounds(self, n_rounds, lives_after, won=False, lost=False):
+        """Points for the rounds just finished, from the life counter before and after them."""
+        if not hasattr(self, "ledger"):
+            self.ledger = Ledger()
+        before = int(getattr(self, "lives_obs", self.lives))
+        after = int(lives_after)
+        self.lives_obs = after
+        lost_n = max(0, before - after)
+        gained_n = max(0, after - before)
+        points = self.ledger.add(n_rounds, lost_n, gained_n, won=won, lost=lost)
+        self._judge_startup(after)
+        return points
+
+    def _judge_startup(self, lives_after):
+        """The first round of the game: if the life total moved, that startup is not used again."""
+        if getattr(self, "_startup_judged", False):
+            return
+        self._startup_judged = True
+        key = self.model.note_startup_lives(getattr(self, "lives_at_start", self.lives), lives_after)
+        self.dud_startup = key or ""
+        if key:
+            logging.getLogger("env").info(
+                "dud startup %s: lives %s -> %s after the first round, excluded from later games",
+                key, getattr(self, "lives_at_start", "?"), lives_after)
 
     def step(self, a):
         m = self.model
+        self.cash_short = False
         self._hero_step()
         self.model.update_trial(self.rounds_done)
         act = m.decode(a)
@@ -294,7 +363,6 @@ class BaseEnv:
 
         if act[0] == "start":
             m.started = True
-            prev_lives = self.lives
             res = self._play_round()
             m.actions_since_start = 0
             m.targets_this_round = 0
@@ -305,21 +373,35 @@ class BaseEnv:
             if res["status"] == "defeat":
                 # Auto-start runs several rounds inside one play. Count the ones the round counter moved
                 # through, or a loss at round 12 is scored as if the game ended on round 6.
-                self.rounds_done += max(0, int(res.get("rounds") or 0))
+                # The round it just sent is the one in the observation this reward is stored against, so a
+                # death is tied to the special bloons that round sends.
+                sent = int(m.first_round) + int(self.rounds_done)
+                jumped = max(0, int(res.get("rounds") or 0))
+                died = sent + jumped
+                from .rounds import threats as round_threats
+                lost = round_threats(died, round_set=getattr(m, "round_set", "standard"))
+                info["death_round"] = died
+                info["lost_to"] = lost
+                self.death_round = died
+                self.lost_to = list(lost)
+                if lost:
+                    info["desc"] = "lost on round %d to %s" % (died, ", ".join(lost))
+                else:
+                    info["desc"] = "lost on round %d" % died
+                self.rounds_done += jumped
                 self.lives = 0
                 self._final_pops()
-                reward = -self.defeat_cost()
+                reward = self._score_rounds(jumped, 0, lost=True)
                 done = True
                 info["status"] = "defeat"
             else:
                 n_rounds = max(1, int(res.get("rounds", 1)))      # Apopalypse: the rounds run on while the bot is busy
                 self.rounds_done += n_rounds
                 self.lives = res["lives"]
-                reward = (self.rw["progress"] * n_rounds
-                          - self.rw["life_penalty"] * max(0, prev_lives - self.lives))
+                seen = res.get("lives_seen", self.lives)
+                reward = self._score_rounds(n_rounds, seen, won=(res["status"] == "victory"))
                 if res["status"] == "victory":
-                    m.round_now = self.rounds_done          # (the end-of-game rewards count rounds up to the win)
-                    reward += self.rw["victory_bonus"]
+                    m.round_now = self.rounds_done
                     done = True
                     info["status"] = "victory"
                 else:
@@ -328,7 +410,6 @@ class BaseEnv:
         elif act[0] == "target":
             t = act[1]
             if t not in m.retargetable_types():
-                reward = -self.rw["fail_penalty"]            # (masked: only a mis-sized mask or a forced call gets here)
                 m.actions_since_start += 1
                 info["event"] = "target_none"
             else:
@@ -341,7 +422,6 @@ class BaseEnv:
         elif act[0] == "merge":
             pairs = m.merge_pairs()
             if not pairs:
-                reward = -self.rw["fail_penalty"]
                 m.actions_since_start += 1
                 info["event"] = "merge_nopair"
             else:
@@ -354,7 +434,6 @@ class BaseEnv:
                 else:
                     m.apply_merge_fail(d, r, p)
                     self.stats["merge_fail"] += 1
-                    reward = -self.rw["fail_penalty"]
                     info["event"] = "merge_fail"
 
         elif act[0] == "place":
@@ -369,7 +448,6 @@ class BaseEnv:
             else:
                 slot = m.pick_slot(t)
             if slot is None:
-                reward = -self.rw["fail_penalty"]
                 m.actions_since_start += 1
                 info["event"] = "place_noslot"
             else:
@@ -377,22 +455,27 @@ class BaseEnv:
                 before = self.money
                 ok, after = self._place(t, slot)
                 self.money = after
+                before = getattr(self, "bank_before", before)
                 if ok:
                     m.apply_place_ok(t, slot, before - after)
                     m.towers[-1].step = self.step_no
                     self.stats["place_ok"] += 1
                     info["event"] = "place_ok"
+                    reward += self._buy_with(m.towers[-1])
+                elif getattr(self, "cash_short", False):
+                    # The counter was short of the price. Not a refused spot, so the slot is not blamed and the
+                    # gap between rounds is not spent hunting nearby cells.
+                    m.actions_since_start += 1
+                    info["event"] = "place_skip"
                 else:
                     m.apply_place_fail(t, slot)
                     self.stats["place_fail"] += 1
-                    reward = -self.rw["fail_penalty"]
                     info["event"] = "place_fail"
 
         else:  # upgrade
             _, t, p = act
             tw = m.upgrade_target(t, p)
             if tw is None:
-                reward = -self.rw["fail_penalty"]
                 m.actions_since_start += 1
                 info["event"] = "upg_notarget"
             else:
@@ -400,15 +483,19 @@ class BaseEnv:
                 before = self.money
                 ok, after = self._upgrade(tw, p)
                 self.money = after
-                if ok:
+                before = getattr(self, "bank_before", before)
+                if getattr(self, "cash_short", False) and not ok:
+                    # The bank cannot cover the price we already know. The panel was not opened.
+                    m.actions_since_start += 1
+                    info["event"] = "upg_skip"
+                elif ok:
                     cost = before - after
                     panel = getattr(self, "last_upgrade_price", None)    # what the button itself said, if it was read
                     if panel:
                         cost = panel
                     tw.sel_fails = 0
                     m.apply_upgrade_ok(tw, p, cost)
-                    reward += m.trial_bonus(tw, self.rw)       # the new-type trial tower: a small nudge to level it up
-                    reward += m.tier_bonus(tw, p, self.rw)     # any tower: the upgrade to tier 4 pays, the one to tier 5 pays more
+                    tw.upg_steps.append(self.step_no)
                     if tw.tiers[p] == 5:
                         tw.t5_step = self.step_no               # the end-of-game tier-5 reward is booked on this step
                     self.stats["upg_ok"] += 1
@@ -426,15 +513,11 @@ class BaseEnv:
                 else:
                     m.apply_upgrade_fail(tw, p, before)
                     self.stats["upg_fail"] += 1
-                    reward = -self.rw["fail_penalty"]
                     info["event"] = "upg_fail"
 
         self._hero_step()
         self.model.update_trial(self.rounds_done)
-        bonus = self._curiosity(a)
-        if bonus:
-            reward += bonus
-            info["curiosity"] = bonus
+        self._curiosity(a)          # still counts how often the action was tried; that count is not points
         info.update(rounds_done=self.rounds_done, lives=self.lives, money=self.money)
         self.step_no += 1
         return self.features(), float(reward), done, info

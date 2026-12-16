@@ -247,6 +247,12 @@ class DQNAgent:
             return None
         return int(self.replay.a[(self._ep_i + step) % self.replay.cap])
 
+    def return_at(self, step):
+        """The stored return of env step `step` of this game, or None if that step has fallen out of the replay."""
+        if not (0 <= step < self._ep_steps) or self._ep_steps > self.replay.cap:
+            return None
+        return float(self.replay.r[(self._ep_i + step) % self.replay.cap])
+
     def shove(self, a, amount):
         """Lower the stored value of action `a` at once by `amount`: the output bias of the online and the target network. The
         gradient of a single punished transition moves one slot's value only a little per replay, so a dud ('buy tower t on slot s'
@@ -288,13 +294,19 @@ class DQNAgent:
         c = self.cfg
         if self.replay.n < max(c["batch"], c["learn_start"]):
             return None
-        s, a, r, s2, m2, d, g = self.replay.sample(self.rng, c["batch"])
+        # Fired before the weights move, so a chart can show the builds this update is about to learn from.
+        hook = getattr(self, "before_update", None)
+        if hook is not None:
+            try:
+                hook(int(self.updates))
+            except Exception:
+                pass
+        s, a, r, _s2, _m2, _d, _g = self.replay.sample(self.rng, c["batch"])
         B = len(a)
-        # Double DQN: online net picks the action, target net scores it (only among legal actions)
-        q2_online = np.where(m2, self.net.forward(s2), -1e9)
-        a2 = q2_online.argmax(axis=1)
-        q2 = self.target.forward(s2)[np.arange(B), a2]
-        y = r + g * (1.0 - d) * q2
+        # The stored return is the whole target. A click is worth the return already stored
+        # for it: the rounds survived, the lives gained or lost, and the win or loss.
+        y = np.asarray(r, dtype=np.float64).copy()
+        self.last_y = y
         out, acts = self.net.forward(s, keep=True)
         q = out[np.arange(B), a]
         td = q - y
@@ -347,6 +359,39 @@ class DQNAgent:
             self.replay.load(replay_path)
 
 
+def _obs_core_len(n_in, n_out):
+    """(core inputs, trailing inputs). The bloon flags and the per-tower board sit after the tower features.
+
+    A size that already matches the tower outputs is left whole. A longer input is peeled only when the
+    piece that remains agrees with the output count, so an old 7+5T brain is not mistaken for a tailed one.
+    """
+    from .buildmodel import BOARD_SLOTS, TOWER_FEATS
+    from .rounds import N_THREATS
+
+    def fits(rest):
+        if rest < 7:
+            return False
+        gap = rest - 7
+        if gap % 6 == 0:
+            t = gap // 6
+            if 1 <= t <= 40 and (n_out is None or n_out >= 2 + 5 * t):
+                return True
+        if gap % 5 == 0:
+            t = gap // 5
+            if 1 <= t <= 40 and (n_out is None or n_out >= 1 + 4 * t):
+                return True
+        return False
+
+    n_in = int(n_in)
+    if fits(n_in):
+        return n_in, 0
+    board = BOARD_SLOTS * TOWER_FEATS
+    for tail in (board + N_THREATS, N_THREATS, board):
+        if fits(n_in - tail):
+            return n_in - tail, tail
+    return n_in, 0
+
+
 def expand_brain(src, dst, T_new):
     """Copy a saved network to `dst` for a longer tower list (new tower types appended at the END of config 'towers').
 
@@ -358,17 +403,19 @@ def expand_brain(src, dst, T_new):
     with np.load(src) as zf:                     # closed again right away (Windows can't replace an open file)
         z = {k: np.array(zf[k]) for k in zf.files}
     n_in0, n_out0 = z["net0"].shape[0], z["net2"].shape[1]
-    if n_in0 > 7 and (n_in0 - 7) % 6 == 0:
+    core_n, tail_n = _obs_core_len(n_in0, n_out0)
+    n_in_core = core_n
+    if n_in_core > 7 and (n_in_core - 7) % 6 == 0:
         # a brain with the slot actions ('buy t on slot s' after the targeting block): they belong to one map's slots, so they go
         # (the run that loads the brain next builds its own block, see widen_for_slots)
-        T_s = (n_in0 - 7) // 6
+        T_s = (n_in_core - 7) // 6
         core = 2 + 5 * T_s
         if n_out0 > core and (n_out0 - core) % T_s == 0:
             for prefix in ("net", "tgt", "m", "v"):
                 z[prefix + "2"] = z[prefix + "2"][..., :core]
                 z[prefix + "5"] = z[prefix + "5"][..., :core]
             n_out0 = core
-    if n_out0 >= 7 and (n_out0 - 2) % 5 == 0 and n_in0 == 7 + 6 * ((n_out0 - 2) // 5):
+    if n_out0 >= 7 and (n_out0 - 2) % 5 == 0 and n_in_core == 7 + 6 * ((n_out0 - 2) // 5):
         # A brain that already has the targeting block (obs = 7 + 6T, actions = 2 + 5T): the layout every freshly trained stage
         # saves today. Read as 5 inputs per tower it looked like 32 types instead of 27 and crashed the whole campaign when a
         # new stage was seeded from it ("cannot shrink the tower list (32 -> 27)").
@@ -380,10 +427,16 @@ def expand_brain(src, dst, T_new):
             np.savez(tmp, **z)
             os.replace(tmp, dst)
             return T_w, T_new
+        if tail_n:
+            for prefix in ("net", "tgt", "m", "v"):
+                z[prefix + "0"] = z[prefix + "0"][:core_n]
         for prefix in ("net", "tgt", "m", "v"):         # back to the plain layout; widen_for_targets adds the block again
             z[prefix + "0"] = z[prefix + "0"][: 7 + 5 * T_w]
             z[prefix + "2"] = z[prefix + "2"][..., : 2 + 4 * T_w]
             z[prefix + "5"] = z[prefix + "5"][..., : 2 + 4 * T_w]
+    if tail_n and z["net0"].shape[0] == n_in0:
+        for prefix in ("net", "tgt", "m", "v"):
+            z[prefix + "0"] = z[prefix + "0"][:core_n]
     T_old = (z["net0"].shape[0] - 7) // 5
     if T_new < T_old:
         raise ValueError("cannot shrink the tower list (%d -> %d)" % (T_old, T_new))
@@ -430,8 +483,8 @@ def widen_for_targets(src, dst, T):
     with np.load(src) as zf:
         z = {k: np.array(zf[k]) for k in zf.files}
     n_in, n_out = z["net0"].shape[0], z["net2"].shape[1]
-    if n_in == 7 + 6 * T and n_out >= 2 + 5 * T:
-        return False                  # (the slot actions, when there are any, come after the targeting block)
+    if n_in >= 7 + 6 * T and n_out >= 2 + 5 * T:
+        return False                  # targeting is already there; later flags (the round's bloons) may follow those inputs
     if n_in != 7 + 5 * T or n_out != 2 + 4 * T:
         raise ValueError("cannot widen a brain with %d inputs / %d outputs for %d tower types" % (n_in, n_out, T))
     for prefix in ("net", "tgt", "m", "v"):
@@ -498,6 +551,49 @@ def widen_for_slots(src, dst, T, S, core, prior=None):
             newW[..., core:] = np.repeat(W[..., 1:1 + T, None], S, axis=-1).reshape(W.shape[:-1] + (T * S,))
             newb[..., core:] = (np.repeat(b[..., 1:1 + T, None], S, axis=-1) + pri).reshape(b.shape[:-1] + (T * S,))
         z[prefix + "2"], z[prefix + "5"] = newW, newb
+    tmp = dst + ".tmp.npz"
+    np.savez(tmp, **z)
+    os.replace(tmp, dst)
+    return True
+
+
+def widen_for_threats(src, dst, n_threat):
+    """The special-bloon flags were added at the END of the observation, so a brain saved before them keeps every
+    old input. The new inputs start at zero: the network plays exactly as before until it has learned from them.
+    Returns True when it widened something."""
+    with np.load(src) as zf:
+        z = {k: np.array(zf[k]) for k in zf.files}
+    grown = False
+    for prefix in ("net", "tgt", "m", "v"):
+        key = prefix + "0"
+        w0 = z[key]
+        if w0.ndim != 2:
+            continue
+        n0 = np.zeros((w0.shape[0] + int(n_threat),) + w0.shape[1:], w0.dtype)
+        n0[: w0.shape[0]] = w0
+        z[key] = n0
+        grown = True
+    if not grown:
+        return False
+    tmp = dst + ".tmp.npz"
+    np.savez(tmp, **z)
+    os.replace(tmp, dst)
+    return True
+
+
+def widen_replay_for_threats(src, dst, n_threat, base_obs):
+    """Old observations gain one zero flag per special bloon. Already-widened buffers are left as they are."""
+    with np.load(src) as zf:
+        z = {k: np.array(zf[k]) for k in zf.files}
+    obs = z["s"].shape[1]
+    if obs == base_obs + int(n_threat):
+        return False
+    if obs != base_obs:
+        raise ValueError("replay buffer has %d inputs, expected %d or %d" % (obs, base_obs, base_obs + int(n_threat)))
+    n = z["s"].shape[0]
+    extra = np.zeros((n, int(n_threat)), z["s"].dtype)
+    z["s"] = np.concatenate([z["s"], extra], axis=1)
+    z["s2"] = np.concatenate([z["s2"], extra.copy()], axis=1)
     tmp = dst + ".tmp.npz"
     np.savez(tmp, **z)
     os.replace(tmp, dst)

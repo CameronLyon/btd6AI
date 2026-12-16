@@ -87,6 +87,10 @@ def write_settings(runs_dir, values):
     for key in _EXPLORE_INTS:
         if key in values and values[key] is not None:
             data[key] = int(values[key])
+    if values.get("hero_name"):
+        data["hero_name"] = str(values["hero_name"])
+    if "hero_enabled" in values:
+        data["hero_enabled"] = bool(values["hero_enabled"])
     path = settings_file(runs_dir)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:

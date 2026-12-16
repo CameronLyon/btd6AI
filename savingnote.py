@@ -1,4 +1,4 @@
-"""A small text file saying what the bot is saving up for, shown in a little always-on-top window on the other monitor (see notewindow.py).
+"""A small text file saying what the bot is saving up for. The trainer window reads it (see ui.py).
 
 Every step the training loop asks `what_next` what the agent would buy if money were no object. If that is something the bank
 cannot cover yet, the file says "SAVING FOR ..." with its price and how much is still missing. The moment it is bought the next
@@ -9,8 +9,6 @@ changed and at most twice a second.
 """
 import logging
 import os
-import subprocess
-import sys
 import time
 
 import numpy as np
@@ -136,7 +134,7 @@ class Note:
         self.last_text = None
         self.failed = False
         if self.path:
-            log.info("saving-up note: %s (shown by the note window on the other monitor)", self.path)
+            log.info("saving-up note: %s (shown in the trainer window)", self.path)
 
     def write(self, lines, footer=""):
         if not self.path or self.failed:
@@ -168,26 +166,35 @@ class Note:
         self.write(list(lines))
 
 
-def start_window(path):
-    """Open the little always-on-top window that shows the note on the other monitor (once - it stays open between games and
-    runs). Returns a sentence saying what happened. Never raises."""
+def close_windows():
+    """Close leftover always-on-top note windows. The note now lives in the trainer window. Returns how many it closed."""
     from btd6ai import winutil
     from btd6ai.notewindow import TITLE
-    if not winutil.IS_WINDOWS:
-        return "not on Windows - no window"
+    hwnds = winutil.find_windows(lambda t: TITLE.lower() in t)
+    if not hwnds or not winutil.IS_WINDOWS:
+        return 0
+    import ctypes
+    from ctypes import wintypes
+    user = ctypes.windll.user32
+    user.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    user.PostMessageW.restype = wintypes.BOOL
+    closed = 0
+    for hwnd in hwnds:
+        if user.PostMessageW(hwnd, 0x0010, 0, 0):          # WM_CLOSE
+            closed += 1
+    return closed
+
+
+def start_window(path):
+    """Do not open a second window. Close a leftover note window and leave the text for the trainer window."""
+    del path
     try:
-        import tkinter  # noqa: F401  (only to learn early that this Python cannot show the window)
+        closed = close_windows()
     except Exception as e:
-        return "this Python has no tkinter (%s), so there is no note window; the text file is still written" % e
-    try:
-        if winutil.find_windows(lambda t: TITLE.lower() in t):
-            return "the note window is already open"
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        subprocess.Popen([sys.executable, "-m", "btd6ai.notewindow", path], cwd=root, creationflags=0x08000000)  # no console
-        time.sleep(2.0)                              # let it appear, then the caller hands the keyboard back to the game
-        return "started the note window on the monitor that is not showing the game"
-    except Exception as e:
-        return "could not start the note window: %s" % e
+        return "could not close a leftover note window: %s" % e
+    if closed:
+        return "closed %d leftover note window(s); the note is in the trainer window" % closed
+    return "the note is shown in the trainer window"
 
 
 NOTE = Note()

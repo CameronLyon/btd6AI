@@ -8,7 +8,6 @@ A password is required. It is created once in runs/_ui/web_password.txt and show
 in the desktop panel.
 """
 import json
-import math
 import os
 import secrets
 import socket
@@ -113,14 +112,14 @@ _grabber = {"screen": None, "jpeg": b"", "at": 0.0}
 _net_cache = {"at": 0.0, "jpeg": b"", "stamp": None}
 
 
-def game_jpeg():
-    """A JPEG of the primary screen, reused for a few seconds.
+def game_jpeg(max_age=3.0):
+    """A JPEG of the primary screen, reused for max_age seconds. The bytes stay in memory.
 
     A new capture is opened on the thread that asks for it and closed afterwards. Reusing one handle
     across the phone server's threads is what made BitBlt fail after the first few pictures."""
     now = time.time()
     with _grab_lock:
-        if _grabber["jpeg"] and now - _grabber["at"] < 3.0:
+        if _grabber["jpeg"] and now - _grabber["at"] < max_age:
             return _grabber["jpeg"]
         try:
             import cv2
@@ -145,56 +144,50 @@ def game_jpeg():
         return jpeg
 
 
-_zone_cache = {"jpeg": b"", "at": 0.0}
+_zone_cache = {"jpeg": b"", "stamp": None}
+
+
+def _zone_stamp(slug):
+    from btd6ai.slotscan import zone_stamp
+    return zone_stamp(slug)
 
 
 def zone_jpeg(runs):
-    """The map with land, water and obstacles tinted. Uses the last sweep when the screen cannot be read."""
-    now = time.time()
-    with _grab_lock:
-        if _zone_cache["jpeg"] and now - _zone_cache["at"] < 3.0:
-            return _zone_cache["jpeg"]
-        frame = None
-        try:
-            import cv2
-            from btd6ai.game_io import Screen
-            from btd6ai.slotscan import compose_zones
-            screen = Screen()
-            try:
-                frame = screen.grab()
-            finally:
-                screen.close()
-            painted, ready = compose_zones(runs, frame)
-            if not ready or painted is None:
-                raise RuntimeError("no saved map scan")
-            height, width = painted.shape[:2]
-            out_w = 960
-            out_h = max(1, int(round(out_w * height / float(width))))
-            small = cv2.resize(painted, (out_w, out_h), interpolation=cv2.INTER_AREA)
-            ok, buf = cv2.imencode(".jpg", small, [int(cv2.IMWRITE_JPEG_QUALITY), 60])
-            if not ok:
-                raise RuntimeError("could not encode the map")
-            jpeg = buf.tobytes()
-        except Exception as exc:
-            try:
-                from btd6ai.slotscan import compose_zones
-                painted, ready = compose_zones(runs, None)
-                if ready and painted is not None:
-                    import cv2
-                    height, width = painted.shape[:2]
-                    out_w = 960
-                    out_h = max(1, int(round(out_w * height / float(width))))
-                    small = cv2.resize(painted, (out_w, out_h), interpolation=cv2.INTER_AREA)
-                    ok, buf = cv2.imencode(".jpg", small, [int(cv2.IMWRITE_JPEG_QUALITY), 60])
-                    jpeg = buf.tobytes() if ok else _note_jpeg("No map zones: %s" % exc)
-                else:
-                    jpeg = _note_jpeg("No map zones yet. The next game sweeps the map.")
-            except Exception as exc2:
-                jpeg = _note_jpeg("No map zones: %s" % exc2)
-            return jpeg
-        _zone_cache["jpeg"] = jpeg
-        _zone_cache["at"] = now
-        return jpeg
+    """The tinted map still. The screen is not captured again while this picture is already saved."""
+    from btd6ai.mapswitch import ROOT, current, load_config
+    from btd6ai.slotscan import ensure_zone_still
+    try:
+        cfg = load_config(os.path.join(ROOT, "config.json"))
+        slug = current(cfg)[0]
+    except (OSError, ValueError):
+        slug = None
+    path = ensure_zone_still(slug) if slug else None
+    if not path:
+        return _note_jpeg("No map picture yet. Sweep the map from the Map tab.")
+    try:
+        stamp = os.path.getmtime(path)
+    except OSError:
+        return _note_jpeg("No map picture yet. Sweep the map from the Map tab.")
+    if _zone_cache["jpeg"] and _zone_cache["stamp"] == stamp:
+        return _zone_cache["jpeg"]
+    try:
+        import cv2
+        img = cv2.imread(path)
+        if img is None:
+            raise RuntimeError("could not read the saved map picture")
+        height, width = img.shape[:2]
+        out_w = 960
+        out_h = max(1, int(round(out_w * height / float(width))))
+        small = cv2.resize(img, (out_w, out_h), interpolation=cv2.INTER_AREA)
+        ok, buf = cv2.imencode(".jpg", small, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
+        if not ok:
+            raise RuntimeError("could not encode the map")
+        jpeg = buf.tobytes()
+    except Exception as exc:
+        return _note_jpeg("No map picture: %s" % exc)
+    _zone_cache["jpeg"] = jpeg
+    _zone_cache["stamp"] = stamp
+    return jpeg
 
 
 def net_jpeg(runs):
@@ -222,6 +215,7 @@ def net_jpeg(runs):
 def _draw_net(path):
     import cv2
     import numpy as np
+    from btd6ai.netdraw import scene
     try:
         with np.load(path) as z:
             acts = []
@@ -234,34 +228,33 @@ def _draw_net(path):
         return _note_jpeg("Waiting for a decision.")
     if not acts:
         return _note_jpeg("Waiting for a decision.")
-    cell, gap = 6, 1
-    blocks = []
-    for arr in acts:
-        n = int(arr.shape[0])
-        cols = max(1, int(math.ceil(math.sqrt(n))))
-        rows = int(math.ceil(n / float(cols)))
-        blocks.append((arr, cols, rows))
-    block_w = [b[1] * (cell + gap) for b in blocks]
-    width = 16 + sum(w + 28 for w in block_w)
-    height = 28 + max(b[2] * (cell + gap) for b in blocks)
-    img = np.zeros((max(height, 80), max(width, 80), 3), np.uint8)
-    img[:] = (28, 22, 20)
-    x = 16
-    for i, (arr, cols, rows) in enumerate(blocks):
-        last = i == len(blocks) - 1
-        for j, value in enumerate(arr):
-            c, r = j % cols, j // cols
-            x0 = x + c * (cell + gap)
-            y0 = 24 + r * (cell + gap)
-            if last and j == chosen:
-                color = (163, 231, 255)
-            else:
-                t = max(0.0, min(1.0, float(value) / 255.0))
-                color = (int(40 + 30 * (1.0 - t)), int(28 + 150 * t), int(24 + 190 * t))
-            cv2.rectangle(img, (x0, y0), (x0 + cell, y0 + cell), color, -1)
-        x += cols * (cell + gap) + 28
-    ok, buf = cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
+    drawn = scene(acts, chosen, 960, 780)
+    img = np.zeros((780, 960, 3), np.uint8)
+    img[:] = _bgr(drawn["bg"])
+    for edge in drawn["edges"]:
+        g = int(edge["gray"])
+        cv2.line(img, (int(edge["x1"]), int(edge["y1"])), (int(edge["x2"]), int(edge["y2"])),
+                 (g, g, g), int(edge["width"]), cv2.LINE_AA)
+    for node in drawn["nodes"]:
+        center = (int(node["x"]), int(node["y"]))
+        cv2.circle(img, center, int(node["r"]), _bgr(node["fill"]), -1, cv2.LINE_AA)
+        cv2.circle(img, center, int(node["r"]), _bgr(node["outline"]), int(node["width"]), cv2.LINE_AA)
+    for arrow in drawn["arrows"]:
+        pts = np.array([(int(x), int(y)) for x, y in arrow["pts"]], np.int32)
+        cv2.fillConvexPoly(img, pts, _bgr(arrow["fill"]), cv2.LINE_AA)
+    for label in drawn["labels"]:
+        text = label["text"]
+        scale = 0.55 if label["size"] >= 14 else 0.42
+        (tw, th), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, scale, 1)
+        org = (int(label["x"] - tw / 2), int(label["y"] + th / 2))
+        cv2.putText(img, text, org, cv2.FONT_HERSHEY_SIMPLEX, scale, (40, 40, 40), 1, cv2.LINE_AA)
+    ok, buf = cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 82])
     return buf.tobytes() if ok else _note_jpeg("Waiting for a decision.")
+
+
+def _bgr(color):
+    h = color.lstrip("#")
+    return (int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16))
 
 
 def _newest_log(runs_dir):
@@ -414,6 +407,7 @@ class _Handler(BaseHTTPRequestHandler):
 
     def server_status(self):
         from btd6ai import brains, livefeed
+        from btd6ai.heroes import HEROES
         from ui import connection_state
 
         runs = self.server.runs
@@ -458,6 +452,7 @@ class _Handler(BaseHTTPRequestHandler):
             "brains": brains.list_brains(runs),
             "default": brains.get_default(runs) or "",
             "settings": brains.read_settings(runs),
+            "heroes": [{"id": h["id"], "label": h["label"]} for h in HEROES],
             "log": log_text,
             "session": session.get("started") or 0,
             "switch": switch,
@@ -465,6 +460,7 @@ class _Handler(BaseHTTPRequestHandler):
             "modes": modes,
             "map": slug,
             "mode": mode_id,
+            "zones_ts": _zone_stamp(slug),
         }
 
     def _action(self, body):
@@ -480,6 +476,8 @@ class _Handler(BaseHTTPRequestHandler):
                 return {"ok": True, "paused": _toggle_pause(self.server.runs)}
             if op == "explore":
                 return _explore(self.server.runs, body)
+            if op == "hero":
+                return _hero(self.server.runs, body)
             if op in ("restart_explore", "explore_restart"):
                 return _restart_explore(self.server.runs)
             if op == "set_default":
@@ -524,6 +522,20 @@ def _explore(runs, body):
     brains.write_settings(runs, cmd)
     livefeed.send_command(runs, cmd)
     return {"ok": True}
+
+
+def _hero(runs, body):
+    from btd6ai import brains
+    from btd6ai.heroes import hero_by_id
+    hero = hero_by_id(body.get("name"))
+    if hero is None:
+        return {"ok": False, "error": "pick a hero from the list"}
+    on = body.get("enabled", True)
+    if isinstance(on, str):
+        on = on.strip().lower() not in ("0", "false", "no", "off")
+    brains.write_settings(runs, {"hero_name": hero["id"], "hero_enabled": bool(on)})
+    state = "on" if on else "off"
+    return {"ok": True, "when": "%s is %s. Applies the next time training starts." % (hero["label"], state)}
 
 
 def _restart_explore(runs):
@@ -712,6 +724,15 @@ PAGE = r"""<!DOCTYPE html>
   </div>
 </section>
 <section class="card">
+  <h2>Hero</h2>
+  <p class="hint">One buy, like any other tower. The bot learns that hero's pops and can place only one. Equip the same hero in the game. Applies the next time training starts.</p>
+  <label>Hero<select id="hero"></select></label>
+  <label style="margin-top:8px"><span>Hero plays</span><input id="heroOn" type="checkbox" checked></label>
+  <div class="row" style="margin-top:10px">
+    <button id="applyHero">Apply hero</button>
+  </div>
+</section>
+<section class="card">
   <h2>Default algorithm</h2>
   <select id="brains"></select>
   <div class="row" style="margin-top:10px">
@@ -723,7 +744,7 @@ PAGE = r"""<!DOCTYPE html>
 <section id="view-algo" hidden>
   <section class="card">
     <h2>Algorithm</h2>
-    <p class="hint">Each square is one node. Bright means it is active on this decision. Gold is the action that was taken.</p>
+    <p class="hint">A web of the network. Each circle is a slice of that layer: darker means those nodes are firing. A darker wire means both ends are active, so the picture shifts as the network learns. Gold is the action that was taken.</p>
     <img id="net" alt="Network">
   </section>
 </section>
@@ -736,7 +757,7 @@ PAGE = r"""<!DOCTYPE html>
     <p class="hint">The primary screen, refreshed every few seconds.</p>
     <img id="shot" alt="Game">
     <h2 style="margin-top:14px">Map zones</h2>
-    <p class="hint">Green is land, blue is water, red is an obstacle. Taken from this map's last sweep, drawn on the live picture. If that sweep is missing, the next game sweeps the empty map.</p>
+    <p class="hint">Green is land, blue is water, red is an obstacle. One still of the map from the last sweep. It does not refresh while you watch.</p>
     <img id="zones" alt="Map zones">
   </section>
 </section>
@@ -753,8 +774,10 @@ for (const [k, name] of STATS) {
 let seeded = false;
 let brainKey = "";
 let choiceKey = "";
+let heroKey = "";
 let switchSeen = 0;
 let shotAt = 0;
+let zonesStamp = null;
 function text(id, value) { document.getElementById(id).textContent = value || "—"; }
 function showTab(name) {
   document.querySelectorAll("button.tab").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
@@ -773,8 +796,14 @@ function refreshPictures(force) {
   if (!document.getElementById("view-stream").hidden && (force || now - shotAt > 2800)) {
     shotAt = now;
     document.getElementById("shot").src = "/api/frame.jpg?t=" + now;
-    document.getElementById("zones").src = "/api/zones.jpg?t=" + now;
+    loadZones(window._zonesTs || "");
   }
+}
+function loadZones(stamp) {
+  const key = stamp || "";
+  if (key === zonesStamp && document.getElementById("zones").getAttribute("src")) return;
+  zonesStamp = key;
+  document.getElementById("zones").src = "/api/zones.jpg?t=" + (key || "0");
 }
 function fillSelect(id, items, valueKey, labelKey, preferred) {
   const sel = document.getElementById(id);
@@ -805,6 +834,9 @@ document.getElementById("apply").onclick = () => act("explore", {
   hold: document.getElementById("hold").value, decay: document.getElementById("decay").value,
   start: document.getElementById("estart").value, floor: document.getElementById("efloor").value});
 document.getElementById("restart").onclick = () => act("explore_restart");
+document.getElementById("applyHero").onclick = () => act("hero", {
+  name: document.getElementById("hero").value,
+  enabled: document.getElementById("heroOn").checked});
 document.getElementById("default").onclick = () => act("set_default", {run: document.getElementById("brains").value});
 document.getElementById("reseed").onclick = () => {
   const src = document.getElementById("brains").value;
@@ -878,7 +910,16 @@ async function tick() {
     if (g.eps_decay_episodes != null) document.getElementById("decay").value = g.eps_decay_episodes;
     if (g.eps_start != null) document.getElementById("estart").value = Math.round(100 * g.eps_start);
     if (g.eps_end != null) document.getElementById("efloor").value = Math.round(100 * g.eps_end);
+    document.getElementById("heroOn").checked = g.hero_enabled !== false;
   }
+  const heroNames = (s.heroes || []).map(h => h.id).join("|");
+  if (heroNames && heroNames !== heroKey) {
+    heroKey = heroNames;
+    const keep = (s.settings && s.settings.hero_name) || document.getElementById("hero").value || "silas";
+    fillSelect("hero", s.heroes, "id", "label", keep);
+  }
+  window._zonesTs = s.zones_ts || "";
+  if (!document.getElementById("view-stream").hidden) loadZones(window._zonesTs);
   refreshPictures(false);
 }
 tick();

@@ -155,6 +155,17 @@ TABLE = {
 }
 
 
+def _install_heroes():
+    """Heroes have no upgrade shop. Medium and Hard are the wiki prices; the live
+    game on Hard reads the second number."""
+    from .heroes import HEROES
+    for hero in HEROES:
+        TABLE[hero["id"]] = (hero["medium"], hero["hard"], {})
+
+
+_install_heroes()
+
+
 def _r5(x):
     return int(math.floor(x / 5.0 + 0.5)) * 5
 

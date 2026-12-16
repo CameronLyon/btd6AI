@@ -1,10 +1,7 @@
-"""The little always-on-top window that shows the saving-up note. Started by the bot as its own process:
+"""Split the saving-up note into a headline and the lines under it.
 
-    python -m btd6ai.notewindow <path to saving_for.txt>
-
-It re-reads the file twice a second, so what the bot writes shows up at once (Windows Notepad does not reload a file that
-changes underneath it). It parks itself in the top-right corner of a monitor that is not showing the game, stays above other
-windows, and never takes the keyboard. Drag it anywhere; close it with the X.
+The trainer window shows that text itself. This module can still open the old always-on-top
+window if it is run directly (`python -m btd6ai.notewindow <path>`), but training does not start it.
 """
 import os
 import sys

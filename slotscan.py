@@ -1,10 +1,12 @@
 """Automatic tower-spot discovery for a map the bot has never seen.
 
 How: attach a tower to the cursor (hotkey), sweep the cursor over a grid, and look at the ghost. BTD6 draws the ghost
-with a bright RED OUTLINE (and a red range circle) wherever the tower cannot be placed, and plain grey where it can.
+with a bright RED OUTLINE and a red range circle wherever the tower cannot be placed, and plain grey where it can.
+A red arc in one direction is not a refusal: the range turns red where it crosses a wall even when the tower itself
+can be placed (a boat in the pool under the skull). A spot is refused only when the new red surrounds the cursor.
 Land spots are found with a Mortar Monkey. Water spots are found with a Monkey Buccaneer (the boat). Nothing is ever
-bought - the ghost is cancelled at the end. A tower with red on its own sprite (the Super Monkey's cape) makes every
-spot look refused, so the red test raises its threshold when every spot carries that same red (see red_threshold).
+bought - the ghost is cancelled at the end. A tower with red on its own sprite (the Super Monkey's cape) is still
+placeable on open ground: that red sits on one side of the ghost, not in a ring around the cursor.
 
 Then the spots are ranked by how much "track" is near them. The track itself is guessed from the invalid cells: the
 track and its margin make a thin band of invalid cells, lakes/forests make fat blobs, so (invalid minus its own
@@ -13,6 +15,7 @@ morphological opening) is the track. Imperfect, but the bot's own pop-counter le
 import json
 import logging
 import os
+import threading
 import time
 
 import cv2
@@ -27,6 +30,8 @@ _BASE_FIELD = (40, 70, 1600, 1040)
 _BASE_HUD = [(0, 0, 440, 95), (1430, 0, 1660, 105)]
 _BASE_STEP = 44
 _BASE_WIN = 44
+_BASE_RED_R = 30
+_BASE_RANGE_R = 100
 _BASE_COVER = 175
 _BASE_SPACING = 88
 _BASE_BIG_COVER = 300
@@ -35,9 +40,17 @@ _BASE_BIG_CLEAR = 66
 FIELD = _BASE_FIELD                                  # x0, y0, x1, y1 of the part of the screen that is map
 HUD_BOXES = list(_BASE_HUD)                          # lives/money, round + settings gear
 STEP = _BASE_STEP                                    # grid spacing in px (the tower footprint is ~50px)
+STEP_X = _BASE_STEP                                  # sideways jump between checks
+STEP_Y = _BASE_STEP                                  # jump down to the next row
 WIN = 44                                             # half-size of the window around the cursor that is inspected
+RED_R = 30                                           # kept for the screen scale; the refusal test no longer uses a pixel count this close
+RANGE_R = 100                                        # how far from the cursor the red range circle is looked for
 SETTLE = 0.04                                        # seconds the ghost needs to follow the cursor and repaint
 RED_DELTA = 80                                       # extra strict-red pixels around the cursor => invalid spot
+COVER_BINS = 24                                      # directions around the cursor the red is sorted into
+COVER_BLOCK = 0.55                                   # this much of the visible circle being red means the spot is refused
+ARC_BIN_MIN = 4                                      # red pixels in one direction before that direction counts
+BLOCKED_RED = 100000                                 # recorded when the range is red all the way around (above any threshold)
 COVER_R = 175                                        # a tower 'covers' track cells within this distance
 MIN_SPACING = 88                                     # px between chosen slots
 MAX_LAND = 22
@@ -54,10 +67,64 @@ BIG_CLEAR = 66                                       # px a big spot keeps from 
 MAX_BIG = 6
 
 
-def red_count(win):
-    """Strict-red pixels (the ghost's outline): R high, G and B low. BGR image."""
+def _red_mask(win):
+    """Strict-red pixels (the ghost's outline and a refused range): R high, G and B low. BGR image."""
     b, g, r = win[..., 0].astype(np.int16), win[..., 1].astype(np.int16), win[..., 2].astype(np.int16)
-    return int(((r >= 190) & (g <= 80) & (b <= 80)).sum())
+    return (r >= 190) & (g <= 80) & (b <= 80)
+
+
+def red_count(win):
+    """How many strict-red pixels `win` holds."""
+    return int(_red_mask(win).sum())
+
+
+def _range_blocked(new_red, cx, cy):
+    """True when the red the ghost added surrounds the cursor.
+
+    A spot the tower cannot stand on turns the range red all the way around. A spot that can be used, next to a
+    wall, turns red in only one direction — the range crossing that wall — and that includes a boat under the skull.
+    Directions the window does not reach (the cursor is against the edge of the picture, so half the circle was
+    never seen) are left out, or a clipped ring would look like a short arc and the map border would count as water.
+    """
+    h, w = new_red.shape
+    reach = max(8, RANGE_R - 6)
+    step = 2.0 * np.pi / COVER_BINS
+    seen = np.zeros(COVER_BINS, dtype=bool)
+    for i in range(COVER_BINS):
+        ang = (i + 0.5) * step - np.pi
+        px = cx + reach * np.cos(ang)
+        py = cy + reach * np.sin(ang)
+        if 0 <= px < w and 0 <= py < h:
+            seen[i] = True
+    if int(seen.sum()) < 8:
+        return False
+    ys, xs = np.nonzero(new_red)
+    if xs.size == 0:
+        return False
+    dx = xs.astype(np.float32) - float(cx)
+    dy = ys.astype(np.float32) - float(cy)
+    dist = np.hypot(dx, dy)
+    keep = dist > 6.0
+    if int(keep.sum()) < ARC_BIN_MIN:
+        return False
+    bins = ((np.arctan2(dy[keep], dx[keep]) + np.pi) / (2.0 * np.pi) * COVER_BINS).astype(np.int32)
+    bins = np.clip(bins, 0, COVER_BINS - 1)
+    counts = np.bincount(bins, minlength=COVER_BINS)
+    lit = counts >= ARC_BIN_MIN
+    return float((lit & seen).sum()) / float(seen.sum()) >= COVER_BLOCK
+
+
+def placement_delta(before, live, cx, cy):
+    """A huge count when the ghost's new red surrounds the cursor, else 0.
+
+    Red in only one direction is the range crossing a wall, not a refusal, so it does not add to the count.
+    """
+    if before.size == 0 or live.size == 0 or before.shape[:2] != live.shape[:2]:
+        return 0
+    new_red = _red_mask(live) & ~_red_mask(before)
+    if _range_blocked(new_red, cx, cy):
+        return BLOCKED_RED
+    return 0
 
 
 def _hop(game, x, y):
@@ -73,25 +140,26 @@ def _hop(game, x, y):
 
 
 def _delta_at(game, base, x, y):
-    """Red pixels the ghost added in the window around the cursor. Only that window is captured."""
+    """Whether the ghost at (x, y) is a refusal. Only the window around the cursor is captured."""
     h, w = base.shape[:2]
-    x0, x1 = max(0, x - WIN), min(w, x + WIN)
-    y0, y1 = max(0, y - WIN), min(h, y + WIN)
+    x0, x1 = max(0, x - RANGE_R), min(w, x + RANGE_R)
+    y0, y1 = max(0, y - RANGE_R), min(h, y + RANGE_R)
     bw, bh = x1 - x0, y1 - y0
     screen = getattr(game, "screen", None)
     if screen is not None and bw > 0 and bh > 0:
         live = screen.grab((x0, y0, bw, bh))
     else:
         live = game.frame()[y0:y1, x0:x1]
-    return red_count(live) - red_count(base[y0:y1, x0:x1])
+    return placement_delta(base[y0:y1, x0:x1], live, x - x0, y - y0)
 
 
 def spot_delta(base, frame, x, y):
-    """How many more strict-red pixels the window around (x, y) has than the ghost-free `base` frame."""
+    """The refusal score at (x, y): a huge count when new red surrounds the cursor, else 0."""
     h, w = frame.shape[:2]
-    x0, x1 = max(0, x - WIN), min(w, x + WIN)
-    y0, y1 = max(0, y - WIN), min(h, y + WIN)
-    return red_count(frame[y0:y1, x0:x1]) - red_count(base[y0:y1, x0:x1])
+    x, y = int(x), int(y)
+    x0, x1 = max(0, x - RANGE_R), min(w, x + RANGE_R)
+    y0, y1 = max(0, y - RANGE_R), min(h, y + RANGE_R)
+    return placement_delta(base[y0:y1, x0:x1], frame[y0:y1, x0:x1], x - x0, y - y0)
 
 
 def spot_is_invalid(base, frame, x, y):
@@ -121,7 +189,7 @@ def red_threshold(deltas, default=RED_DELTA):
 
 def fit_screen(w, h):
     """Scale the 1920x1080 sweep to the game's real resolution. A second call does not stack."""
-    global FIELD, HUD_BOXES, STEP, WIN, COVER_R, MIN_SPACING, BIG_COVER_R, BIG_SPACING, BIG_CLEAR
+    global FIELD, HUD_BOXES, STEP, STEP_X, STEP_Y, WIN, RED_R, RANGE_R, COVER_R, MIN_SPACING, BIG_COVER_R, BIG_SPACING, BIG_CLEAR
     sx, sy = float(w) / 1920.0, float(h) / 1080.0
     s = (sx + sy) / 2.0
 
@@ -132,7 +200,11 @@ def fit_screen(w, h):
     FIELD = box(_BASE_FIELD)
     HUD_BOXES = [box(b) for b in _BASE_HUD]
     STEP = max(20, int(round(_BASE_STEP * s)))
+    STEP_X = STEP
+    STEP_Y = STEP
     WIN = max(20, int(round(_BASE_WIN * s)))
+    RED_R = max(18, int(round(_BASE_RED_R * s)))
+    RANGE_R = max(48, int(round(_BASE_RANGE_R * s)))
     COVER_R = max(40, int(round(_BASE_COVER * s)))
     MIN_SPACING = max(40, int(round(_BASE_SPACING * s)))
     BIG_COVER_R = max(80, int(round(_BASE_BIG_COVER * s)))
@@ -141,8 +213,8 @@ def fit_screen(w, h):
 
 
 def grid_points():
-    xs = list(range(FIELD[0], FIELD[2] + 1, STEP))
-    ys = list(range(FIELD[1], FIELD[3] + 1, STEP))
+    xs = list(range(FIELD[0], FIELD[2] + 1, STEP_X))
+    ys = list(range(FIELD[1], FIELD[3] + 1, STEP_Y))
     return xs, ys
 
 
@@ -250,13 +322,21 @@ def _choose(valid, path, n_max, spacing, xs, ys, cover_r=None):
 def real_water(valid_water, min_cells=WATER_MIN_CELLS):
     """Keep only the connected blobs of 'water' cells that are big enough to be a pond. The Sub's ghost shows a few stray
     'valid' cells on roads and signs (seen live: two bogus water slots on Scrapyard, which has no water at all, and one on
-    the road at the entrance of Middle Of The Road, next to the real pond); every water tower failed on them."""
+    the road at the entrance of Middle Of The Road, next to the real pond); every water tower failed on them.
+    A blob that never leaves the outer row of the grid is the map border (the last sweep painted the whole bottom edge
+    blue), not a pond, so it is dropped even when it is long."""
     n, lab = cv2.connectedComponents(valid_water.astype(np.uint8), connectivity=8)
     keep = np.zeros_like(valid_water, dtype=bool)
+    h, w = valid_water.shape
     for k in range(1, n):
         blob = lab == k
-        if int(blob.sum()) >= min_cells:
-            keep |= blob
+        if int(blob.sum()) < min_cells:
+            continue
+        if h >= 4 and w >= 4:
+            core = blob[1:-1, 1:-1]
+            if not core.any():
+                continue
+        keep |= blob
     return keep
 
 
@@ -271,8 +351,8 @@ def room_around(valid, slots, kinds, xs, ys):
         if kind != "land":
             out.append(0)
             continue
-        i = int(round((sx - xs[0]) / STEP))
-        j = int(round((sy - ys[0]) / STEP))
+        i = int(round((sx - xs[0]) / (xs[1] - xs[0] if len(xs) > 1 else STEP_X)))
+        j = int(round((sy - ys[0]) / (ys[1] - ys[0] if len(ys) > 1 else STEP_Y)))
         n = 0
         for di, dj in NEIGHBOURS:
             a, b = i + di, j + dj
@@ -310,7 +390,7 @@ def probe_room(game, hotkey, slots, kinds):
             continue
         n = 0
         for di, dj in NEIGHBOURS:
-            x, y = int(sx + di * STEP), int(sy + dj * STEP)
+            x, y = int(sx + di * STEP_X), int(sy + dj * STEP_Y)
             if (x, y) not in seen:
                 if x < FIELD[0] or x > FIELD[2] or y < FIELD[1] or y > FIELD[3] or in_hud(x, y):
                     seen[(x, y)] = False
@@ -685,9 +765,10 @@ def fit_allow(info, slots):
     return allow
 
 
-def choose_slots(valid_land, valid_water, xs, ys, valid_any=None):
+def choose_slots(valid_land, valid_water, xs, ys, valid_any=None, keep_water=None):
     """Pure function (unit-tested): turn the validity grids into slots + kinds + a safe click spot. `valid_any` = where an
-    amphibious tower (Mermonkey / Ice Monkey) fits: land or water. Whatever it cannot stand on is track, trees or rock."""
+    amphibious tower (Mermonkey / Ice Monkey) fits: land or water. Whatever it cannot stand on is track, trees or rock.
+    `keep_water` cells stay water even when the pond filter would drop them (a circle checked one pixel at a time)."""
     usable = np.ones_like(valid_land, dtype=bool)
     for j, y in enumerate(ys):
         for i, x in enumerate(xs):
@@ -697,6 +778,8 @@ def choose_slots(valid_land, valid_water, xs, ys, valid_any=None):
     path = _path_mask(valid_any, usable)
     land = _choose(valid_land & ~valid_water, path, MAX_LAND, MIN_SPACING, xs, ys) if valid_land.any() else []
     valid_pond = real_water(valid_water)
+    if keep_water is not None:
+        valid_pond = valid_pond | keep_water
     water = _choose(valid_pond, path, MAX_WATER, MIN_SPACING, xs, ys) if valid_pond.any() else []
     slots = [list(map(int, p)) for p in land] + [list(map(int, p)) for p in water]
     kinds = ["land"] * len(land) + ["water"] * len(water)
@@ -724,8 +807,33 @@ def choose_slots(valid_land, valid_water, xs, ys, valid_any=None):
             "room": room_around(valid_land & ~valid_water, slots, kinds, xs, ys)}
 
 
-def _scaled_grid(width, height):
-    """The sweep grid for a screen of this size, without touching the globals a live sweep is using."""
+def default_spacing(width, height):
+    """(step x, step y, spot gap) in pixels for a screen of this size. Step x is the sideways jump. Step y is the
+    jump down to the next row. Spot gap is how far apart the kept tower spots are."""
+    sx, sy = float(width) / 1920.0, float(height) / 1080.0
+    s = (sx + sy) / 2.0
+    step = max(20, int(round(_BASE_STEP * s)))
+    return step, step, max(40, int(round(_BASE_SPACING * s)))
+
+
+def use_spacing(step_x=None, step_y=None, slot_gap=None):
+    """Override the sideways jump, the row jump, and the gap between chosen spots for the sweep about to run."""
+    global STEP, STEP_X, STEP_Y, MIN_SPACING
+    if step_x is not None:
+        STEP_X = max(20, int(step_x))
+        STEP = STEP_X
+    if step_y is not None:
+        STEP_Y = max(20, int(step_y))
+    elif step_x is not None:
+        STEP_Y = STEP_X
+    if slot_gap is not None:
+        MIN_SPACING = max(40, int(slot_gap))
+
+
+def _scaled_grid(width, height, step_x=None, step_y=None):
+    """The sweep grid for a screen of this size, without touching the globals a live sweep is using.
+    `step_x` / `step_y` are the pixel jumps saved with a scan. None uses the usual spacing for this screen.
+    A missing `step_y` follows `step_x`, so an older scan that stored one step still lines up."""
     sx, sy = float(width) / 1920.0, float(height) / 1080.0
     s = (sx + sy) / 2.0
 
@@ -735,10 +843,22 @@ def _scaled_grid(width, height):
 
     field = box(_BASE_FIELD)
     hud = [box(b) for b in _BASE_HUD]
-    step = max(20, int(round(_BASE_STEP * s)))
-    xs = list(range(field[0], field[2] + 1, step))
-    ys = list(range(field[1], field[3] + 1, step))
-    return xs, ys, hud, step
+    usual = max(20, int(round(_BASE_STEP * s)))
+    if step_x is None:
+        step_x = usual
+    else:
+        step_x = max(20, int(step_x))
+    if step_y is None:
+        step_y = step_x
+    else:
+        step_y = max(20, int(step_y))
+    xs = list(range(field[0], field[2] + 1, step_x))
+    ys = list(range(field[1], field[3] + 1, step_y))
+    return xs, ys, hud, step_x, step_y
+
+
+def _grid_matches(rows, xs, ys):
+    return bool(rows) and len(rows) == len(ys) and all(len(r) == len(xs) for r in rows)
 
 
 def _hud_hit(x, y, hud):
@@ -747,9 +867,13 @@ def _hud_hit(x, y, hud):
 
 def zone_arrays(info, width, height):
     """Land, water and the grid for a saved scan. None when the scan does not match this screen."""
-    xs, ys, hud, step = _scaled_grid(width, height)
+    saved_x = info.get("step_x", info.get("step"))
+    saved_y = info.get("step_y", info.get("step_x", info.get("step")))
+    xs, ys, hud, step_x, step_y = _scaled_grid(width, height, saved_x, saved_y)
     rows = info.get("land_grid") or []
-    if len(rows) != len(ys) or any(len(r) != len(xs) for r in rows):
+    if not _grid_matches(rows, xs, ys) and (saved_x is not None or saved_y is not None):
+        xs, ys, hud, step_x, step_y = _scaled_grid(width, height, None, None)
+    if not _grid_matches(rows, xs, ys):
         return None
     land = grid_from_rows(rows)
     water_rows = info.get("water_grid")
@@ -765,7 +889,31 @@ def zone_arrays(info, width, height):
             j = int(np.argmin(np.abs(np.asarray(ys) - int(sy))))
             water[j, i] = True
     water = water & ~land
-    return land, water, xs, ys, hud, step
+    return land, water, xs, ys, hud, step_x, step_y
+
+
+def _paint_details(tint, info):
+    """One-pixel results from detailed sweeps, drawn on top of the coarse grid."""
+    h, w = tint.shape[:2]
+    colors = {"L": (70, 170, 55), "W": (220, 150, 40), ".": (45, 45, 180)}
+    for det in info.get("details") or []:
+        if not isinstance(det, dict):
+            continue
+        try:
+            cx, cy, radius = int(det["cx"]), int(det["cy"]), int(det["r"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        for i, row in enumerate(det.get("rows") or []):
+            y = cy - radius + i
+            if y < 0 or y >= h or not isinstance(row, str):
+                continue
+            for k, ch in enumerate(row):
+                color = colors.get(ch)
+                if color is None:
+                    continue
+                x = cx - radius + k
+                if 0 <= x < w:
+                    tint[y, x] = color
 
 
 def paint_zones(frame, info):
@@ -775,8 +923,9 @@ def paint_zones(frame, info):
     got = zone_arrays(info, w, h)
     if got is None:
         return None
-    land, water, xs, ys, hud, step = got
-    half = max(3, step // 2)
+    land, water, xs, ys, hud, step_x, step_y = got
+    half_x = max(3, step_x // 2)
+    half_y = max(3, step_y // 2)
     tint = frame.copy()
     for j, y in enumerate(ys):
         for i, x in enumerate(xs):
@@ -788,7 +937,8 @@ def paint_zones(frame, info):
                 color = (70, 170, 55)
             else:
                 color = (45, 45, 180)
-            cv2.rectangle(tint, (x - half, y - half), (x + half - 1, y + half - 1), color, -1)
+            cv2.rectangle(tint, (x - half_x, y - half_y), (x + half_x - 1, y + half_y - 1), color, -1)
+    _paint_details(tint, info)
     out = cv2.addWeighted(tint, 0.45, frame, 0.55, 0)
     cv2.rectangle(out, (16, 16), (430, 118), (20, 22, 28), -1)
     for n, (label, color) in enumerate((("Land", (70, 170, 55)), ("Water", (220, 150, 40)), ("Obstacle", (45, 45, 180)))):
@@ -832,6 +982,88 @@ def request_zone_scan(runs, slug, reason):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(payload, f)
     os.replace(tmp, path)
+
+
+def zone_still_path(slug):
+    """The saved tinted picture of a map: green land, blue water, red obstacles, on one screenshot."""
+    return os.path.join(project_root(), "maps", slug + "_zones.png")
+
+
+def write_zone_still(slug, frame, info):
+    """Paint the zones onto `frame` and save that still. Returns the path, or None when the grid does not fit."""
+    painted = paint_zones(frame, info)
+    if painted is None:
+        return None
+    path = zone_still_path(slug)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp.png"
+    if not cv2.imwrite(tmp, painted):
+        return None
+    os.replace(tmp, path)
+    return path
+
+
+_STILL_LOCK = threading.Lock()
+_STILL_TRIED = {}
+
+
+def ensure_zone_still(slug, grab=True):
+    """The still for this map. A saved one is reused. The screen is captured once only when no still exists yet."""
+    if not slug:
+        return None
+    info = load_scan(slug)
+    if not info or not info.get("land_grid"):
+        return None
+    path = zone_still_path(slug)
+    scan_path = os.path.join(project_root(), "maps", slug + ".json")
+    try:
+        scan_m = os.path.getmtime(scan_path)
+    except OSError:
+        scan_m = 0
+    try:
+        if os.path.isfile(path) and os.path.getmtime(path) >= scan_m - 1:
+            return path
+    except OSError:
+        pass
+    if _STILL_TRIED.get(slug) == scan_m:
+        return path if os.path.isfile(path) else None
+    with _STILL_LOCK:
+        try:
+            if os.path.isfile(path) and os.path.getmtime(path) >= scan_m - 1:
+                return path
+        except OSError:
+            pass
+        frame = None
+        if grab:
+            try:
+                from .game_io import Screen
+                screen = Screen()
+                try:
+                    frame = screen.grab()
+                finally:
+                    screen.close()
+            except Exception as exc:
+                log.warning("could not take the map picture: %s", exc)
+                frame = None
+        painted_path = write_zone_still(slug, frame, info) if frame is not None else None
+        if painted_path is None:
+            for w, h in ((2880, 1800), (1920, 1080)):
+                blank = np.full((h, w, 3), 32, np.uint8)
+                painted_path = write_zone_still(slug, blank, info)
+                if painted_path:
+                    break
+        _STILL_TRIED[slug] = scan_m
+        return painted_path
+
+
+def zone_stamp(slug):
+    """Modification time of the still, or '' when there is no picture yet."""
+    if not slug:
+        return ""
+    try:
+        return "%.3f" % os.path.getmtime(zone_still_path(slug))
+    except OSError:
+        return ""
 
 
 def compose_zones(runs, frame, cfg=None):
@@ -919,7 +1151,210 @@ def overlay(frame, valid_land, valid_water, result, xs, ys, out_path):
     cv2.imwrite(out_path, cv2.resize(img, (img.shape[1] // 2, img.shape[0] // 2)))
 
 
-def scan_map(game, land_key, water_key, out_dir, slug, existing=None, amph_keys=()):
+def circle_rows(cx, cy, radius, step=1):
+    """Rows of a filled circle: (y, x0, x1) with x0 and x1 included.
+
+    step is the jump between checks. 1 visits every pixel. A larger step still includes the
+    center and every point that many pixels away from it, and skips the ones in between.
+    """
+    step = max(1, int(step))
+    r = max(0, int(radius))
+    cx, cy = int(cx), int(cy)
+    rows = []
+    y_reach = (r // step) * step
+    for y in range(cy - y_reach, cy + y_reach + 1, step):
+        span = int(np.sqrt(r * r - (y - cy) * (y - cy)))
+        x_reach = (span // step) * step
+        rows.append((y, cx - x_reach, cx + x_reach))
+    return rows
+
+
+def circle_point_count(radius, step=1):
+    """How many points a detailed sweep visits inside a circle of this radius at this jump."""
+    step = max(1, int(step))
+    return sum((x1 - x0) // step + 1 for _y, x0, x1 in circle_rows(0, 0, radius, step))
+
+
+def sweep_rows(game, hotkey, base, rows, on_progress=None, label="", step=1):
+    """Walk `rows` with one ghost attached, jumping `step` pixels along each row.
+
+    Returns ({(x, y): can_place}, ok). ok is False when the ghost never showed up. A circle that
+    is entirely placeable still counts: the ghost was seen, so 'nothing looked refused' is a real
+    result, not a missing tower.
+    """
+    step = max(1, int(step))
+    total = sum((x1 - x0) // step + 1 for _y, x0, x1 in rows)
+    game.clear_placement()
+    game.key(hotkey)
+    game.sleep(0.35)
+    mid = rows[len(rows) // 2]
+    game.move((mid[1] + mid[2]) // 2, mid[0])
+    game.sleep(0.25)
+    visible = game.placing_visible() is True if game.placing_calibrated() else None
+    if game.placing_calibrated() and visible is not True:
+        game.move(960, 540)
+        game.sleep(0.4)
+        visible = game.placing_visible() is True
+        if not visible:
+            game.cancel_placement()
+            return {}, False
+    deltas, coords = [], []
+    done = 0
+    for j, (y, x0, x1) in enumerate(rows):
+        xs = range(x0, x1 + 1, step) if j % 2 == 0 else range(x1, x0 - 1, -step)
+        for x in xs:
+            done += 1
+            if on_progress and done % 250 == 0:
+                on_progress("%s %d of %d checks." % (label, done, total))
+            if in_hud(x, y) or not (FIELD[0] <= x <= FIELD[2] and FIELD[1] <= y <= FIELD[3]):
+                continue
+            _hop(game, x, y)
+            game.sleep(SETTLE)
+            deltas.append(_delta_at(game, base, x, y))
+            coords.append((int(x), int(y)))
+    game.cancel_placement()
+    if not coords:
+        return {}, False
+    thr = red_threshold(deltas)
+    if int(sum(d >= thr for d in deltas)) == 0 and visible is not True:
+        return {}, False
+    return {(x, y): bool(d < thr) for (x, y), d in zip(coords, deltas)}, True
+
+
+def _pack_detail(cx, cy, radius, kinds, step=1):
+    """The circle as text rows. W water, L land, . obstacle, space was not checked."""
+    r = int(radius)
+    rows = []
+    for y in range(int(cy) - r, int(cy) + r + 1):
+        chars = []
+        for x in range(int(cx) - r, int(cx) + r + 1):
+            chars.append(kinds.get((x, y), " "))
+        rows.append("".join(chars))
+    return {"cx": int(cx), "cy": int(cy), "r": r, "step": max(1, int(step)), "rows": rows}
+
+
+def _vote_detail(land, water, xs, ys, step_x, step_y, kinds):
+    """Each grid cell that the circle touched takes the colour most of its checked pixels had.
+
+    Returns the cells that came out water. Those stay water even when the usual pond filter would
+    drop a small blob: the circle was checked one pixel at a time.
+    """
+    voted_water = np.zeros_like(water)
+    if not kinds or not len(xs) or not len(ys):
+        return voted_water
+    xs_a = np.asarray(xs)
+    ys_a = np.asarray(ys)
+    half_x = max(1, int(step_x) // 2)
+    half_y = max(1, int(step_y) // 2)
+    votes = {}
+    for (x, y), ch in kinds.items():
+        i = int(np.argmin(np.abs(xs_a - x)))
+        j = int(np.argmin(np.abs(ys_a - y)))
+        if abs(int(xs[i]) - x) > half_x or abs(int(ys[j]) - y) > half_y:
+            continue
+        box = votes.setdefault((j, i), [0, 0, 0])
+        box[0 if ch == "L" else 1 if ch == "W" else 2] += 1
+    for (j, i), (nl, nw, nb) in votes.items():
+        if nw >= nl and nw >= nb and nw > 0:
+            water[j, i] = True
+            land[j, i] = False
+            voted_water[j, i] = True
+        elif nl >= nw and nl >= nb and nl > 0:
+            land[j, i] = True
+            water[j, i] = False
+        else:
+            land[j, i] = False
+            water[j, i] = False
+    return voted_water
+
+
+def scan_circle(game, land_key, water_key, out_dir, slug, cx, cy, radius, on_progress=None, step=1):
+    """Check the circle, fold that into the saved grid, and save a new still.
+
+    step 1 checks every pixel. A larger step jumps that many pixels, still through the center.
+    The coarse grid cells the circle covers take the majority colour of the points inside them, then the
+    tower spots are chosen again. Raises RuntimeError when there is no earlier sweep or a ghost never shows.
+    """
+    info = load_scan(slug)
+    if not info or not info.get("land_grid"):
+        raise RuntimeError("Sweep the map first, so there is a grid to fill in.")
+    if not land_key or not water_key:
+        raise RuntimeError("This mode has no land tower or no water tower to sweep with.")
+    radius = int(radius)
+    step = max(1, int(step))
+    cx, cy = int(cx), int(cy)
+    frame = game.frame()
+    fit_screen(frame.shape[1], frame.shape[0])
+    got = zone_arrays(info, frame.shape[1], frame.shape[0])
+    if got is None:
+        raise RuntimeError("The saved grid does not match this screen. Sweep the whole map first.")
+    land, water, xs, ys, _hud, step_x, step_y = got
+    land = land.copy()
+    water = water.copy()
+    rows = circle_rows(cx, cy, radius, step)
+    pace = "one pixel at a time" if step == 1 else "every %d pixels" % step
+
+    def progress(message):
+        if on_progress:
+            on_progress(message)
+
+    game.focus()
+    game.clear_placement()
+    game.sleep(0.3)
+    still = game.frame()
+    progress("Checking land, %s." % pace)
+    land_hit, ok = sweep_rows(game, land_key, still, rows, on_progress=progress, label="Land", step=step)
+    if not ok:
+        raise RuntimeError("No land-tower ghost appeared. Is the game focused, and is the hotkey right?")
+    game.clear_placement()
+    game.sleep(0.2)
+    base = game.frame()
+    progress("Checking water, %s." % pace)
+    water_hit, ok = sweep_rows(game, water_key, base, rows, on_progress=progress, label="Water", step=step)
+    if not ok:
+        raise RuntimeError("No boat ghost appeared. Is the water tower unlocked?")
+    game.clear_placement()
+    game.sleep(0.2)
+    still = game.frame()
+    kinds = {}
+    for (x, y), land_ok in land_hit.items():
+        if water_hit.get((x, y)):
+            kinds[(x, y)] = "W"
+        elif land_ok:
+            kinds[(x, y)] = "L"
+        else:
+            kinds[(x, y)] = "."
+    detail = _pack_detail(cx, cy, radius, kinds, step)
+    voted_water = _vote_detail(land, water, xs, ys, step_x, step_y, kinds)
+    pond = real_water(water) | voted_water
+    only_land = land & ~pond
+    chosen = choose_slots(only_land, pond, xs, ys, keep_water=voted_water)
+    new = dict(info)
+    new.update(chosen)
+    new["land_grid"] = grid_to_rows(only_land)
+    new["water_grid"] = grid_to_rows(pond)
+    new["valid_land_cells"] = int(only_land.sum())
+    new["valid_water_cells"] = int(pond.sum())
+    new["step"] = int(step_x)
+    new["step_x"] = int(step_x)
+    new["step_y"] = int(step_y)
+    new["scanned"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    kept = [d for d in (info.get("details") or []) if isinstance(d, dict)]
+    new["details"] = (kept + [detail])[-6:]
+    if info.get("big_slots"):
+        new["big_slots"] = info["big_slots"]
+        new["big_aim"] = info.get("big_aim") or info["big_slots"]
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, slug + ".json"), "w", encoding="utf-8") as f:
+        json.dump(new, f, indent=1)
+    try:
+        write_zone_still(slug, still, new)
+    except Exception as exc:
+        log.warning("could not write the zone picture: %s", exc)
+    return new
+
+
+def scan_map(game, land_key, water_key, out_dir, slug, existing=None, amph_keys=(), step=None, slot_gap=None, step_y=None):
     """Scan the map currently on screen (round 1, nothing placed, no panel open). Returns the result dict
     {slots, slot_kinds, safe_click, water_scanned, ...} and writes <out_dir>/<slug>.json + <slug>_scan.png.
     `existing` = an earlier result for this map: its land slots keep their numbers (the bot's per-slot knowledge is
@@ -930,6 +1365,7 @@ def scan_map(game, land_key, water_key, out_dir, slug, existing=None, amph_keys=
     os.makedirs(out_dir, exist_ok=True)
     frame = game.frame()
     fit_screen(frame.shape[1], frame.shape[0])
+    use_spacing(step, step_y, slot_gap)
     xs, ys = grid_points()
     game.focus()
     game.clear_placement()
@@ -989,6 +1425,10 @@ def scan_map(game, land_key, water_key, out_dir, slug, existing=None, amph_keys=
     res.update({"slug": slug, "scanned": time.strftime("%Y-%m-%d %H:%M:%S"), "seconds": round(time.time() - t0),
                 "valid_land_cells": int(valid_land.sum()), "valid_water_cells": int(valid_water.sum()),
                 "probe": probe or land_key,
+                "step": int(STEP_X),
+                "step_x": int(STEP_X),
+                "step_y": int(STEP_Y),
+                "slot_gap": int(MIN_SPACING),
                 "grid_cells": int(valid_land.size),
                 "water_scanned": bool(water_tried or (existing or {}).get("water_scanned"))})
     with open(os.path.join(out_dir, slug + ".json"), "w", encoding="utf-8") as f:
@@ -998,6 +1438,10 @@ def scan_map(game, land_key, water_key, out_dir, slug, existing=None, amph_keys=
         overlay_big(base, only_land, res, xs, ys, os.path.join(out_dir, slug + "_big.png"))
     except Exception as e:      # the picture is only for humans
         log.warning("could not write the scan overlay: %s", e)
+    try:
+        write_zone_still(slug, base, res)
+    except Exception as e:
+        log.warning("could not write the zone picture: %s", e)
     log.info("slot scan of %s: %d land + %d water slots + %d big-tower spots from %d/%d valid cells in %ds", slug,
              res["slot_kinds"].count("land"), res["slot_kinds"].count("water"), len(res["big_slots"]), res["valid_land_cells"],
              res["grid_cells"], res["seconds"])

@@ -22,9 +22,75 @@ from .envbase import GameStateError, UserStop
 log = logging.getLogger("game")
 
 
+def save_debug_image(filename, img, keep_prefix=None, keep=4):
+    """Write one diagnostic picture under debug/ and drop older ones that share keep_prefix.
+
+    These are the few pictures worth keeping after a bad read. The Discord panel does not use this:
+    its screenshots stay in memory and replace the previous one on the channel message."""
+    try:
+        folder = "debug"
+        os.makedirs(folder, exist_ok=True)
+        cv2.imwrite(os.path.join(folder, filename), img)
+        if not keep_prefix:
+            return
+        paths = []
+        for name in os.listdir(folder):
+            if name.startswith(keep_prefix) and name.lower().endswith(".png"):
+                path = os.path.join(folder, name)
+                try:
+                    paths.append((os.path.getmtime(path), path))
+                except OSError:
+                    continue
+        paths.sort()
+        stale = paths if keep <= 0 else paths[:-keep]
+        for _mtime, path in stale:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+    except Exception:
+        pass
+
+
 # ------------------------------------------------------------------------------------ parsing
 _CONF = str.maketrans({"O": "0", "o": "0", "D": "0", "Q": "0", "l": "1", "I": "1", "|": "1", "i": "1",
                        "S": "5", "s": "5", "B": "8", "Z": "2", "z": "2", "g": "9", "G": "6"})
+
+
+def pop_digit_crop(img):
+    """The pop number, after the pop icon has been blanked. A one-pixel leftover of the burst is skipped, so the
+    crop is the digit itself. None when nothing digit-sized is left."""
+    if img is None or getattr(img, "ndim", 0) != 3 or img.size == 0:
+        return None
+    white = img.min(axis=2) >= 215
+    cols = np.where(white.sum(axis=0) >= 2)[0]
+    if cols.size == 0:
+        return None
+    runs, start, prev = [], int(cols[0]), int(cols[0])
+    for c in cols[1:]:
+        c = int(c)
+        if c - prev > 14:
+            runs.append((start, prev))
+            start = c
+        prev = c
+    runs.append((start, prev))
+    wide = [(a, b) for a, b in runs if b - a >= 8]
+    if not wide:
+        return None
+    lo, hi = wide[0]
+    return img[:, max(0, lo - 2): min(img.shape[1], hi + 3)]
+
+
+def lone_pop_zero(ocr, masked):
+    """True when the only number in the digit crop is 0. A counter of 0 is one round glyph; the wide picture reads
+    as nothing, and one of the two binarisations of a messy crop can turn that glyph into a 1."""
+    img = pop_digit_crop(masked)
+    if img is None:
+        return False
+    nums = []
+    for v in ocr.variants(img):
+        nums.extend(val for val, _wt in money_votes(ocr.text(v)))
+    return bool(nums) and all(n == 0 for n in nums)
 
 
 def trim_to_text(img, gap=14, pad=5):
@@ -277,9 +343,10 @@ class Inputs:
     def key(self, k, hold=0.05):
         refuse_escape(k)
         self._failsafe()
-        self.p.keyDown(k)
+        down = self.p.keyDown(k)
         time.sleep(hold)
-        self.p.keyUp(k)
+        up = self.p.keyUp(k)
+        return bool(down and up)
 
 
 # ------------------------------------------------------------------------------------ anchors
@@ -365,6 +432,60 @@ class OCR:
 
 
 # ------------------------------------------------------------------------------------ the game
+def interpret_targeting(texts):
+    """Pick a targeting word out of OCR lines. None when none of the known words is there."""
+    blob = " ".join(str(t or "") for t in texts).upper()
+    blob = blob.replace("GIRST", "FIRST").replace("FlRST", "FIRST").replace("1AST", "LAST")
+    found = [word for word in Game._TARGET_WORDS if word in blob]
+    if not found:
+        return None
+    found.sort(key=len, reverse=True)
+    return found[0].title()
+
+
+def targeting_from_frame(frame, cfg, ocr):
+    """Read the targeting word from a full-screen frame. The panel may sit on the left or the right.
+
+    The word sits under the tower portrait. On a 2880x1800 capture it is about 34% to 39% of the
+    way down the screen, centered on the panel (pops.left_cx / right_cx).
+    """
+    if frame is None or ocr is None:
+        return None
+    pc = (cfg or {}).get("pops") or {}
+    # Reuse the panel-side test without constructing a Game: purple or tan title bar.
+    y0b, y1b = int(pc.get("bar_y", 56)), int(pc.get("bar_y", 56)) + int(pc.get("bar_h", 44))
+    best, side = 0.0, None
+    tan = np.array((94, 153, 192), dtype=int)
+    H, W = frame.shape[:2]
+    for name in ("left", "right"):
+        cx = int(pc.get(name + "_cx", 0))
+        if cx <= 0:
+            continue
+        patch = frame[max(0, y0b): min(H, y1b), max(0, cx - 140): min(W, cx + 140)]
+        if patch.size == 0:
+            continue
+        b, g, r = patch[..., 0].astype(int), patch[..., 1].astype(int), patch[..., 2].astype(int)
+        purple = float(((b - g > 35) & (r - g > 20)).mean())
+        tan_frac = float((np.abs(patch.astype(int) - tan).max(axis=2) <= 18).mean())
+        frac = max(purple, 0.6 * tan_frac)
+        if frac > best:
+            best, side = frac, name
+    if side is None or best < 0.15:
+        return None
+    cx = int(pc[side + "_cx"])
+    spec = pc.get("targeting") or {}
+    y0 = int(H * float(spec.get("y0_frac", 0.33)))
+    y1 = int(H * float(spec.get("y1_frac", 0.40)))
+    half = int(spec.get("half_w", max(110, int(W * 0.05))))
+    crop = frame[max(0, y0): min(H, y1), max(0, cx - half): min(W, cx + half)]
+    if crop.size == 0:
+        return None
+    texts = []
+    for variant in ocr.variants(crop):
+        texts.append(ocr.text(variant))
+    return interpret_targeting(texts)
+
+
 class Game:
     def __init__(self, cfg, calib_dir="calibration", stop_check=None):
         self.cfg = cfg
@@ -411,8 +532,11 @@ class Game:
 
     def key(self, k):
         refuse_escape(k)
-        self.io.key(k, self.tm["key_hold"])
-        actions.note("key", "key %s" % k)
+        sent = self.io.key(k, self.tm["key_hold"])
+        label = "pressed " + actions.key_label(k)
+        actions.note(label, label)
+        if sent is False:
+            log.warning("key %r was not sent", k)
 
     def _in_never_click(self, x, y):
         for rx, ry, rw, rh in self.cfg.get("never_click") or []:
@@ -582,11 +706,19 @@ class Game:
         first = Counter()       # the same votes, from the fixed-threshold variant alone (it suits the bright outlined digits)
         # Money: first the text-trimmed strip; if the readings never settle (a lone '$5' trims to a 27px sliver
         # that one binarisation reads as '3'), fall back to the untrimmed strip, which gives more context.
-        plan = [(True, tries), (False, 2)] if region_name == "money" else [(False, tries)]
+        # Lives: the HUD leaf just to the right of the number is inside the box, and the wide crop reads it as an
+        # extra digit (186 -> 1861), which is over the ceiling so the look is thrown away. The trimmed strip stops
+        # at the digits. The wide crop is not used as a fallback, because that leaf is what it would read.
+        if region_name == "money":
+            plan = [(True, tries), (False, 2)]
+        elif region_name == "lives":
+            plan = [(True, tries)]
+        else:
+            plan = [(False, tries)]
         for trim, n_tries in plan:
             for _ in range(n_tries):
                 img = self.screen.grab(rect)
-                if trim and region_name == "money":
+                if trim and region_name in ("money", "lives"):
                     img = trim_to_text(img)
                 for vi, v in enumerate(self.ocr.variants(img)):
                     txt = self.ocr.text(v)
@@ -629,13 +761,9 @@ class Game:
         ignore it, but keep a few crops so the cause can be inspected."""
         n = getattr(self, "_rejected", 0)
         self._rejected = n + 1
-        if n < 20:
+        if n < 4:
             log.warning("ignored %s reading %r -> %s (ceiling %s)", name, txt, val, ceiling)
-            try:
-                os.makedirs("debug", exist_ok=True)
-                cv2.imwrite(os.path.join("debug", f"{name}_rejected_{n}.png"), img)
-            except Exception:
-                pass
+            save_debug_image("%s_rejected_%d.png" % (name, n), img, keep_prefix="%s_rejected_" % name, keep=4)
 
     # ---- tower pop counter ------------------------------------------------------------------
     # Colour of the panel's title bar when it is tan (BGR). Most panels have a purple bar, but some towers' panels have a tan
@@ -691,7 +819,9 @@ class Game:
         return out
 
     def read_pops(self, tries=3, debug_dir=None):
-        """Pop count of the tower whose info panel is open. None if there is no panel or the digits never settle."""
+        """Pop count of the tower whose info panel is open. None if there is no panel or the digits never settle.
+        A counter that reads 0 is a real reading: the icon's leftover speck used to be cropped instead of the digit,
+        and the wide picture does not read as a number, so those towers were left with no pop count."""
         pc = self.cfg["pops"]
         frame = None
         side = None
@@ -713,10 +843,9 @@ class Game:
                 masked = self._blank_pop_icon(crop)
                 img = trim_to_text(masked) if trim else masked
                 if debug_dir:
-                    os.makedirs(debug_dir, exist_ok=True)
                     tag = ("trim" if trim else "full") + str(i)
-                    cv2.imwrite(os.path.join(debug_dir, f"pops_{tag}_crop.png"), crop)
-                    cv2.imwrite(os.path.join(debug_dir, f"pops_{tag}_in.png"), img)
+                    save_debug_image("pops_%s_crop.png" % tag, crop, keep_prefix="pops_", keep=4)
+                    save_debug_image("pops_%s_in.png" % tag, img, keep_prefix="pops_", keep=4)
                 for v in self.ocr.variants(img):
                     txt = self.ocr.text(v)
                     if debug_dir:
@@ -726,8 +855,19 @@ class Game:
                 top = seen.most_common(2)
                 if top and top[0][1] >= 2 and (len(top) == 1 or top[0][1] > top[1][1]):
                     return top[0][0]
+                if not trim and lone_pop_zero(self.ocr, masked):
+                    return 0
                 self.sleep(0.1)
         return None
+
+    # Words the targeting button can show. The four ordinary ones are what Tab cycles.
+    # The others are read so a Pursuit / Locked tower is not mistaken for a failed read.
+    _TARGET_WORDS = ("FIRST", "LAST", "CLOSE", "STRONG", "PURSUIT", "LOCKED", "FOLLOW", "PATROL", "ELITE", "CAMO")
+
+    def read_targeting(self):
+        """The targeting word on the open tower panel, or None when it cannot be read."""
+        frame = self.frame()
+        return targeting_from_frame(frame, self.cfg, self.ocr)
 
     def read_upgrade_prices(self, want=None, tries=3):
         """Prices printed on the three upgrade buttons of the open tower panel: {path index: price}. A path with no price on
@@ -763,7 +903,7 @@ class Game:
         return {i: seen[i].most_common(1)[0][0] for i in range(len(rows)) if settled(i)}
 
     def dump_money(self, tag, limit=40):
-        """Debug aid: save the money strip (and log what each OCR variant reads) for the first few actions."""
+        """Debug aid: log the money strip for the first few actions. One picture is kept and overwritten."""
         n = getattr(self, "_dumped", 0)
         rect = self.cfg["regions"].get("money")
         if n >= limit or not rect:
@@ -772,11 +912,9 @@ class Game:
         rect = [rect[0], rect[1], min(rect[2] + 120, self.screen.w - rect[0]), rect[3]]
         img = self.screen.grab(rect)
         texts = [self.ocr.text(v) for v in self.ocr.variants(trim_to_text(img))]
-        try:
-            os.makedirs("debug", exist_ok=True)
-            cv2.imwrite(os.path.join("debug", f"after_{n:02d}_{tag}.png"), img)
-        except Exception:
-            pass
+        if n == 0:
+            save_debug_image("money_strip.png", img)
+            save_debug_image("money_strip.png", img, keep_prefix="after_", keep=0)
         log.info("money strip %s -> %s", tag, texts)
 
     def read_money(self, ceiling=None):
@@ -784,13 +922,12 @@ class Game:
         if v is None:
             n = getattr(self, "_failed", 0)
             self._failed = n + 1
-            if n < 10:
+            if n < 2:
                 try:
                     rect = self.cfg["regions"]["money"]
                     rect = [rect[0], rect[1], min(rect[2] + 120, self.screen.w - rect[0]), rect[3]]
-                    os.makedirs("debug", exist_ok=True)
-                    cv2.imwrite(os.path.join("debug", f"money_unreadable_{n}.png"), self.screen.grab(rect))
-                    cv2.imwrite(os.path.join("debug", f"money_unreadable_{n}_full.png"), self.frame())
+                    save_debug_image("money_unreadable_%d.png" % n, self.screen.grab(rect), keep_prefix="money_unreadable_", keep=4)
+                    save_debug_image("money_unreadable_%d_full.png" % n, self.frame(), keep_prefix="money_unreadable_", keep=4)
                 except Exception:
                     pass
             err = GameStateError("could not read the money counter (check the 'money' region with diagnose.py)")
@@ -814,10 +951,14 @@ class Game:
             return (int(m.group(1)), int(m.group(2))) if m else None
         return self._read_number("round", parse, tries=4)
 
+    def peek_money(self):
+        """One quick look at the cash counter. None if it does not settle. Nothing is written to disk."""
+        return self._read_number("money", parse_int, tries=2, need=1, votes=money_votes)
+
     def peek_hud(self):
         """One quick look at cash, lives and the round. A miss is None; nothing is written to disk."""
         return {
-            "money": self._read_number("money", parse_int, tries=2, need=1, votes=money_votes),
+            "money": self.peek_money(),
             "lives": self._read_number("lives", parse_int, tries=2, need=1, ceiling=500),
             "round": self._read_number("round", lambda t: parse_round(t, max(self.max_round, 140)), tries=2, need=1),
         }
@@ -881,21 +1022,28 @@ class Game:
                 return side
             self.sleep(0.15)
 
+    def panel_dismiss_at(self):
+        """Empty grass at the top center, just under the brown border.
+
+        Closing the upgrade panel by clicking the map was buying an upgrade: the pop-count check selects a tower,
+        and the click that was meant to leave the panel landed on an upgrade button. This strip is grass with no
+        button and no tower. On this screen the border ends near y=64 and the lives and money icons start near y=105."""
+        w = int(getattr(getattr(self, "screen", None), "w", 0) or (self.cfg.get("screen") or {}).get("w") or 2880)
+        return (w // 2, 80)
+
     def deselect(self):
-        """Click off the selected tower and make sure its panel really closed. (The old fixed click-off spot sat
-        inside the right-hand panel, so for towers on the left half the panel stayed open and covered the slots
-        behind it - later clicks hit the panel instead of the monkeys.)"""
-        for i, (x, y) in enumerate(self.safe_pts):
+        """Click the top-center grass so the upgrade panel closes without buying anything."""
+        x, y = self.panel_dismiss_at()
+        for _ in range(2):
             with actions.doing("close panel"):
                 self.click(x, y)
             self.sleep(0.25)
             if self.panel_open() is None:
                 return True
-            if i == 0:
-                self.sleep(0.25)          # maybe just a slow slide-out: look once more before the next spot
-                if self.panel_open() is None:
-                    return True
-        log.warning("a tower panel is still open after clicking off at %s", self.safe_pts)
+            self.sleep(0.25)
+            if self.panel_open() is None:
+                return True
+        log.warning("a tower panel is still open after clicking off at (%s, %s)", x, y)
         return False
 
     def ensure_closed(self):
