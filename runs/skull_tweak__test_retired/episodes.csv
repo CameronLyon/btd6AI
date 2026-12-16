@@ -1,0 +1,5 @@
+episode,wallclock,seconds,steps,rounds_done,status,ret,lives,eps,loss,place_ok,place_fail,upg_ok,upg_fail,towers
+1,2026-12-14 18:50:48,366.7,42,10,defeat,-30.0,0,0.25,,8,0,2,0,alchemist@16000 glue_gunner@6000 tack_shooter@12110 glue_gunner@2000 glue_gunner@18000 desperado@9000 skywarden@11000 wizard_monkey@21000
+2,2026-12-14 19:00:21,573.1,69,15,defeat,-24.7,0,0.25,,11,0,8,4,dart_monkey@16021 glue_gunner@6010 dart_monkey@13100 dart_monkey@3000 desperado@9000 glue_gunner@20100 glue_gunner@18000 skywarden@11110 glue_gunner@2000 glue_gunner@21000 tack_shooter@7000
+3,2026-12-14 19:02:57,155.7,17,3,defeat,-37.0,0,0.25,,3,0,2,0,glue_gunner@20000 beast_handler@14000 dart_monkey@13020
+4,2026-12-14 19:16:04,787.2,103,22,defeat,-17.3,0,0.25,,14,6,13,2,dart_monkey@16320 engineer@8000 skywarden@3010 glue_gunner@2000 skywarden@11000 glue_gunner@18000 skywarden@20001 mermonkey@6002 skywarden@1000 sniper_monkey@5000 dart_monkey@15021 glue_gunner@17000 beast_handler@10000 ice_monkey@4001

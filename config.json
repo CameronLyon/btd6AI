@@ -1,0 +1,974 @@
+{
+  "run_name": "skull_tweak__test",
+  "game": {
+    "max_round": 95,
+    "start_lives": 200,
+    "start_money": 650,
+    "cost_mult": 1.08,
+    "max_tier": 5,
+    "first_round": 6,
+    "last_round": 100,
+    "label": "Skull Tweak - Test (rounds 6-100, 95 played, 200 lives, $650, as on screen)",
+    "fresh_launch": true,
+    "continuous": false,
+    "test": true,
+    "mode_id": "test",
+    "round_set": "standard"
+  },
+  "towers": [
+    {
+      "name": "dart_monkey",
+      "hotkey": "q",
+      "base_cost": 200,
+      "category": "primary"
+    },
+    {
+      "name": "boomerang",
+      "hotkey": "w",
+      "base_cost": 315,
+      "category": "primary"
+    },
+    {
+      "name": "bomb_shooter",
+      "hotkey": "e",
+      "base_cost": 525,
+      "category": "primary"
+    },
+    {
+      "name": "tack_shooter",
+      "hotkey": "r",
+      "base_cost": 280,
+      "category": "primary"
+    },
+    {
+      "name": "ice_monkey",
+      "hotkey": "t",
+      "base_cost": 500,
+      "amphibious": true,
+      "category": "primary"
+    },
+    {
+      "name": "sniper_monkey",
+      "hotkey": "z",
+      "base_cost": 350,
+      "category": "military"
+    },
+    {
+      "name": "wizard_monkey",
+      "hotkey": "a",
+      "base_cost": 400,
+      "category": "magic"
+    },
+    {
+      "name": "banana_farm",
+      "hotkey": "h",
+      "base_cost": 1250,
+      "no_pops": true,
+      "income": true,
+      "big": true,
+      "min_room": 4,
+      "hover": true,
+      "no_target": true,
+      "category": "support"
+    },
+    {
+      "name": "glue_gunner",
+      "hotkey": "y",
+      "base_cost": 225,
+      "no_pops": true,
+      "category": "primary"
+    },
+    {
+      "name": "desperado",
+      "hotkey": "o",
+      "base_cost": 300,
+      "category": "primary"
+    },
+    {
+      "name": "monkey_sub",
+      "hotkey": "x",
+      "base_cost": 325,
+      "water": true,
+      "category": "military"
+    },
+    {
+      "name": "monkey_buccaneer",
+      "hotkey": "c",
+      "base_cost": 500,
+      "water": true,
+      "category": "military"
+    },
+    {
+      "name": "monkey_ace",
+      "hotkey": "v",
+      "base_cost": 800,
+      "big": true,
+      "category": "military"
+    },
+    {
+      "name": "heli_pilot",
+      "hotkey": "b",
+      "base_cost": 1600,
+      "big": true,
+      "must_have": [
+        [
+          0,
+          2
+        ]
+      ],
+      "buy_with": [
+        [
+          0,
+          2
+        ]
+      ],
+      "pursuit_tabs": 3,
+      "no_target": true,
+      "category": "military"
+    },
+    {
+      "name": "super_monkey",
+      "hotkey": "s",
+      "base_cost": 2500,
+      "big": true,
+      "category": "magic"
+    },
+    {
+      "name": "ninja_monkey",
+      "hotkey": "d",
+      "base_cost": 500,
+      "category": "magic"
+    },
+    {
+      "name": "alchemist",
+      "hotkey": "f",
+      "base_cost": 550,
+      "category": "magic"
+    },
+    {
+      "name": "druid",
+      "hotkey": "g",
+      "base_cost": 400,
+      "category": "magic"
+    },
+    {
+      "name": "mermonkey",
+      "hotkey": ";",
+      "base_cost": 300,
+      "amphibious": true,
+      "category": "magic"
+    },
+    {
+      "name": "skywarden",
+      "hotkey": "p",
+      "base_cost": 205,
+      "category": "magic"
+    },
+    {
+      "name": "spike_factory",
+      "hotkey": "j",
+      "base_cost": 750,
+      "category": "support"
+    },
+    {
+      "name": "monkey_village",
+      "hotkey": "k",
+      "base_cost": 1200,
+      "no_pops": true,
+      "no_target": true,
+      "big": true,
+      "category": "support"
+    },
+    {
+      "name": "engineer",
+      "hotkey": "l",
+      "base_cost": 350,
+      "category": "support"
+    },
+    {
+      "name": "bloonscrapper",
+      "hotkey": "'",
+      "base_cost": 850
+    },
+    {
+      "name": "beast_handler",
+      "hotkey": "i",
+      "base_cost": 250,
+      "no_target": true,
+      "tier5_others": 3,
+      "water_path": 0,
+      "category": "support"
+    },
+    {
+      "name": "mortar",
+      "hotkey": "n",
+      "base_cost": 750,
+      "no_target": true,
+      "big": true,
+      "category": "military"
+    },
+    {
+      "name": "dartling",
+      "hotkey": "m",
+      "base_cost": 800,
+      "aim": true,
+      "no_target": true,
+      "category": "military"
+    }
+  ],
+  "keys": {
+    "start": "space",
+    "upgrade": [
+      ",",
+      ".",
+      "/"
+    ]
+  },
+  "screen": {
+    "w": 2880,
+    "h": 1800
+  },
+  "regions": {
+    "lives": [
+      190,
+      105,
+      130,
+      52
+    ],
+    "money": [
+      568,
+      105,
+      130,
+      50
+    ],
+    "round": [
+      2148,
+      120,
+      175,
+      55
+    ]
+  },
+  "anchors": {
+    "play_idle": {
+      "rect": [
+        2693,
+        1543,
+        165,
+        165
+      ],
+      "file": "play_idle.png",
+      "threshold": 0.75
+    },
+    "placing": {
+      "rect": [
+        2338,
+        213,
+        101,
+        101
+      ],
+      "file": "placing.png",
+      "threshold": 0.75
+    }
+  },
+  "slots": [
+    [
+      760,
+      377
+    ],
+    [
+      820,
+      297
+    ],
+    [
+      2300,
+      1637
+    ],
+    [
+      240,
+      297
+    ],
+    [
+      740,
+      477
+    ],
+    [
+      2380,
+      1577
+    ],
+    [
+      240,
+      1217
+    ],
+    [
+      2200,
+      1637
+    ],
+    [
+      240,
+      397
+    ],
+    [
+      720,
+      277
+    ],
+    [
+      240,
+      197
+    ],
+    [
+      240,
+      497
+    ],
+    [
+      240,
+      1117
+    ],
+    [
+      240,
+      1317
+    ],
+    [
+      860,
+      197
+    ],
+    [
+      240,
+      597
+    ],
+    [
+      240,
+      697
+    ],
+    [
+      240,
+      877
+    ],
+    [
+      240,
+      977
+    ],
+    [
+      1640,
+      1637
+    ],
+    [
+      1740,
+      1637
+    ],
+    [
+      1840,
+      1637
+    ],
+    [
+      1460,
+      197
+    ],
+    [
+      1360,
+      197
+    ],
+    [
+      1560,
+      197
+    ],
+    [
+      1260,
+      197
+    ],
+    [
+      640,
+      357
+    ],
+    [
+      2100,
+      1597
+    ],
+    [
+      2320,
+      1477
+    ],
+    [
+      140,
+      437
+    ],
+    [
+      360,
+      1557
+    ],
+    [
+      160,
+      777
+    ]
+  ],
+  "safe_click": [
+    1100,
+    1137
+  ],
+  "reset": {
+    "restart": [
+      {
+        "type": "click",
+        "x": 2385,
+        "y": 134,
+        "wait": 1.2
+      },
+      {
+        "type": "click",
+        "x": 1624,
+        "y": 1382,
+        "wait": 1.2
+      },
+      {
+        "type": "click",
+        "x": 1731,
+        "y": 1216,
+        "wait": 2.5
+      }
+    ],
+    "defeat": [
+      {
+        "type": "click",
+        "x": 1437,
+        "y": 1349,
+        "wait": 1.2
+      },
+      {
+        "type": "click",
+        "x": 1731,
+        "y": 1216,
+        "wait": 2.5
+      }
+    ],
+    "defeat_alt": [
+      [
+        {
+          "type": "click",
+          "x": 1437,
+          "y": 1349,
+          "wait": 1.2
+        },
+        {
+          "type": "click",
+          "x": 1731,
+          "y": 1216,
+          "wait": 2.5
+        }
+      ]
+    ],
+    "victory": [
+      {
+        "type": "click",
+        "x": 1436,
+        "y": 1498,
+        "wait": 3.5
+      },
+      {
+        "type": "click",
+        "x": 1076,
+        "y": 1407,
+        "wait": 4.0
+      },
+      {
+        "type": "click",
+        "x": 1440,
+        "y": 1574,
+        "wait": 3.5
+      },
+      {
+        "type": "click",
+        "x": 2073,
+        "y": 418,
+        "wait": 2.5
+      },
+      {
+        "type": "click",
+        "x": 1938,
+        "y": 659,
+        "wait": 2.5
+      },
+      {
+        "type": "click",
+        "x": 955,
+        "y": 960,
+        "wait": 4.0
+      }
+    ],
+    "from_menu": [
+      {
+        "type": "click",
+        "x": 1440,
+        "y": 1574,
+        "wait": 3.5
+      },
+      {
+        "type": "click",
+        "x": 2073,
+        "y": 418,
+        "wait": 2.5
+      },
+      {
+        "type": "click",
+        "x": 1938,
+        "y": 659,
+        "wait": 2.5
+      },
+      {
+        "type": "click",
+        "x": 955,
+        "y": 960,
+        "wait": 4.0
+      }
+    ],
+    "recover": [],
+    "popup_ok": [
+      1439,
+      1260
+    ]
+  },
+  "ocr": {
+    "backend": "auto",
+    "threshold": 190,
+    "scale": 3
+  },
+  "timing": {
+    "key_hold": 0.05,
+    "after_hotkey": 0.12,
+    "after_move": 0.12,
+    "after_click": 0.35,
+    "poll": 0.4,
+    "round_timeout": 900.0,
+    "start_confirm_timeout": 6.0,
+    "idle_confirm": 2,
+    "after_end_wait": 3.0,
+    "reset_idle_timeout": 120.0
+  },
+  "reward": {
+    "progress": 1.0,
+    "life_penalty": 0.02,
+    "defeat_penalty": 10.0,
+    "defeat_per_round": 0.5,
+    "victory_bonus": 20.0,
+    "fail_penalty": 0.05
+  },
+  "episode": {
+    "max_actions_per_round": 10,
+    "slot_explore_prob": 0.25,
+    "slot_explore_top": 4,
+    "min_upgrade_money": 100,
+    "neighbor_px": 160
+  },
+  "agent": {
+    "hidden": [
+      128,
+      128
+    ],
+    "lr": 0.0005,
+    "gamma": 0.98,
+    "batch": 64,
+    "tau": 0.01,
+    "replay_size": 50000,
+    "learn_start": 300,
+    "updates_per_step": 4,
+    "episode_updates": 200,
+    "eps_start": 0.9,
+    "eps_end": 0.22,
+    "eps_hold_episodes": 120,
+    "eps_decay_episodes": 800,
+    "explore_novel": true,
+    "explore_start_prob": 0.12,
+    "grad_clip": 10.0,
+    "n_step": 8
+  },
+  "hero": {
+    "name": "silas",
+    "hotkey": "u",
+    "cost": 920,
+    "enabled": true,
+    "as_tower": true,
+    "save_from_round": 8
+  },
+  "stages": [],
+  "campaign": {
+    "enabled": false
+  },
+  "allowed_towers": [
+    "dart_monkey",
+    "boomerang",
+    "bomb_shooter",
+    "tack_shooter",
+    "ice_monkey",
+    "sniper_monkey",
+    "wizard_monkey",
+    "glue_gunner",
+    "desperado",
+    "monkey_sub",
+    "monkey_buccaneer",
+    "monkey_ace",
+    "heli_pilot",
+    "super_monkey",
+    "ninja_monkey",
+    "alchemist",
+    "druid",
+    "mermonkey",
+    "skywarden",
+    "spike_factory",
+    "monkey_village",
+    "engineer",
+    "bloonscrapper",
+    "beast_handler",
+    "mortar",
+    "dartling"
+  ],
+  "slot_kinds": [
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "water",
+    "water",
+    "water",
+    "water",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land",
+    "land"
+  ],
+  "never_click": [
+    [
+      1870,
+      1220,
+      250,
+      250
+    ]
+  ],
+  "pops": {
+    "y": 190,
+    "h": 48,
+    "left_cx": 340,
+    "right_cx": 2124,
+    "half_w": 150,
+    "bar_y": 115,
+    "bar_h": 75,
+    "safe_x": [
+      450,
+      2300
+    ],
+    "safe_y": [
+      280,
+      1550
+    ],
+    "review": {
+      "open": [
+        1598,
+        1335
+      ],
+      "open_alt": [
+        1769,
+        1343
+      ],
+      "back": [
+        2666,
+        1548
+      ],
+      "wait": 2.0
+    }
+  },
+  "upgrade_prices": {
+    "enabled": true,
+    "rows": [
+      923,
+      1171,
+      1421
+    ],
+    "dx": 183,
+    "half_w": 80,
+    "half_h": 24
+  },
+  "slot_aim": [
+    [
+      780,
+      377
+    ],
+    [
+      840,
+      297
+    ],
+    [
+      2300,
+      1657
+    ],
+    [
+      260,
+      297
+    ],
+    [
+      760,
+      477
+    ],
+    [
+      2400,
+      1577
+    ],
+    [
+      260,
+      1217
+    ],
+    [
+      2200,
+      1657
+    ],
+    [
+      260,
+      397
+    ],
+    [
+      780,
+      337
+    ],
+    [
+      260,
+      197
+    ],
+    [
+      260,
+      497
+    ],
+    [
+      260,
+      1117
+    ],
+    [
+      260,
+      1317
+    ],
+    [
+      880,
+      197
+    ],
+    [
+      260,
+      597
+    ],
+    [
+      260,
+      697
+    ],
+    [
+      260,
+      877
+    ],
+    [
+      260,
+      977
+    ],
+    [
+      1640,
+      1657
+    ],
+    [
+      1740,
+      1657
+    ],
+    [
+      1840,
+      1657
+    ],
+    [
+      1480,
+      257
+    ],
+    [
+      1360,
+      117
+    ],
+    [
+      1620,
+      197
+    ],
+    [
+      1260,
+      117
+    ],
+    [
+      760,
+      417
+    ],
+    [
+      2100,
+      1657
+    ],
+    [
+      2400,
+      1477
+    ],
+    [
+      80,
+      437
+    ],
+    [
+      420,
+      1557
+    ],
+    [
+      260,
+      777
+    ]
+  ],
+  "slot_room": [
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    8,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    0,
+    0,
+    0,
+    0,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "slot_gate": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "slot_cat": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "slot_big": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "slot_allow": {}
+}

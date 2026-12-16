@@ -1,0 +1,2 @@
+episode,wallclock,seconds,steps,rounds_done,status,ret,lives,eps,loss,place_ok,place_fail,upg_ok,upg_fail,towers
+1,2026-12-13 19:46:31,141.4,14,4,defeat,-52.68,0,0.9,,3,0,0,0,alchemist@19000 wizard_monkey@13000 dart_monkey@12000

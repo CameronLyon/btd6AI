@@ -1,0 +1,7 @@
+numpy
+discord.py>=2.3,<3
+opencv-python
+mss
+pydirectinput-rgx
+keyboard
+rapidocr-onnxruntime==1.2.3   # newer 1.4.x misreads the HUD digits (e.g. 850 -> 55); 1.2.3 is the version this was tested with

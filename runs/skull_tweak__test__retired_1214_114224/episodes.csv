@@ -1,0 +1,73 @@
+episode,wallclock,seconds,steps,rounds_done,status,ret,lives,eps,loss,place_ok,place_fail,upg_ok,upg_fail,towers
+1,2026-12-13 22:09:08,1159.7,130,30,defeat,-15.07,0,0.7,,15,0,28,0,boomerang@5021 glue_gunner@16011 tack_shooter@18032 monkey_sub@23100 monkey_sub@22001 beast_handler@7101 skywarden@6021 dart_monkey@20011 wizard_monkey@1000 desperado@0220 wizard_monkey@19100 mermonkey@25000 beast_handler@3010 boomerang@17200 sniper_monkey@9100
+2,2026-12-13 22:36:24,106.6,9,2,defeat,-57.6,0,0.9,,3,0,0,0,engineer@15000 glue_gunner@0000 dart_monkey@2000
+3,2026-12-13 22:45:01,517.2,63,15,defeat,-37.42,0,0.9,,8,1,8,2,monkey_sub@24100 skywarden@2102 glue_gunner@14011 tack_shooter@15110 dart_monkey@8000 dart_monkey@4000 dart_monkey@1000 boomerang@9000
+4,2026-12-13 23:02:54,1072.6,132,33,defeat,-13.51,0,0.9,4.3766,15,0,38,1,bomb_shooter@19201 skywarden@17022 sniper_monkey@0010 dart_monkey@1102 ninja_monkey@8101 beast_handler@13210 mermonkey@5220 skywarden@20200 dart_monkey@12020 ice_monkey@4201 skywarden@6000 wizard_monkey@7012 boomerang@14201 ninja_monkey@11010 tack_shooter@15220
+5,2026-12-13 23:06:31,216.7,19,8,defeat,-47.17,0,0.9,4.4712,2,0,3,0,alchemist@20110 sniper_monkey@12100
+6,2026-12-13 23:14:39,488.7,55,16,defeat,-37.22,0,0.9,5.3506,8,0,8,3,desperado@3110 wizard_monkey@19100 dart_monkey@5021 beast_handler@16000 tack_shooter@12100 desperado@15000 desperado@20000 skywarden@0010
+7,2026-12-14 01:20:46,159.5,19,4,defeat,-53.85,0,0.9,7.0383,2,0,3,0,desperado@18110 wizard_monkey@16100
+8,2026-12-14 01:22:41,114.8,12,2,defeat,-58.85,0,0.9,9.1718,2,0,1,0,mermonkey@2100 mermonkey@5000
+9,2026-12-14 01:28:31,349.6,33,11,defeat,-45.52,0,0.9,12.0423,6,0,4,0,mortar@29000 wizard_monkey@6010 wizard_monkey@2000 desperado@7110 boomerang@4001 beast_handler@3000
+10,2026-12-14 01:41:20,769.0,93,25,defeat,-22.35,0,0.9,18.6613,15,0,14,0,monkey_buccaneer@25001 skywarden@5210 glue_gunner@1110 skywarden@2002 desperado@12110 wizard_monkey@18011 glue_gunner@19000 monkey_buccaneer@24000 tack_shooter@15110 glue_gunner@0000 skywarden@17000 ice_monkey@4000 glue_gunner@21000 ice_monkey@11000 sniper_monkey@16000
+11,2026-12-14 01:51:06,586.3,60,21,defeat,-27.92,0,0.9,27.6501,7,0,9,1,beast_handler@3011 dart_monkey@9201 mermonkey@22101 skywarden@12100 desperado@11010 skywarden@2000 mermonkey@14000
+12,2026-12-14 01:53:33,146.9,10,4,defeat,-53.85,0,0.9,31.5321,2,0,1,0,mortar@2000 glue_gunner@3010
+13,2026-12-14 01:56:11,158.3,20,4,defeat,-54.41,0,0.9,33.7634,3,0,2,0,ninja_monkey@4000 dart_monkey@10110 mermonkey@15000
+14,2026-12-14 02:04:34,502.2,57,16,defeat,-38.42,0,0.9,37.4164,8,0,9,0,desperado@9010 skywarden@2101 glue_gunner@11011 tack_shooter@14101 wizard_monkey@19000 dart_monkey@6001 wizard_monkey@15000 skywarden@5010
+15,2026-12-14 02:15:32,658.5,85,22,defeat,-26.6,0,0.9,48.1717,13,0,13,0,monkey_buccaneer@23000 dart_monkey@4021 skywarden@12201 beast_handler@3010 druid@20011 boomerang@2011 glue_gunner@1010 dart_monkey@19100 wizard_monkey@21000 dart_monkey@11000 glue_gunner@7000 skywarden@17000 monkey_ace@6000
+16,2026-12-14 02:17:17,104.8,11,2,defeat,-57.73,0,0.9,57.2695,1,0,3,0,tack_shooter@13120
+17,2026-12-14 02:25:47,509.9,57,19,defeat,-34.06,0,0.9,64.5529,9,0,7,0,ninja_monkey@13020 dart_monkey@19012 dart_monkey@17000 dart_monkey@0100 dart_monkey@16000 dart_monkey@14000 beast_handler@21100 dart_monkey@9000 dart_monkey@4000
+18,2026-12-14 02:32:03,375.9,40,11,defeat,-45.25,0,0.9,70.7633,9,0,5,0,mermonkey@17100 glue_gunner@4010 glue_gunner@2000 mermonkey@13000 dart_monkey@19011 skywarden@18001 wizard_monkey@3000 skywarden@15000 dart_monkey@14000
+19,2026-12-14 02:38:08,365.5,38,11,defeat,-45.33,0,0.9,78.2262,9,0,2,0,mortar@29001 skywarden@13000 dart_monkey@4100 dart_monkey@12000 wizard_monkey@9000 dart_monkey@0000 tack_shooter@17000 dart_monkey@16000 wizard_monkey@18000
+20,2026-12-14 02:53:26,917.8,100,29,defeat,-21.43,0,0.9,99.1,15,0,20,2,beast_handler@12010 dart_monkey@19320 skywarden@11000 beast_handler@6000 boomerang@14021 dart_monkey@4000 wizard_monkey@20001 wizard_monkey@3000 dart_monkey@1012 skywarden@5000 dartling@7101 wizard_monkey@13000 ninja_monkey@2101 monkey_sub@22100 mortar@27101
+21,2026-12-14 03:06:33,786.8,88,24,defeat,-26.16,0,0.9,115.3698,15,0,12,0,dart_monkey@0011 beast_handler@8110 skywarden@18101 skywarden@7000 skywarden@2000 dart_monkey@1000 glue_gunner@3012 wizard_monkey@9000 skywarden@17000 tack_shooter@16101 spike_factory@19000 skywarden@13000 dart_monkey@21000 dart_monkey@5000 monkey_sub@24100
+22,2026-12-14 03:19:37,783.7,95,27,defeat,-23.28,0,0.9,140.2409,14,0,16,0,alchemist@17110 sniper_monkey@21001 wizard_monkey@7120 skywarden@6001 tack_shooter@9011 skywarden@16000 mermonkey@2102 skywarden@11000 wizard_monkey@3000 engineer@15000 tack_shooter@4100 skywarden@20000 boomerang@8201 tack_shooter@19000
+23,2026-12-14 03:25:49,372.6,43,11,defeat,-46.57,0,0.9,170.2726,8,0,4,0,ninja_monkey@6010 skywarden@13200 dart_monkey@11001 skywarden@12000 tack_shooter@20000 dart_monkey@4000 engineer@16000 beast_handler@7000
+24,2026-12-14 03:28:14,145.1,14,4,defeat,-54.79,0,0.9,192.3327,3,0,1,0,skywarden@8000 engineer@16010 tack_shooter@18000
+25,2026-12-14 03:29:59,104.2,11,2,defeat,-58.59,0,0.9,215.3559,2,0,2,0,druid@14000 dart_monkey@6011
+26,2026-12-14 03:35:54,355.6,40,10,defeat,-44.92,0,0.9,254.3958,5,0,6,0,glue_gunner@6110 engineer@7000 skywarden@12101 boomerang@16011 monkey_sub@23000
+27,2026-12-14 03:38:24,149.6,18,4,defeat,-57.36,0,0.9,292.1503,3,0,2,0,ninja_monkey@5000 skywarden@7000 dart_monkey@4011
+28,2026-12-14 03:47:57,573.1,59,22,defeat,-26.93,0,0.9,349.8371,9,0,7,0,sniper_monkey@20000 glue_gunner@21011 engineer@7010 tack_shooter@11120 beast_handler@6000 beast_handler@18100 skywarden@4000 super_monkey@5000 beast_handler@8000
+29,2026-12-14 03:54:56,419.3,55,15,defeat,-38.54,0,0.9,458.8341,8,0,7,0,alchemist@19210 tack_shooter@16010 desperado@21000 dart_monkey@8001 beast_handler@7001 tack_shooter@9000 skywarden@14100 beast_handler@6000
+30,2026-12-14 03:57:41,164.9,18,4,defeat,-54.76,0,0.9,554.9773,3,0,2,0,mermonkey@18000 wizard_monkey@15100 glue_gunner@5010
+31,2026-12-14 04:08:52,670.3,85,22,defeat,-29.88,0,0.9,683.2776,14,0,12,0,alchemist@17000 desperado@6100 dart_monkey@20012 boomerang@2110 ice_monkey@16001 wizard_monkey@7000 tack_shooter@9101 dart_monkey@1000 mermonkey@11010 glue_gunner@13010 skywarden@10001 beast_handler@5000 beast_handler@0000 sniper_monkey@21000
+32,2026-12-14 04:17:38,526.1,56,20,defeat,-32.47,0,0.9,787.7922,11,0,6,0,mermonkey@9210 skywarden@19000 skywarden@21000 sniper_monkey@2100 beast_handler@0001 dart_monkey@7010 dart_monkey@14000 desperado@13000 glue_gunner@16000 monkey_village@6000 tack_shooter@5000
+33,2026-12-14 04:25:20,461.8,54,16,defeat,-40.08,0,0.9,906.7496,8,0,7,1,ninja_monkey@18000 skywarden@13210 engineer@2000 tack_shooter@7011 skywarden@16000 tack_shooter@9100 glue_gunner@4010 skywarden@12000
+34,2026-12-14 04:35:54,633.9,83,22,defeat,-30.72,0,0.9,1042.8305,15,0,10,0,engineer@17000 beast_handler@15100 beast_handler@8000 wizard_monkey@7100 mermonkey@24102 skywarden@3000 monkey_buccaneer@25001 beast_handler@4000 beast_handler@2000 skywarden@9000 wizard_monkey@16000 beast_handler@20000 ice_monkey@12101 dart_monkey@1000 glue_gunner@5101
+35,2026-12-14 04:37:48,113.9,12,2,defeat,-59.1,0,0.9,1114.692,3,0,1,0,dart_monkey@3010 wizard_monkey@5000 glue_gunner@0000
+36,2026-12-14 04:39:36,108.9,12,2,defeat,-59.31,0,0.9,1158.8355,2,0,2,0,engineer@4000 dart_monkey@6110
+37,2026-12-14 04:48:12,515.4,71,19,defeat,-33.19,0,0.9,1239.4527,9,0,12,0,mortar@26101 skywarden@19011 wizard_monkey@7100 beast_handler@8110 glue_gunner@21000 tack_shooter@13022 monkey_sub@25100 wizard_monkey@5000 dart_monkey@10000
+38,2026-12-14 04:50:45,153.3,15,4,defeat,-56.11,0,0.9,1313.8615,3,0,2,0,dart_monkey@10001 ninja_monkey@16000 beast_handler@2010
+39,2026-12-14 04:57:55,429.3,49,15,defeat,-38.29,0,0.9,1366.2154,5,0,10,0,desperado@14012 dart_monkey@2202 wizard_monkey@0101 wizard_monkey@18010 skywarden@16000
+40,2026-12-14 05:00:44,169.8,19,4,defeat,-55.96,0,0.9,1453.0838,3,0,2,0,ninja_monkey@12000 skywarden@14010 glue_gunner@11010
+41,2026-12-14 05:02:26,101.1,10,2,defeat,-57.56,0,0.9,1552.6426,2,0,1,0,ice_monkey@4010 dart_monkey@15000
+42,2026-12-14 05:12:20,594.2,65,19,defeat,-33.46,0,0.9,1678.5289,13,0,9,0,beast_handler@7101 wizard_monkey@17100 glue_gunner@13010 glue_gunner@15000 druid@3101 glue_gunner@14000 dart_monkey@9011 mermonkey@12000 glue_gunner@6000 dart_monkey@18100 beast_handler@4000 glue_gunner@10000 wizard_monkey@2000
+43,2026-12-14 05:18:47,387.2,44,13,defeat,-41.74,0,0.9,1870.6185,7,0,7,0,sniper_monkey@18000 skywarden@3100 mermonkey@14011 beast_handler@19100 desperado@13001 glue_gunner@21010 bomb_shooter@12001
+44,2026-12-14 05:29:36,649.1,80,22,defeat,-28.71,0,0.9,2073.3925,14,0,14,0,druid@10011 skywarden@12110 dart_monkey@17021 boomerang@5011 beast_handler@19110 tack_shooter@3110 glue_gunner@18000 mermonkey@6001 desperado@0000 wizard_monkey@4000 tack_shooter@7000 tack_shooter@2000 ninja_monkey@11000 glue_gunner@14000
+45,2026-12-14 05:40:38,661.8,75,19,defeat,-33.45,0,0.9,2257.192,10,0,12,0,monkey_buccaneer@22001 dart_monkey@9110 wizard_monkey@0100 glue_gunner@7000 skywarden@2201 desperado@17011 glue_gunner@21110 boomerang@12010 glue_gunner@4000 bomb_shooter@15000
+46,2026-12-14 05:43:20,161.8,16,4,defeat,-55.45,0,0.9,2307.5402,4,0,1,0,desperado@8010 wizard_monkey@6000 glue_gunner@3000 skywarden@7000
+47,2026-12-14 05:47:14,234.1,26,6,defeat,-54.29,0,0.9,2412.3875,5,0,2,0,engineer@20000 beast_handler@18001 glue_gunner@8000 dart_monkey@6001 beast_handler@7000
+48,2026-12-14 05:53:31,376.9,46,11,defeat,-44.45,0,0.9,2485.52,6,0,9,0,dart_monkey@20101 tack_shooter@0012 glue_gunner@2110 tack_shooter@1000 mermonkey@15101 glue_gunner@17000
+49,2026-12-14 06:02:33,542.3,59,19,defeat,-32.3,0,0.9,2608.2243,8,0,8,0,boomerang@7101 beast_handler@6011 boomerang@14000 tack_shooter@0101 glue_gunner@21010 skywarden@9001 beast_handler@16000 desperado@2000
+50,2026-12-14 06:13:20,646.9,82,22,defeat,-27.5,0,0.9,2822.7522,13,0,12,0,tack_shooter@17210 boomerang@10101 dart_monkey@11201 skywarden@2200 skywarden@4010 tack_shooter@7001 beast_handler@3000 skywarden@9000 bloonscrapper@16000 tack_shooter@20000 sniper_monkey@14000 ice_monkey@21000 glue_gunner@5000
+51,2026-12-14 06:23:00,579.7,55,22,defeat,-29.96,0,0.9,3206.2769,10,0,5,0,wizard_monkey@11100 bomb_shooter@18001 skywarden@9010 skywarden@14000 skywarden@2000 wizard_monkey@12000 tack_shooter@20101 glue_gunner@19000 wizard_monkey@5000 wizard_monkey@21000
+52,2026-12-14 06:24:37,97.6,9,2,defeat,-57.48,0,0.9,3359.3578,2,0,0,0,alchemist@12000 glue_gunner@7000
+53,2026-12-14 06:27:26,168.8,19,4,defeat,-55.76,0,0.9,3391.663,3,0,4,0,skywarden@9110 dart_monkey@12011 skywarden@14000
+54,2026-12-14 06:30:02,156.0,15,4,defeat,-55.38,0,0.9,3329.4533,2,0,2,0,mortar@6000 tack_shooter@14011
+55,2026-12-14 06:38:19,497.0,49,16,defeat,-39.76,0,0.9,3200.3354,9,0,6,0,engineer@11000 skywarden@9011 glue_gunner@7110 dart_monkey@2011 dart_monkey@3000 beast_handler@6000 beast_handler@19000 glue_gunner@21000 glue_gunner@12000
+56,2026-12-14 06:40:47,147.4,15,4,defeat,-53.84,0,0.9,3174.1169,2,0,2,0,bomb_shooter@7101 beast_handler@3000
+57,2026-12-14 06:48:51,483.9,52,17,defeat,-37.83,0,0.9,3091.1181,9,0,6,0,engineer@6010 skywarden@9100 skywarden@16000 wizard_monkey@3100 beast_handler@13110 wizard_monkey@14000 skywarden@18000 boomerang@19001 glue_gunner@0000
+58,2026-12-14 06:50:59,128.6,13,3,defeat,-55.57,0,0.9,3068.189,2,0,1,0,glue_gunner@5010 bomb_shooter@2000
+59,2026-12-14 06:52:43,103.5,10,2,defeat,-58.24,0,0.9,3059.5372,2,0,1,0,ice_monkey@13001 beast_handler@4000
+60,2026-12-14 07:00:56,493.4,51,19,defeat,-35.06,0,0.9,3037.7564,9,0,4,0,mortar@28000 wizard_monkey@2200 glue_gunner@12000 dart_monkey@7011 dart_monkey@18000 dart_monkey@19000 tack_shooter@4000 dart_monkey@16000 sniper_monkey@0000
+61,2026-12-14 07:06:58,361.6,42,11,defeat,-45.41,0,0.9,2960.6292,8,0,3,0,ice_monkey@7010 skywarden@9100 skywarden@6000 druid@14010 skywarden@10000 beast_handler@11000 wizard_monkey@21000 dart_monkey@17000
+62,2026-12-14 07:11:39,281.1,33,9,defeat,-49.45,0,0.9,2999.395,9,0,0,0,sniper_monkey@17000 tack_shooter@6000 glue_gunner@9000 desperado@0000 skywarden@8000 skywarden@18000 dart_monkey@2000 tack_shooter@19000 dart_monkey@15000
+63,2026-12-14 07:27:50,971.2,126,34,defeat,-7.25,0,0.9,3138.6064,15,0,34,1,ninja_monkey@9011 skywarden@1202 dart_monkey@8032 wizard_monkey@17010 skywarden@21010 dart_monkey@2202 monkey_ace@29210 beast_handler@4011 druid@5301 bomb_shooter@7020 dart_monkey@12000 beast_handler@6000 boomerang@0120 monkey_sub@25120 wizard_monkey@19000
+64,2026-12-14 07:37:41,590.5,55,21,defeat,-31.66,0,0.9,3181.2583,9,0,6,0,wizard_monkey@17100 desperado@6100 dart_monkey@12101 skywarden@9010 dart_monkey@7010 monkey_sub@22000 desperado@19000 monkey_sub@25000 beast_handler@14000
+65,2026-12-14 07:44:44,423.2,53,14,defeat,-42.81,0,0.9,3182.3394,7,0,8,0,boomerang@3011 wizard_monkey@16200 skywarden@18101 skywarden@14000 ice_monkey@21100 skywarden@6000 tack_shooter@2010
+66,2026-12-14 07:51:51,427.2,42,13,defeat,-41.41,0,0.9,3124.453,7,0,6,0,monkey_buccaneer@22001 monkey_sub@23100 glue_gunner@19010 bomb_shooter@6001 beast_handler@1100 ice_monkey@10100 beast_handler@4000
+67,2026-12-14 07:53:52,121.0,12,3,defeat,-57.78,0,0.9,3130.5541,2,0,2,0,engineer@6000 beast_handler@7110
+68,2026-12-14 08:02:44,531.9,55,22,defeat,-29.84,0,0.9,3153.007,9,0,4,0,druid@19001 engineer@14010 sniper_monkey@2000 glue_gunner@18110 boomerang@15000 boomerang@21000 glue_gunner@9000 dart_monkey@12000 desperado@20000
+69,2026-12-14 08:13:45,660.6,87,22,defeat,-30.15,0,0.25,3149.9445,15,0,10,1,sniper_monkey@2000 beast_handler@4001 wizard_monkey@17001 skywarden@9000 dart_monkey@16310 wizard_monkey@7000 skywarden@20000 wizard_monkey@19000 beast_handler@6000 glue_gunner@3001 mermonkey@5200 sniper_monkey@21000 boomerang@14000 dart_monkey@1001 monkey_sub@23000
+70,2026-12-14 08:18:44,298.9,37,8,defeat,-52.04,0,0.25,3189.0006,6,0,4,0,sniper_monkey@2000 beast_handler@4000 glue_gunner@9000 skywarden@20001 dart_monkey@6210 dart_monkey@16000
+71,2026-12-14 08:22:45,241.2,27,6,defeat,-53.86,0,0.25,3179.0678,4,0,4,0,bomb_shooter@18000 dart_monkey@0210 dart_monkey@16001 beast_handler@2000
+72,2026-12-14 08:31:18,513.0,48,22,defeat,-29.38,0,0.25,3101.253,9,0,3,1,skywarden@6011 bomb_shooter@18000 beast_handler@2001 monkey_sub@23000 sniper_monkey@21000 wizard_monkey@9000 wizard_monkey@19000 boomerang@14000 ice_monkey@4000

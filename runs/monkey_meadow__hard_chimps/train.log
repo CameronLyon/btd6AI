@@ -1,0 +1,1638 @@
+17:18:07 saving-up note: C:\Users\camer\OneDrive\Desktop\btd6_ai\saving_for.txt (shown in the trainer window)
+17:18:07 price table on: 410 remembered prices replaced by the wiki's (27 towers known)
+17:18:08 click-off spots (to close a tower's panel): [(2295, 1300), (1965, 280), (1455, 1225)]
+17:18:08 STOP KEYS: CTRL+ALT+F10 or F10 (stops after the current action; progress is saved)
+17:18:08 Run 'monkey_meadow__hard_chimps' | 893 actions | 28 slots | obs dim 169 | REAL GAME
+17:18:08 Control panel is this window (Start / Stop)  |  default algorithm: not set  |  exploration 90% (holds for 120 games, then 800 games down to 22%)
+17:18:09 new game started: money 650, lives 1
+17:18:09 opening: skywarden -> slot 13 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:18:11 money strip 430 -> ['430', '430']
+17:18:11   buy skywarden @slot 13                       -> place_ok  money   430 | round  0 | lives   1 | r=+0.30
+17:18:11 opening: bomb_shooter -> slot 2 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:18:12 money strip 25 -> ['25', '25']
+17:18:13   buy bomb_shooter @slot 2                     -> place_ok  money    25 | round  0 | lives   1 | r=+0.30
+17:18:15 targeting: pressed Tab on 1 bomb_shooter tower(s) (first switch of this run)
+17:18:15   targeting: cycled 1 bomb_shooter             -> target_ok money    25 | round  0 | lives   1 | r=+0.30
+17:18:17   targeting: cycled 1 bomb_shooter             -> target_ok money    25 | round  0 | lives   1 | r=+0.21
+17:18:18 abilities: pressing 1/2/3/4/5/6/7/8/9/0 every 4s while a round runs
+17:18:27   start round                                  -> start     money   188 | round  1 | lives   1 | r=+1.04
+17:18:29 panel prices for 19@slot 13 (wanted path 1): nothing readable
+17:18:30 money strip 188 -> ['188', '188']
+17:18:30   upgrade skywarden@slot 13 path 2 -> tier 1   -> upg_fail  money   188 | round  1 | lives   1 | r=+0.25
+17:18:32 panel prices for 19@slot 13 (wanted path 0): nothing readable
+17:18:33 money strip 38 -> ['38', '38']
+17:18:34 money strip 38 -> ['38', '38']
+17:18:34   upgrade skywarden@slot 13 path 1 -> tier 1   -> upg_ok    money    38 | round  1 | lives   1 | r=+0.30
+17:18:36   targeting: cycled 1 bomb_shooter             -> target_ok money    38 | round  1 | lives   1 | r=+0.17
+17:18:38   targeting: cycled 1 bomb_shooter             -> target_ok money    38 | round  1 | lives   1 | r=+0.15
+17:18:52   start round                                  -> start     money   220 | round  2 | lives   1 | r=+1.03
+17:18:54 panel prices for 19@slot 13 (wanted path 0): nothing readable
+17:18:55 money strip 30 -> ['30', '30']
+17:18:56 money strip 30 -> ['30', '30']
+17:18:56   upgrade skywarden@slot 13 path 1 -> tier 2   -> upg_ok    money    30 | round  2 | lives   1 | r=+0.21
+17:18:58   targeting: cycled 1 bomb_shooter             -> target_ok money    30 | round  2 | lives   1 | r=+0.13
+17:18:59   targeting: cycled 1 skywarden                -> target_ok money    30 | round  2 | lives   1 | r=+0.30
+17:19:14   start round                                  -> start     money   230 | round  3 | lives   1 | r=+1.02
+17:19:15 panel prices for 19@slot 13 (wanted path 0): nothing readable
+17:19:16 money strip 230 -> ['230', '230']
+17:19:16   upgrade skywarden@slot 13 path 1 -> tier 3   -> upg_fail  money   230 | round  3 | lives   1 | r=+0.12
+17:19:18 panel prices for 2@slot 2 (wanted path 2): nothing readable
+17:19:19 money strip 15 -> ['15', '15']
+17:19:20 money strip 15 -> ['15', '15']
+17:19:20   upgrade bomb_shooter@slot 2 path 3 -> tier 1 -> upg_ok    money    15 | round  3 | lives   1 | r=+0.30
+17:19:22   targeting: cycled 1 skywarden                -> target_ok money    15 | round  3 | lives   1 | r=+0.21
+17:19:24   targeting: cycled 1 bomb_shooter             -> target_ok money    15 | round  3 | lives   1 | r=+0.12
+17:19:45 pops OCR (trim0): ''
+17:19:45 pops OCR (trim0): ''
+17:19:45 pops OCR (trim1): ''
+17:19:45 pops OCR (trim1): ''
+17:19:45 pops OCR (trim2): ''
+17:19:45 pops OCR (trim2): ''
+17:19:45 pops OCR (full0): '：#195'
+17:19:45 pops OCR (full0): '195'
+17:19:48 pops OCR (trim0): ''
+17:19:48 pops OCR (trim0): ''
+17:19:48 pops OCR (trim1): ''
+17:19:48 pops OCR (trim1): ''
+17:19:48 pops OCR (trim2): ''
+17:19:48 pops OCR (trim2): ''
+17:19:48 pops OCR (full0): '：#97'
+17:19:48 pops OCR (full0): '97'
+17:19:49 pops sampled on 2/2 towers (total 292) at round 3
+17:19:49 review map: clicking Continue at (2666, 1548)
+17:19:52   start round                                  -> start     money    83 | round  3 | lives   0 | r=-55.98
+17:19:52 ep    1 | rounds   3 (avg10 3.0, best 3) | defeat    |   19 steps |   103s | eps 0.90 | place 2/2 upg 3/5
+17:19:52 pops (last sample): 292 total over 2 towers | top: skywarden@13[200] 195 pops (87/$k/rd), bomb_shooter@2[001] 97 pops (39/$k/rd) | opening skywarden|13 + bomb_shooter|2: got past it | below tier 3: 2 towers punished (-0.5 each): skywarden@13, bomb_shooter@2 | outcome: +0.50 over 2 towers (best skywarden@13)
+17:19:52 on the defeat screen - starting a new game
+17:19:56 defeat screen: clicking Restart at (1253, 1338)
+17:19:58 defeat screen: confirming restart at (1730, 1215)
+17:20:03 trial history rebuilt from episodes.csv (1 games): skywarden 1 ago, bomb_shooter 1 ago
+17:20:03 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy beast_handler (slot 21 is kept free for it)
+17:20:03 new game started: money 650, lives 1
+17:20:03 opening: desperado -> slot 6 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:20:04 money strip 325 -> ['325', '325']
+17:20:05 new-type trial done: desperado is on the board (it counts as well as beast_handler: any type not bought lately does)
+17:20:05   buy desperado @slot 6                        -> place_ok  money   325 | round  0 | lives   1 | r=+0.30
+17:20:05 opening: wizard_monkey -> slot 20 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:20:06 money strip 55 -> ['55', '55']
+17:20:07   buy wizard_monkey @slot 20                   -> place_ok  money    55 | round  0 | lives   1 | r=+0.30
+17:20:09   targeting: cycled 1 wizard_monkey            -> target_ok money    55 | round  0 | lives   1 | r=+0.30
+17:20:10   targeting: cycled 1 desperado                -> target_ok money    55 | round  0 | lives   1 | r=+0.30
+17:20:37 pops sampled on 2/2 towers (total 49) at round 0
+17:20:38 review map: clicking Continue at (2666, 1548)
+17:20:40   start round                                  -> start     money   104 | round  0 | lives   0 | r=-57.48
+17:20:40 ep    2 | rounds   0 (avg10 1.5, best 3) | defeat    |    5 steps |    48s | eps 0.90 | place 2/2 upg 0/0
+17:20:40 no pop readings | lost in the first round, so only the spots were judged: desperado@6 40 pops, wizard_monkey@20 9 pops | opening desperado|6 + wizard_monkey|20: lost within the first rounds
+17:20:41 on the defeat screen - starting a new game
+17:20:45 defeat screen: clicking Restart at (1437, 1338)
+17:20:47 defeat screen: confirming restart at (1730, 1215)
+17:20:52 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy boomerang (slot 21 is kept free for it)
+17:20:52 new game started: money 650, lives 1
+17:20:59   start round                                  -> start     money   650 | round  0 | lives   0 | r=-57.48
+17:20:59 ep    3 | rounds   0 (avg10 1.0, best 3) | defeat    |    1 steps |    19s | eps 0.90 | place 0/0 upg 0/0
+17:20:59 no pop readings
+17:21:00 on the defeat screen - starting a new game
+17:21:04 defeat screen: clicking Restart at (1437, 1338)
+17:21:05 defeat screen: confirming restart at (1730, 1215)
+17:21:10 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_ace (slot 27 is kept free for it)
+17:21:10 new game started: money 650, lives 1
+17:21:10 opening: tack_shooter -> slot 4 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:21:11 money strip 370 -> ['370', '370']
+17:21:12 new-type trial done: tack_shooter is on the board (it counts as well as monkey_ace: any type not bought lately does)
+17:21:12   buy tack_shooter @slot 4                     -> place_ok  money   370 | round  0 | lives   1 | r=+0.30
+17:21:12 opening: dart_monkey -> slot 20 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:21:13 money strip 155 -> ['155', '155']
+17:21:14   buy dart_monkey @slot 20                     -> place_ok  money   155 | round  0 | lives   1 | r=+0.30
+17:21:16 panel prices for 3@slot 4 (wanted path 1): nothing readable
+17:21:17 money strip 45 -> ['45', '45']
+17:21:18 money strip 45 -> ['45', '45']
+17:21:18   upgrade tack_shooter@slot 4 path 2 -> tier 1 -> upg_ok    money    45 | round  0 | lives   1 | r=+0.45
+17:21:33   start round                                  -> start     money   208 | round  1 | lives   1 | r=+1.02
+17:21:34   targeting: cycled 1 tack_shooter             -> target_ok money   208 | round  1 | lives   1 | r=+0.30
+17:21:36 panel prices for 3@slot 4 (wanted path 2): nothing readable
+17:21:37 money strip 48 -> ['48', '48']
+17:21:38 money strip 48 -> ['48', '48']
+17:21:38   upgrade tack_shooter@slot 4 path 3 -> tier 1 -> upg_ok    money    48 | round  1 | lives   1 | r=+0.45
+17:21:40   targeting: cycled 1 tack_shooter             -> target_ok money    48 | round  1 | lives   1 | r=+0.21
+17:21:55   start round                                  -> start     money   230 | round  2 | lives   1 | r=+1.01
+17:21:57 panel prices for 0@slot 20 (wanted path 2): nothing readable
+17:21:58 money strip 135 -> ['135', '135']
+17:21:59 money strip 135 -> ['135', '135']
+17:21:59   upgrade dart_monkey@slot 20 path 3 -> tier 1 -> upg_ok    money   135 | round  2 | lives   1 | r=+0.30
+17:22:01   targeting: cycled 1 dart_monkey              -> target_ok money   135 | round  2 | lives   1 | r=+0.30
+17:22:03   targeting: cycled 1 dart_monkey              -> target_ok money   135 | round  2 | lives   1 | r=+0.21
+17:22:05 panel prices for 0@slot 20 (wanted path 1): nothing readable
+17:22:06 money strip 25 -> ['25', '25']
+17:22:07 money strip 25 -> ['25', '25']
+17:22:07   upgrade dart_monkey@slot 20 path 2 -> tier 1 -> upg_ok    money    25 | round  2 | lives   1 | r=+0.30
+17:22:23   start round                                  -> start     money   225 | round  3 | lives   1 | r=+1.01
+17:22:24 money strip 10 -> ['10', '10']
+17:22:25   buy dart_monkey @slot 19                     -> place_ok  money    10 | round  3 | lives   1 | r=+0.30
+17:22:28   targeting: cycled 2 dart_monkey              -> target_ok money    10 | round  3 | lives   1 | r=+0.17
+17:22:30   targeting: cycled 1 tack_shooter             -> target_ok money    10 | round  3 | lives   1 | r=+0.17
+17:22:44   start round                                  -> start     money   209 | round  4 | lives   1 | r=+1.01
+17:22:48   targeting: cycled 2 dart_monkey              -> target_ok money   209 | round  4 | lives   1 | r=+0.15
+17:22:50 panel prices for 3@slot 4 (wanted path 2): nothing readable
+17:22:51 money strip 49 -> ['49', '49']
+17:22:52 money strip 49 -> ['49', '49']
+17:22:52   upgrade tack_shooter@slot 4 path 3 -> tier 2 -> upg_ok    money    49 | round  4 | lives   1 | r=+0.36
+17:23:23 pops sampled on 3/3 towers (total 518) at round 5
+17:23:23   start round                                  -> start     money   363 | round  5 | lives   1 | r=+1.01
+17:23:26   targeting: cycled 2 dart_monkey              -> target_ok money   363 | round  5 | lives   1 | r=+0.13
+17:23:27 money strip 23 -> ['23', '23']
+17:23:28   buy boomerang @slot 17                       -> place_ok  money    23 | round  5 | lives   1 | r=+0.30
+17:23:30   targeting: cycled 1 boomerang                -> target_ok money    23 | round  5 | lives   1 | r=+0.30
+17:23:38   start round                                  -> start     money   212 | round  6 | lives   1 | r=+1.01
+17:23:40 panel prices for 1@slot 17 (wanted path 1): nothing readable
+17:23:41 money strip 22 -> ['22', '22']
+17:23:42 money strip 22 -> ['22', '22']
+17:23:42   upgrade boomerang@slot 17 path 2 -> tier 1   -> upg_ok    money    22 | round  6 | lives   1 | r=+0.30
+17:23:52   start round                                  -> start     money   214 | round  7 | lives   1 | r=+1.01
+17:23:54 panel prices for 1@slot 17 (wanted path 2): nothing readable
+17:23:55 money strip 104 -> ['104', '104']
+17:23:56 money strip 104 -> ['104', '104']
+17:23:56   upgrade boomerang@slot 17 path 3 -> tier 1   -> upg_ok    money   104 | round  7 | lives   1 | r=+0.30
+17:23:58   targeting: cycled 1 tack_shooter             -> target_ok money   104 | round  7 | lives   1 | r=+0.15
+17:24:01   targeting: cycled 2 dart_monkey              -> target_ok money   104 | round  7 | lives   1 | r=+0.12
+17:24:15   start round                                  -> start     money   386 | round  8 | lives   1 | r=+1.01
+17:24:16 money strip 166 -> ['166', '166']
+17:24:17   buy skywarden @slot 13                       -> place_ok  money   166 | round  8 | lives   1 | r=+0.21
+17:24:19   targeting: cycled 1 skywarden                -> target_ok money   166 | round  8 | lives   1 | r=+0.17
+17:24:20   targeting: cycled 1 skywarden                -> target_ok money   166 | round  8 | lives   1 | r=+0.07
+17:24:22 panel prices for 0@slot 19 (wanted path 0): nothing readable
+17:24:23 money strip 16 -> ['16', '16']
+17:24:24 money strip 16 -> ['16', '16']
+17:24:24   upgrade dart_monkey@slot 19 path 1 -> tier 1 -> upg_ok    money    16 | round  8 | lives   1 | r=+0.00
+17:24:39   start round                                  -> start     money   275 | round  9 | lives   1 | r=+1.00
+17:24:40 money strip 5 -> ['5', '5']
+17:24:40   buy beast_handler @slot 16                   -> place_ok  money     5 | round  9 | lives   1 | r=+0.00
+17:24:42   targeting: cycled 1 skywarden                -> target_ok money     5 | round  9 | lives   1 | r=+0.00
+17:24:44   targeting: cycled 1 tack_shooter             -> target_ok money     5 | round  9 | lives   1 | r=+0.00
+17:25:10 pops sampled on 5/6 towers (total 1141) at round 10
+17:25:11   start round                                  -> start     money   271 | round 10 | lives   1 | r=+1.00
+17:25:12 panel prices for 19@slot 13 (wanted path 0): nothing readable
+17:25:13 money strip 121 -> ['121', '121']
+17:25:14 money strip 121 -> ['121', '121']
+17:25:14   upgrade skywarden@slot 13 path 1 -> tier 1   -> upg_ok    money   121 | round 10 | lives   1 | r=+0.00
+17:25:23   start round                                  -> start     money   389 | round 11 | lives   1 | r=+1.00
+17:25:24 panel prices for 0@slot 20 (wanted path 2): nothing readable
+17:25:26 money strip 174 -> ['174', '174']
+17:25:27 money strip 174 -> ['174', '174']
+17:25:27   upgrade dart_monkey@slot 20 path 3 -> tier 2 -> upg_ok    money   174 | round 11 | lives   1 | r=+0.00
+17:25:28 panel prices for 24@slot 16 (wanted path 0): nothing readable
+17:25:29 money strip 174 -> ['174', '174']
+17:25:29 beast_handler on slot 16: its water path was refused with $174 in the bank - no water in range there, not tried again on that slot
+17:25:29   upgrade beast_handler@slot 16 path 1 -> tier 1 -> upg_fail  money   174 | round 11 | lives   1 | r=-0.05
+17:25:36   start round                                  -> start     money   339 | round 12 | lives   1 | r=+1.00
+17:25:38 panel prices for 24@slot 16 (wanted path 2): nothing readable
+17:25:39 money strip 134 -> ['134', '134']
+17:25:40   upgrade beast_handler@slot 16 path 3 -> tier 1 -> upg_ok    money   134 | round 12 | lives   1 | r=+0.00
+17:25:43   targeting: cycled 2 dart_monkey              -> target_ok money   134 | round 12 | lives   1 | r=+0.00
+17:25:45 panel prices for 19@slot 13 (wanted path 2): nothing readable
+17:25:46   upgrade skywarden@slot 13 path 3 -> tier 1   -> upg_fail  money   134 | round 12 | lives   1 | r=-0.05
+17:25:48   targeting: cycled 1 boomerang                -> target_ok money   134 | round 12 | lives   1 | r=+0.00
+17:26:03   start round                                  -> start     money   492 | round 13 | lives   1 | r=+1.00
+17:26:05   buy ice_monkey @slot 7                       -> place_ok  money    62 | round 13 | lives   1 | r=+0.00
+17:26:06   targeting: cycled 1 ice_monkey               -> target_ok money    62 | round 13 | lives   1 | r=+0.00
+17:26:08   targeting: cycled 1 ice_monkey               -> target_ok money    62 | round 13 | lives   1 | r=+0.00
+17:26:16   start round                                  -> start     money   322 | round 14 | lives   1 | r=+1.00
+17:26:18 panel prices for 4@slot 7 (wanted path 2): nothing readable
+17:26:20   upgrade ice_monkey@slot 7 path 3 -> tier 1   -> upg_ok    money   162 | round 14 | lives   1 | r=+0.00
+17:26:22 panel prices for 19@slot 13 (wanted path 2): nothing readable
+17:26:24   upgrade skywarden@slot 13 path 3 -> tier 1   -> upg_ok    money     2 | round 14 | lives   1 | r=+0.00
+17:26:25   targeting: cycled 1 ice_monkey               -> target_ok money     2 | round 14 | lives   1 | r=+0.00
+17:26:27   targeting: cycled 1 ice_monkey               -> target_ok money     2 | round 14 | lives   1 | r=+0.00
+17:26:52 pops sampled on 7/7 towers (total 1788) at round 15
+17:26:52   start round                                  -> start     money   188 | round 15 | lives   1 | r=+1.00
+17:27:03   start round                                  -> start     money   539 | round 16 | lives   1 | r=+1.00
+17:27:04   buy glue_gunner @slot 6                      -> place_ok  money   294 | round 16 | lives   1 | r=+0.00
+17:27:06 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+17:27:14 slot 11 refused the click - placed 197 px away at (970,1447) on try 5
+17:27:14   buy beast_handler @slot 11                   -> place_ok  money    24 | round 16 | lives   1 | r=+0.00
+17:27:15   targeting: cycled 1 ice_monkey               -> target_ok money    24 | round 16 | lives   1 | r=+0.00
+17:27:17   targeting: cycled 1 skywarden                -> target_ok money    24 | round 16 | lives   1 | r=+0.00
+17:27:24   start round                                  -> start     money   322 | round 17 | lives   1 | r=+1.00
+17:27:26 panel prices for 4@slot 7 (wanted path 0): nothing readable
+17:27:28   upgrade ice_monkey@slot 7 path 1 -> tier 1   -> upg_ok    money   162 | round 17 | lives   1 | r=+0.00
+17:27:30   targeting: cycled 1 glue_gunner              -> target_ok money   162 | round 17 | lives   1 | r=+0.00
+17:27:33   targeting: cycled 2 dart_monkey              -> target_ok money   162 | round 17 | lives   1 | r=+0.00
+17:27:35 panel prices for 8@slot 6 (wanted path 1): nothing readable
+17:27:37   upgrade glue_gunner@slot 6 path 2 -> tier 1  -> upg_ok    money    52 | round 17 | lives   1 | r=+0.00
+17:27:45   start round                                  -> start     money   329 | round 18 | lives   1 | r=+1.00
+17:27:52   start round                                  -> start     money   496 | round 19 | lives   1 | r=+1.00
+17:27:54 panel prices for 24@slot 16 (wanted path 1): nothing readable
+17:27:56   upgrade beast_handler@slot 16 path 2 -> tier 1 -> upg_ok    money   306 | round 19 | lives   1 | r=+0.00
+17:27:58   buy beast_handler @slot 21                   -> place_ok  money    36 | round 19 | lives   1 | r=+0.00
+17:27:59   targeting: cycled 1 ice_monkey               -> target_ok money    36 | round 19 | lives   1 | r=+0.00
+17:28:01   targeting: cycled 1 ice_monkey               -> target_ok money    36 | round 19 | lives   1 | r=+0.00
+17:28:43 pops sampled on 7/10 towers (total 2448) at round 20
+17:28:43   start round                                  -> start     money   371 | round 20 | lives   1 | r=+1.00
+17:28:52   start round                                  -> start     money   704 | round 21 | lives   1 | r=+1.00
+17:28:54   buy ice_monkey @slot 0                       -> place_ok  money   274 | round 21 | lives   1 | r=+0.00
+17:28:56 panel prices for 3@slot 4 (wanted path 1): nothing readable
+17:28:58   upgrade tack_shooter@slot 4 path 2 -> tier 2 -> upg_ok    money    29 | round 21 | lives   1 | r=+0.15
+17:29:00   targeting: cycled 1 boomerang                -> target_ok money    29 | round 21 | lives   1 | r=+0.00
+17:29:01   targeting: cycled 1 glue_gunner              -> target_ok money    29 | round 21 | lives   1 | r=+0.00
+17:29:17   start round                                  -> start     money   691 | round 22 | lives   1 | r=+1.00
+17:29:19   buy boomerang @slot 1                        -> place_ok  money   351 | round 22 | lives   1 | r=+0.00
+17:29:20 panel prices for 0@slot 19 (wanted path 0): nothing readable
+17:29:23   upgrade dart_monkey@slot 19 path 1 -> tier 2 -> upg_ok    money   136 | round 22 | lives   1 | r=+0.00
+17:29:26   targeting: cycled 2 dart_monkey              -> target_ok money   136 | round 22 | lives   1 | r=+0.00
+17:29:29   targeting: cycled 2 dart_monkey              -> target_ok money   136 | round 22 | lives   1 | r=+0.00
+17:30:22 pops sampled on 10/12 towers (total 3194) at round 22
+17:30:22 review map: clicking Continue at (2666, 1548)
+17:30:25   start round                                  -> start     money   136 | round 22 | lives   0 | r=-46.50
+17:30:25 ep    4 | rounds  22 (avg10 6.2, best 22) | defeat    |   86 steps |   566s | eps 0.90 | place 12/12 upg 18/20
+17:30:25 pops (last sample): 3200 total over 10 towers | top: tack_shooter@4[022] 1505 pops (69/$k/rd), dart_monkey@19[200] 598 pops (52/$k/rd), boomerang@17[011] 491 pops (43/$k/rd), skywarden@13[101] 470 pops (59/$k/rd) | lost in the first round, so only the spots were judged: boomerang@1 0 pops | opening tack_shooter|4 + dart_monkey|20: got past it | below tier 3: 10 towers punished (-0.5 each): tack_shooter@4, dart_monkey@20, dart_monkey@19, boomerang@17, skywarden@13, beast_handler@16, ice_monkey@7, glue_gunner@6, beast_handler@11, beast_handler@21 | outcome: +1.64 over 10 towers (best tack_shooter@4)
+17:30:26 on the defeat screen - starting a new game
+17:30:30 defeat screen: clicking Restart at (1253, 1338)
+17:30:31 defeat screen: confirming restart at (1730, 1215)
+17:30:36 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_village (slot 27 is kept free for it)
+17:30:36 new game started: money 650, lives 1
+17:30:36 opening: alchemist -> slot 0 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:30:38 new-type trial done: alchemist is on the board (it counts as well as monkey_village: any type not bought lately does)
+17:30:38   buy alchemist @slot 0                        -> place_ok  money    55 | round  0 | lives   1 | r=+0.30
+17:30:40   targeting: cycled 1 alchemist                -> target_ok money    55 | round  0 | lives   1 | r=+0.30
+17:30:42   targeting: cycled 1 alchemist                -> target_ok money    55 | round  0 | lives   1 | r=+0.21
+17:30:56   start round                                  -> start     money   218 | round  1 | lives   1 | r=+1.01
+17:30:58   buy dart_monkey @slot 17                     -> place_ok  money     3 | round  1 | lives   1 | r=+0.30
+17:31:00   targeting: cycled 1 alchemist                -> target_ok money     3 | round  1 | lives   1 | r=+0.17
+17:31:02   targeting: cycled 1 alchemist                -> target_ok money     3 | round  1 | lives   1 | r=+0.15
+17:31:26 pops sampled on 2/2 towers (total 119) at round 1
+17:31:26 review map: clicking Continue at (2666, 1548)
+17:31:28   start round                                  -> start     money    65 | round  1 | lives   0 | r=-56.99
+17:31:28 ep    5 | rounds   1 (avg10 5.2, best 22) | defeat    |    8 steps |    64s | eps 0.90 | place 2/2 upg 0/0
+17:31:28 pops (last sample): 89 total over 1 towers | top: alchemist@0[000] 89 pops (75/$k/rd) | lost in the first round, so only the spots were judged: dart_monkey@17 30 pops | opening alchemist|0: lost within the first rounds | outcome: +0.27 over 1 tower (best alchemist@0)
+17:31:29 on the defeat screen - starting a new game
+17:31:33 defeat screen: clicking Restart at (1253, 1338)
+17:31:35 defeat screen: confirming restart at (1730, 1215)
+17:31:40 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy engineer (slot 21 is kept free for it)
+17:31:40 new game started: money 650, lives 1
+17:31:40 opening: ninja_monkey -> slot 4 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:31:42 new-type trial done: ninja_monkey is on the board (it counts as well as engineer: any type not bought lately does)
+17:31:42   buy ninja_monkey @slot 4                     -> place_ok  money   220 | round  0 | lives   1 | r=+0.30
+17:31:57   start round                                  -> start     money   383 | round  1 | lives   1 | r=+1.01
+17:31:58   buy engineer @slot 18                        -> place_ok  money     3 | round  1 | lives   1 | r=+0.30
+17:32:00   targeting: cycled 1 engineer                 -> target_ok money     3 | round  1 | lives   1 | r=+0.30
+17:32:15   start round                                  -> start     money   185 | round  2 | lives   1 | r=+1.01
+17:32:17   targeting: cycled 1 ninja_monkey             -> target_ok money   185 | round  2 | lives   1 | r=+0.30
+17:32:31   start round                                  -> start     money   385 | round  3 | lives   1 | r=+1.01
+17:32:45   start round                                  -> start     money   584 | round  4 | lives   1 | r=+1.01
+17:32:47   buy beast_handler @slot 14                   -> place_ok  money   314 | round  4 | lives   1 | r=+0.30
+17:32:49   buy skywarden @slot 12                       -> place_ok  money    94 | round  4 | lives   1 | r=+0.30
+17:32:50   targeting: cycled 1 engineer                 -> target_ok money    94 | round  4 | lives   1 | r=+0.21
+17:32:52   targeting: cycled 1 engineer                 -> target_ok money    94 | round  4 | lives   1 | r=+0.17
+17:33:25 pops sampled on 2/4 towers (total 471) at round 5
+17:33:25   start round                                  -> start     money   408 | round  5 | lives   1 | r=+1.01
+17:33:27 panel prices for 19@slot 12 (wanted path 2): nothing readable
+17:33:29   upgrade skywarden@slot 12 path 3 -> tier 1   -> upg_ok    money   248 | round  5 | lives   1 | r=+0.17
+17:33:31   buy skywarden @slot 7                        -> place_ok  money    28 | round  5 | lives   1 | r=+0.30
+17:33:33   targeting: cycled 1 ninja_monkey             -> target_ok money    28 | round  5 | lives   1 | r=+0.21
+17:33:34   targeting: cycled 1 ninja_monkey             -> target_ok money    28 | round  5 | lives   1 | r=+0.17
+17:33:44   start round                                  -> start     money   217 | round  6 | lives   1 | r=+1.01
+17:33:46 panel prices for 24@slot 14 (wanted path 2): nothing readable
+17:33:48   upgrade beast_handler@slot 14 path 3 -> tier 1 -> upg_ok    money    12 | round  6 | lives   1 | r=+0.21
+17:33:57   start round                                  -> start     money   204 | round  7 | lives   1 | r=+1.01
+17:33:59 panel prices for 19@slot 12 (wanted path 1): nothing readable
+17:34:01   upgrade skywarden@slot 12 path 2 -> tier 1   -> upg_ok    money    14 | round  7 | lives   1 | r=+0.21
+17:34:05   targeting: cycled 2 skywarden                -> target_ok money    14 | round  7 | lives   1 | r=+0.11
+17:34:08   targeting: cycled 2 skywarden                -> target_ok money    14 | round  7 | lives   1 | r=+0.11
+17:34:23   start round                                  -> start     money   296 | round  8 | lives   1 | r=+1.01
+17:34:24   buy dart_monkey @slot 1                      -> place_ok  money    81 | round  8 | lives   1 | r=+0.30
+17:34:28   targeting: cycled 2 skywarden                -> target_ok money    81 | round  8 | lives   1 | r=+0.10
+17:34:31   targeting: cycled 2 skywarden                -> target_ok money    81 | round  8 | lives   1 | r=+0.09
+17:34:46   start round                                  -> start     money   340 | round  9 | lives   1 | r=+1.01
+17:35:17 pops sampled on 4/6 towers (total 870) at round 10
+17:35:17   start round                                  -> start     money   606 | round 10 | lives   1 | r=+1.01
+17:35:18   buy desperado @slot 6                        -> place_ok  money   281 | round 10 | lives   1 | r=+0.21
+17:35:27   start round                                  -> start     money   549 | round 11 | lives   1 | r=+1.01
+17:35:29   targeting: cycled 1 ninja_monkey             -> target_ok money   549 | round 11 | lives   1 | r=+0.15
+17:35:31 panel prices for 0@slot 1 (wanted path 1): nothing readable
+17:35:33   upgrade dart_monkey@slot 1 path 2 -> tier 1  -> upg_ok    money   439 | round 11 | lives   1 | r=+0.21
+17:35:35 panel prices for 24@slot 14 (wanted path 1): nothing readable
+17:35:37   upgrade beast_handler@slot 14 path 2 -> tier 1 -> upg_ok    money   249 | round 11 | lives   1 | r=+0.21
+17:35:39   targeting: cycled 1 desperado                -> target_ok money   249 | round 11 | lives   1 | r=+0.21
+17:35:45   start round                                  -> start     money   414 | round 12 | lives   1 | r=+1.01
+17:35:47   targeting: cycled 1 engineer                 -> target_ok money   414 | round 12 | lives   1 | r=+0.15
+17:35:49 panel prices for 22@slot 18 (wanted path 1): nothing readable
+17:35:51   upgrade engineer@slot 18 path 2 -> tier 1    -> upg_ok    money   144 | round 12 | lives   1 | r=+0.30
+17:36:05   start round                                  -> start     money   502 | round 13 | lives   1 | r=+1.01
+17:36:07   buy sniper_monkey @slot 8                    -> place_ok  money   122 | round 13 | lives   1 | r=+0.28
+17:36:09 panel prices for 0@slot 1 (wanted path 2): nothing readable
+17:36:11   upgrade dart_monkey@slot 1 path 3 -> tier 1  -> upg_ok    money    27 | round 13 | lives   1 | r=+0.00
+17:36:13   targeting: cycled 1 ninja_monkey             -> target_ok money    27 | round 13 | lives   1 | r=+0.00
+17:36:14   targeting: cycled 1 sniper_monkey            -> target_ok money    27 | round 13 | lives   1 | r=+0.00
+17:36:22   start round                                  -> start     money   287 | round 14 | lives   1 | r=+1.00
+17:36:24 panel prices for 5@slot 8 (wanted path 1): nothing readable
+17:36:26   upgrade sniper_monkey@slot 8 path 2 -> tier 1 -> upg_ok    money    17 | round 14 | lives   1 | r=+0.00
+17:36:28   targeting: cycled 1 ninja_monkey             -> target_ok money    17 | round 14 | lives   1 | r=+0.00
+17:36:55 pops sampled on 6/8 towers (total 1674) at round 15
+17:36:55   start round                                  -> start     money   203 | round 15 | lives   1 | r=+1.00
+17:36:57   targeting: cycled 1 sniper_monkey            -> target_ok money   203 | round 15 | lives   1 | r=+0.00
+17:36:59 panel prices for 9@slot 6 (wanted path 1): nothing readable
+17:37:01   upgrade desperado@slot 6 path 2 -> tier 1    -> upg_ok    money    43 | round 15 | lives   1 | r=+0.00
+17:37:02   targeting: cycled 1 engineer                 -> target_ok money    43 | round 15 | lives   1 | r=+0.00
+17:37:11   start round                                  -> start     money   394 | round 16 | lives   1 | r=+1.00
+17:37:13 panel prices for 15@slot 4 (wanted path 0): nothing readable
+17:37:15   upgrade ninja_monkey@slot 4 path 1 -> tier 1 -> upg_ok    money    14 | round 16 | lives   1 | r=+0.15
+17:37:19   targeting: cycled 2 skywarden                -> target_ok money    14 | round 16 | lives   1 | r=+0.00
+17:37:21   targeting: cycled 1 ninja_monkey             -> target_ok money    14 | round 16 | lives   1 | r=+0.00
+17:37:27   start round                                  -> start     money   312 | round 17 | lives   1 | r=+1.00
+17:37:29 panel prices for 0@slot 1 (wanted path 2): nothing readable
+17:37:31   upgrade dart_monkey@slot 1 path 3 -> tier 2  -> upg_ok    money    97 | round 17 | lives   1 | r=+0.00
+17:37:33   targeting: cycled 1 desperado                -> target_ok money    97 | round 17 | lives   1 | r=+0.00
+17:37:34   targeting: cycled 1 sniper_monkey            -> target_ok money    97 | round 17 | lives   1 | r=+0.00
+17:37:41   start round                                  -> start     money   374 | round 18 | lives   1 | r=+1.00
+17:37:43   buy boomerang @slot 2                        -> place_ok  money    34 | round 18 | lives   1 | r=+0.00
+17:37:49   start round                                  -> start     money   201 | round 19 | lives   1 | r=+1.00
+17:37:51 panel prices for 19@slot 7 (wanted path 0): nothing readable
+17:37:53   upgrade skywarden@slot 7 path 1 -> tier 1    -> upg_ok    money    51 | round 19 | lives   1 | r=+0.00
+17:37:55   targeting: cycled 1 desperado                -> target_ok money    51 | round 19 | lives   1 | r=+0.00
+17:37:57   targeting: cycled 1 desperado                -> target_ok money    51 | round 19 | lives   1 | r=+0.00
+17:38:31 pops sampled on 9/9 towers (total 2601) at round 20
+17:38:31   start round                                  -> start     money   386 | round 20 | lives   1 | r=+1.00
+17:38:33 panel prices for 5@slot 8 (wanted path 0): nothing readable
+17:38:35   upgrade sniper_monkey@slot 8 path 1 -> tier 1 -> upg_ok    money     6 | round 20 | lives   1 | r=+0.00
+17:38:36   targeting: cycled 1 dart_monkey              -> target_ok money     6 | round 20 | lives   1 | r=+0.00
+17:38:40   targeting: cycled 2 skywarden                -> target_ok money     6 | round 20 | lives   1 | r=+0.00
+17:38:48   start round                                  -> start     money   339 | round 21 | lives   1 | r=+1.00
+17:38:49 panel prices for 1@slot 2 (wanted path 2): nothing readable
+17:38:51   upgrade boomerang@slot 2 path 3 -> tier 1    -> upg_ok    money   229 | round 21 | lives   1 | r=+0.00
+17:38:53   buy dart_monkey @slot 21                     -> place_ok  money    14 | round 21 | lives   1 | r=+0.00
+17:38:55   targeting: cycled 1 sniper_monkey            -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+17:38:57   targeting: cycled 1 desperado                -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+17:39:12   start round                                  -> start     money   676 | round 22 | lives   1 | r=+1.00
+17:39:13   buy wizard_monkey @slot 10                   -> place_ok  money   406 | round 22 | lives   1 | r=+0.00
+17:39:15 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+17:39:17 slot 11 refused the click - placed 140 px away at (970,1587) on try 2
+17:39:17   buy dart_monkey @slot 11                     -> place_ok  money   191 | round 22 | lives   1 | r=+0.00
+17:39:19 panel prices for 0@slot 21 (wanted path 0): nothing readable
+17:39:21   upgrade dart_monkey@slot 21 path 1 -> tier 1 -> upg_ok    money    41 | round 22 | lives   1 | r=+0.00
+17:39:23   targeting: cycled 1 wizard_monkey            -> target_ok money    41 | round 22 | lives   1 | r=+0.00
+17:39:24   targeting: cycled 1 boomerang                -> target_ok money    41 | round 22 | lives   1 | r=+0.00
+17:39:31   start round                                  -> start     money   307 | round 23 | lives   1 | r=+1.00
+17:39:33 panel prices for 9@slot 6 (wanted path 0): nothing readable
+17:39:35   upgrade desperado@slot 6 path 1 -> tier 1    -> upg_ok    money    92 | round 23 | lives   1 | r=+0.00
+17:39:43   start round                                  -> start     money   481 | round 24 | lives   1 | r=+1.00
+17:39:45 panel prices for 6@slot 10 (wanted path 1): nothing readable
+17:39:47   upgrade wizard_monkey@slot 10 path 2 -> tier 1 -> upg_ok    money   156 | round 24 | lives   1 | r=+0.00
+17:39:49   targeting: cycled 1 wizard_monkey            -> target_ok money   156 | round 24 | lives   1 | r=+0.00
+17:39:54   targeting: cycled 3 dart_monkey              -> target_ok money   156 | round 24 | lives   1 | r=+0.00
+17:40:34 pops sampled on 10/12 towers (total 3172) at round 25
+17:40:34   start round                                  -> start     money   493 | round 25 | lives   1 | r=+1.00
+17:40:35   buy boomerang @slot 19                       -> place_ok  money   153 | round 25 | lives   1 | r=+0.00
+17:40:37   targeting: cycled 1 wizard_monkey            -> target_ok money   153 | round 25 | lives   1 | r=+0.00
+17:40:39   targeting: cycled 1 desperado                -> target_ok money   153 | round 25 | lives   1 | r=+0.00
+17:40:47   start round                                  -> start     money   690 | round 26 | lives   1 | r=+1.00
+17:40:48   buy sniper_monkey @slot 20                   -> place_ok  money   310 | round 26 | lives   1 | r=+0.00
+17:40:50   buy glue_gunner @slot 15                     -> place_ok  money    65 | round 26 | lives   1 | r=+0.00
+17:40:52   targeting: cycled 1 glue_gunner              -> target_ok money    65 | round 26 | lives   1 | r=+0.00
+17:40:55   targeting: cycled 2 sniper_monkey            -> target_ok money    65 | round 26 | lives   1 | r=+0.00
+17:41:09   start round                                  -> start     money   692 | round 27 | lives   1 | r=+1.00
+17:41:11 panel prices for 15@slot 4 (wanted path 1): nothing readable
+17:41:13   upgrade ninja_monkey@slot 4 path 2 -> tier 1 -> upg_ok    money   422 | round 27 | lives   1 | r=+0.15
+17:41:15 panel prices for 9@slot 6 (wanted path 1): nothing readable
+17:41:17   upgrade desperado@slot 6 path 2 -> tier 2    -> upg_ok    money    42 | round 27 | lives   1 | r=+0.00
+17:41:19   targeting: cycled 1 ninja_monkey             -> target_ok money    42 | round 27 | lives   1 | r=+0.00
+17:41:21   targeting: cycled 1 engineer                 -> target_ok money    42 | round 27 | lives   1 | r=+0.00
+17:41:31   start round                                  -> start     money   247 | round 28 | lives   1 | r=+1.00
+17:41:33 panel prices for 8@slot 15 (wanted path 0): nothing readable
+17:41:35   upgrade glue_gunner@slot 15 path 1 -> tier 1 -> upg_ok    money    32 | round 28 | lives   1 | r=+0.00
+17:41:38   targeting: cycled 2 skywarden                -> target_ok money    32 | round 28 | lives   1 | r=+0.00
+17:41:42   targeting: cycled 2 boomerang                -> target_ok money    32 | round 28 | lives   1 | r=+0.00
+17:41:56   start round                                  -> start     money   944 | round 29 | lives   1 | r=+1.00
+17:41:58 panel prices for 1@slot 2 (wanted path 0): nothing readable
+17:42:00   upgrade boomerang@slot 2 path 1 -> tier 1    -> upg_ok    money   729 | round 29 | lives   1 | r=+0.00
+17:42:02 panel prices for 6@slot 10 (wanted path 0): nothing readable
+17:42:04   upgrade wizard_monkey@slot 10 path 1 -> tier 1 -> upg_ok    money   539 | round 29 | lives   1 | r=+0.00
+17:42:05 panel prices for 8@slot 15 (wanted path 2): nothing readable
+17:42:08   upgrade glue_gunner@slot 15 path 3 -> tier 1 -> upg_ok    money   239 | round 29 | lives   1 | r=+0.00
+17:42:09   targeting: cycled 1 glue_gunner              -> target_ok money   239 | round 29 | lives   1 | r=+0.00
+17:42:11   targeting: cycled 1 engineer                 -> target_ok money   239 | round 29 | lives   1 | r=+0.00
+17:42:13 panel prices for 0@slot 21 (wanted path 0): nothing readable
+17:42:15   upgrade dart_monkey@slot 21 path 1 -> tier 2 -> upg_ok    money    24 | round 29 | lives   1 | r=+0.00
+17:43:09 pops sampled on 13/15 towers (total 6045) at round 30
+17:43:09   start round                                  -> start     money  1174 | round 30 | lives   1 | r=+1.00
+17:43:11 panel prices for 6@slot 10 (wanted path 1): nothing readable
+17:43:13   upgrade wizard_monkey@slot 10 path 2 -> tier 2 -> upg_ok    money   309 | round 30 | lives   1 | r=+0.00
+17:43:27   start round                                  -> start     money  1205 | round 31 | lives   1 | r=+1.00
+17:43:29 panel prices for 24@slot 14 (wanted path 1): nothing readable
+17:43:31   upgrade beast_handler@slot 14 path 2 -> tier 2 -> upg_ok    money   310 | round 31 | lives   1 | r=+0.00
+17:43:33 panel prices for 19@slot 7 (wanted path 0): nothing readable
+17:43:35   upgrade skywarden@slot 7 path 1 -> tier 2    -> upg_ok    money   120 | round 31 | lives   1 | r=+0.00
+17:43:40   targeting: cycled 3 dart_monkey              -> target_ok money   120 | round 31 | lives   1 | r=+0.00
+17:43:42   targeting: cycled 1 glue_gunner              -> target_ok money   120 | round 31 | lives   1 | r=+0.00
+17:44:04   start round                                  -> start     money  1459 | round 32 | lives   1 | r=+1.00
+17:44:06 panel prices for 0@slot 21 (wanted path 0): nothing readable
+17:44:08   upgrade dart_monkey@slot 21 path 1 -> tier 3 -> upg_ok    money  1114 | round 32 | lives   1 | r=+0.00
+17:44:10 panel prices for 9@slot 6 (wanted path 0): nothing readable
+17:44:12   upgrade desperado@slot 6 path 1 -> tier 2    -> upg_ok    money   899 | round 32 | lives   1 | r=+0.00
+17:44:14   targeting: cycled 1 desperado                -> target_ok money   899 | round 32 | lives   1 | r=+0.00
+17:44:15 panel prices for 5@slot 20 (wanted path 2): nothing readable
+17:44:18   upgrade sniper_monkey@slot 20 path 3 -> tier 1 -> upg_ok    money   414 | round 32 | lives   1 | r=+0.00
+17:44:19   targeting: cycled 1 ninja_monkey             -> target_ok money   414 | round 32 | lives   1 | r=+0.00
+17:44:21 panel prices for 15@slot 4 (wanted path 0): nothing readable
+17:44:23   upgrade ninja_monkey@slot 4 path 1 -> tier 2 -> upg_ok    money    34 | round 32 | lives   1 | r=+0.15
+17:44:38   start round                                  -> start     money  1311 | round 33 | lives   1 | r=+1.00
+17:44:39 panel prices for 6@slot 10 (wanted path 0): nothing readable
+17:44:41   upgrade wizard_monkey@slot 10 path 1 -> tier 2 -> upg_ok    money   826 | round 33 | lives   1 | r=+0.00
+17:44:43 panel prices for 5@slot 20 (wanted path 2): nothing readable
+17:44:45   upgrade sniper_monkey@slot 20 path 3 -> tier 2 -> upg_ok    money   341 | round 33 | lives   1 | r=+0.00
+17:45:01   start round                                  -> start     money  2100 | round 34 | lives   1 | r=+1.00
+17:45:03 panel prices for 5@slot 8 (wanted path 1): nothing readable
+17:45:05   upgrade sniper_monkey@slot 8 path 2 -> tier 2 -> upg_ok    money  1615 | round 34 | lives   1 | r=+0.00
+17:45:07 panel prices for 6@slot 10 (wanted path 1): nothing readable
+17:45:08   upgrade wizard_monkey@slot 10 path 2 -> tier 3 -> upg_fail  money  1615 | round 34 | lives   1 | r=-0.05
+17:45:12   upgrade desperado@slot 6 path 1 -> tier 3    -> upg_ok    money   320 | round 34 | lives   1 | r=+0.00
+17:45:13   targeting: cycled 1 engineer                 -> target_ok money   320 | round 34 | lives   1 | r=+0.00
+17:45:17   targeting: cycled 2 sniper_monkey            -> target_ok money   320 | round 34 | lives   1 | r=+0.00
+17:45:21   upgrade skywarden@slot 12 path 2 -> tier 2   -> upg_ok    money    25 | round 34 | lives   1 | r=+0.00
+17:46:09 pops sampled on 13/15 towers (total 10604) at round 35
+17:46:09   start round                                  -> start     money   546 | round 35 | lives   1 | r=+1.00
+17:46:13   upgrade ninja_monkey@slot 4 path 2 -> tier 2 -> upg_ok    money   116 | round 35 | lives   1 | r=+0.15
+17:46:18   targeting: cycled 3 dart_monkey              -> target_ok money   116 | round 35 | lives   1 | r=+0.00
+17:46:20   targeting: cycled 1 wizard_monkey            -> target_ok money   116 | round 35 | lives   1 | r=+0.00
+17:46:39 expected the Defeat screen before the final pop check, saw 'idle' - skipping it
+17:46:39   start round                                  -> start     money  2044 | round 35 | lives   0 | r=-40.00
+17:46:39 ep    6 | rounds  35 (avg10 10.2, best 35) | defeat    |  139 steps |   911s | eps 0.90 | place 15/15 upg 37/38
+17:46:39 pops (last sample): 11439 total over 14 towers | top: ninja_monkey@4[220] 2805 pops (55/$k/rd), skywarden@12[021] 1502 pops (56/$k/rd), desperado@6[320] 1182 pops (18/$k/rd), dart_monkey@1[012] 900 pops (52/$k/rd) | opening ninja_monkey|4: got past it | 0 pops: 1 tower punished (-1.00 in all): dart_monkey@11 (-1.00, $215) | below tier 3: 13 towers punished (-0.5 each): ninja_monkey@4, engineer@18, beast_handler@14, skywarden@12, skywarden@7, dart_monkey@1, sniper_monkey@8, boomerang@2, wizard_monkey@10, dart_monkey@11, boomerang@19, sniper_monkey@20, glue_gunner@15 | outcome: +3.06 over 13 towers (best boomerang@19)
+17:46:40 Play button visible but money is 2297 (expected ~650) - a game is already in progress
+17:46:41 settings gear at (2385, 134)
+17:46:42 pause menu: clicking Restart at (1624, 1381)
+17:46:44 confirming restart at (1730, 1215)
+17:46:49 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+17:46:49 new game started: money 650, lives 1
+17:46:49 opening: skywarden -> slot 13 (its own pick; this spot got past the opening in 67% of 1 games; with the tower(s) already down: 67%)
+17:46:51   buy skywarden @slot 13                       -> place_ok  money   430 | round  0 | lives   1 | r=+0.17
+17:46:51 opening: engineer -> slot 14 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:46:52   buy engineer @slot 14                        -> place_ok  money    50 | round  0 | lives   1 | r=+0.30
+17:46:54   targeting: cycled 1 skywarden                -> target_ok money    50 | round  0 | lives   1 | r=+0.08
+17:47:09   start round                                  -> start     money   213 | round  1 | lives   1 | r=+1.00
+17:47:13   upgrade skywarden@slot 13 path 3 -> tier 1   -> upg_ok    money    53 | round  1 | lives   1 | r=+0.15
+17:47:27   start round                                  -> start     money   235 | round  2 | lives   1 | r=+1.00
+17:47:31   upgrade skywarden@slot 13 path 2 -> tier 1   -> upg_ok    money    45 | round  2 | lives   1 | r=+0.15
+17:47:33   targeting: cycled 1 engineer                 -> target_ok money    45 | round  2 | lives   1 | r=+0.10
+17:47:34   targeting: cycled 1 engineer                 -> target_ok money    45 | round  2 | lives   1 | r=+0.09
+17:47:49   start round                                  -> start     money   245 | round  3 | lives   1 | r=+1.00
+17:47:51   targeting: cycled 1 engineer                 -> target_ok money   245 | round  3 | lives   1 | r=+0.09
+17:47:53 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+17:47:55 slot 11 refused the click - placed 140 px away at (970,1587) on try 2
+17:47:55   buy skywarden @slot 11                       -> place_ok  money    25 | round  3 | lives   1 | r=+0.30
+17:47:58   targeting: cycled 2 skywarden                -> target_ok money    25 | round  3 | lives   1 | r=+0.08
+17:48:12   start round                                  -> start     money   224 | round  4 | lives   1 | r=+1.00
+17:48:14   buy skywarden @slot 5                        -> place_ok  money     4 | round  4 | lives   1 | r=+0.30
+17:48:19   targeting: cycled 3 skywarden                -> target_ok money     4 | round  4 | lives   1 | r=+0.07
+17:48:52 pops sampled on 3/4 towers (total 417) at round 5
+17:48:52   start round                                  -> start     money   318 | round  5 | lives   1 | r=+1.00
+17:48:55   upgrade engineer@slot 14 path 2 -> tier 1    -> upg_ok    money    48 | round  5 | lives   1 | r=+0.21
+17:48:57   targeting: cycled 1 engineer                 -> target_ok money    48 | round  5 | lives   1 | r=+0.09
+17:49:02   targeting: cycled 3 skywarden                -> target_ok money    48 | round  5 | lives   1 | r=+0.07
+17:49:12   start round                                  -> start     money   237 | round  6 | lives   1 | r=+1.00
+17:49:14   buy skywarden @slot 10                       -> place_ok  money    17 | round  6 | lives   1 | r=+0.30
+17:49:23   start round                                  -> start     money   209 | round  7 | lives   1 | r=+1.00
+17:49:30   targeting: cycled 4 skywarden                -> target_ok money   209 | round  7 | lives   1 | r=+0.07
+17:49:37   targeting: cycled 4 skywarden                -> target_ok money   209 | round  7 | lives   1 | r=+0.07
+17:49:41   upgrade skywarden@slot 11 path 1 -> tier 1   -> upg_ok    money    59 | round  7 | lives   1 | r=+0.11
+17:49:56   start round                                  -> start     money   341 | round  8 | lives   1 | r=+1.00
+17:49:59   upgrade skywarden@slot 13 path 2 -> tier 2   -> upg_ok    money    46 | round  8 | lives   1 | r=+0.13
+17:50:01   targeting: cycled 1 engineer                 -> target_ok money    46 | round  8 | lives   1 | r=+0.08
+17:50:03   targeting: cycled 1 engineer                 -> target_ok money    46 | round  8 | lives   1 | r=+0.08
+17:50:17   start round                                  -> start     money   305 | round  9 | lives   1 | r=+1.00
+17:50:19   buy beast_handler @slot 9                    -> place_ok  money    35 | round  9 | lives   1 | r=+0.30
+17:50:26   targeting: cycled 4 skywarden                -> target_ok money    35 | round  9 | lives   1 | r=+0.07
+17:50:34   targeting: cycled 4 skywarden                -> target_ok money    35 | round  9 | lives   1 | r=+0.07
+17:51:04 pops sampled on 5/6 towers (total 1017) at round 10
+17:51:04   start round                                  -> start     money   301 | round 10 | lives   1 | r=+1.00
+17:51:06   buy skywarden @slot 20                       -> place_ok  money    81 | round 10 | lives   1 | r=+0.30
+17:51:14   targeting: cycled 5 skywarden                -> target_ok money    81 | round 10 | lives   1 | r=+0.06
+17:51:23   targeting: cycled 5 skywarden                -> target_ok money    81 | round 10 | lives   1 | r=+0.06
+17:51:33   start round                                  -> start     money   349 | round 11 | lives   1 | r=+1.00
+17:51:34 new-type trial done: mermonkey is on the board (it counts as well as heli_pilot: any type not bought lately does)
+17:51:34   buy mermonkey @slot 0                        -> place_ok  money    24 | round 11 | lives   1 | r=+0.30
+17:51:36   targeting: cycled 1 mermonkey                -> target_ok money    24 | round 11 | lives   1 | r=+0.30
+17:51:45   targeting: cycled 5 skywarden                -> target_ok money    24 | round 11 | lives   1 | r=+0.06
+17:51:51   start round                                  -> start     money   189 | round 12 | lives   1 | r=+1.00
+17:51:54 beast_handler on slot 9: its water path was refused with $189 in the bank - no water in range there, not tried again on that slot
+17:51:54   upgrade beast_handler@slot 9 path 1 -> tier 1 -> upg_fail  money   189 | round 12 | lives   1 | r=+0.16
+17:51:58   upgrade mermonkey@slot 0 path 1 -> tier 1    -> upg_ok    money    29 | round 12 | lives   1 | r=+0.45
+17:52:00   targeting: cycled 1 mermonkey                -> target_ok money    29 | round 12 | lives   1 | r=+0.21
+17:52:01   targeting: cycled 1 mermonkey                -> target_ok money    29 | round 12 | lives   1 | r=+0.17
+17:52:16   start round                                  -> start     money   387 | round 13 | lives   1 | r=+1.00
+17:52:21   upgrade mermonkey@slot 0 path 1 -> tier 2    -> upg_ok    money   117 | round 13 | lives   1 | r=+0.36
+17:52:23   targeting: cycled 1 mermonkey                -> target_ok money   117 | round 13 | lives   1 | r=+0.15
+17:52:25   targeting: cycled 1 engineer                 -> target_ok money   117 | round 13 | lives   1 | r=+0.05
+17:52:33   start round                                  -> start     money   377 | round 14 | lives   1 | r=+1.00
+17:52:42   targeting: cycled 5 skywarden                -> target_ok money   377 | round 14 | lives   1 | r=+0.00
+17:52:44   buy boomerang @slot 6                        -> place_ok  money    37 | round 14 | lives   1 | r=+0.00
+17:52:46   targeting: cycled 1 engineer                 -> target_ok money    37 | round 14 | lives   1 | r=+0.00
+17:53:16 pops sampled on 9/9 towers (total 1788) at round 15
+17:53:16   start round                                  -> start     money   223 | round 15 | lives   1 | r=+1.00
+17:53:20   upgrade mermonkey@slot 0 path 2 -> tier 1    -> upg_ok    money     8 | round 15 | lives   1 | r=+0.15
+17:53:30   start round                                  -> start     money   359 | round 16 | lives   1 | r=+1.00
+17:53:32   buy desperado @slot 4                        -> place_ok  money    34 | round 16 | lives   1 | r=+0.00
+17:53:38   start round                                  -> start     money   332 | round 17 | lives   1 | r=+1.00
+17:53:45   start round                                  -> start     money   609 | round 18 | lives   1 | r=+1.00
+17:53:46   buy tack_shooter @slot 1                     -> place_ok  money   329 | round 18 | lives   1 | r=+0.00
+17:53:50   upgrade boomerang@slot 6 path 3 -> tier 1    -> upg_ok    money   219 | round 18 | lives   1 | r=+0.00
+17:53:52   buy dart_monkey @slot 15                     -> place_ok  money     4 | round 18 | lives   1 | r=+0.00
+17:53:54   targeting: cycled 1 boomerang                -> target_ok money     4 | round 18 | lives   1 | r=+0.00
+17:53:56   targeting: cycled 1 mermonkey                -> target_ok money     4 | round 18 | lives   1 | r=+0.00
+17:54:41 pops sampled on 10/12 towers (total 2388) at round 18
+17:54:41 review map: clicking Continue at (2666, 1548)
+17:54:43   start round                                  -> start     money    44 | round 18 | lives   0 | r=-48.50
+17:54:44 ep    7 | rounds  18 (avg10 11.3, best 35) | defeat    |   67 steps |   485s | eps 0.90 | place 12/12 upg 9/10
+17:54:44 pops (last sample): 2388 total over 10 towers | top: skywarden@13[021] 849 pops (52/$k/rd), mermonkey@0[210] 590 pops (76/$k/rd), skywarden@5[000] 241 pops (73/$k/rd), beast_handler@9[000] 226 pops (84/$k/rd) | opening skywarden|13 + engineer|14: got past it | 0 pops: 1 tower punished (-1.00 in all): skywarden@20 (-1.00, $220) | below tier 3: 10 towers punished (-0.5 each): skywarden@13, engineer@14, skywarden@11, skywarden@5, skywarden@10, beast_handler@9, skywarden@20, mermonkey@0, boomerang@6, desperado@4 | outcome: +1.93 over 9 towers (best mermonkey@0)
+17:54:45 on the defeat screen - starting a new game
+17:54:49 defeat screen: clicking Restart at (1253, 1338)
+17:54:51 defeat screen: confirming restart at (1730, 1215)
+17:54:56 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy mortar (slot 27 is kept free for it)
+17:54:56 new game started: money 650, lives 1
+17:54:56 opening: ninja_monkey -> slot 20 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:54:58   buy ninja_monkey @slot 20                    -> place_ok  money   220 | round  0 | lives   1 | r=+0.30
+17:54:58 opening: skywarden -> slot 19 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:54:59   buy skywarden @slot 19                       -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+17:55:01   targeting: cycled 1 skywarden                -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+17:55:17   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+17:55:20   upgrade skywarden@slot 19 path 1 -> tier 1   -> upg_ok    money    13 | round  1 | lives   1 | r=+0.11
+17:55:39   start round                                  -> start     money   195 | round  2 | lives   1 | r=+1.00
+17:55:40   targeting: cycled 1 ninja_monkey             -> target_ok money   195 | round  2 | lives   1 | r=+0.09
+17:55:44   upgrade skywarden@slot 19 path 3 -> tier 1   -> upg_ok    money    35 | round  2 | lives   1 | r=+0.13
+17:55:46   targeting: cycled 1 ninja_monkey             -> target_ok money    35 | round  2 | lives   1 | r=+0.09
+17:56:10 pops sampled on 2/2 towers (total 198) at round 2
+17:56:11 review map: clicking Continue at (2666, 1548)
+17:56:13   start round                                  -> start     money   101 | round  2 | lives   0 | r=-56.50
+17:56:14 ep    8 | rounds   2 (avg10 10.1, best 35) | defeat    |   10 steps |    90s | eps 0.90 | place 2/2 upg 2/2
+17:56:14 pops (last sample): 198 total over 2 towers | top: skywarden@19[101] 129 pops (81/$k/rd), ninja_monkey@20[000] 69 pops (53/$k/rd) | opening ninja_monkey|20 + skywarden|19: lost within the first rounds | below tier 3: 2 towers punished (-0.5 each): ninja_monkey@20, skywarden@19 | outcome: +0.51 over 2 towers (best skywarden@19)
+17:56:15 on the defeat screen - starting a new game
+17:56:19 defeat screen: clicking Restart at (1253, 1338)
+17:56:20 defeat screen: confirming restart at (1730, 1215)
+17:56:26 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy druid (slot 21 is kept free for it)
+17:56:26 new game started: money 650, lives 1
+17:56:26 opening: dart_monkey -> slot 0 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:56:27   buy dart_monkey @slot 0                      -> place_ok  money   435 | round  0 | lives   1 | r=+0.30
+17:56:27 opening: druid -> slot 15 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+17:56:29 new-type trial done: druid is on the board
+17:56:29   buy druid @slot 15                           -> place_ok  money     5 | round  0 | lives   1 | r=+0.30
+17:56:44   start round                                  -> start     money   168 | round  1 | lives   1 | r=+1.00
+17:56:46   targeting: cycled 1 druid                    -> target_ok money   168 | round  1 | lives   1 | r=+0.30
+17:56:50   upgrade dart_monkey@slot 0 path 1 -> tier 1  -> upg_ok    money    18 | round  1 | lives   1 | r=+0.12
+17:56:51   targeting: cycled 1 druid                    -> target_ok money    18 | round  1 | lives   1 | r=+0.21
+17:57:06   start round                                  -> start     money   200 | round  2 | lives   1 | r=+1.00
+17:57:10   upgrade dart_monkey@slot 0 path 3 -> tier 1  -> upg_ok    money   105 | round  2 | lives   1 | r=+0.13
+17:57:11   targeting: cycled 1 druid                    -> target_ok money   105 | round  2 | lives   1 | r=+0.17
+17:57:13   targeting: cycled 1 dart_monkey              -> target_ok money   105 | round  2 | lives   1 | r=+0.08
+17:57:28   start round                                  -> start     money   305 | round  3 | lives   1 | r=+1.00
+17:57:29   buy dart_monkey @slot 9                      -> place_ok  money    90 | round  3 | lives   1 | r=+0.30
+17:57:31   targeting: cycled 1 druid                    -> target_ok money    90 | round  3 | lives   1 | r=+0.15
+17:57:33   targeting: cycled 1 druid                    -> target_ok money    90 | round  3 | lives   1 | r=+0.13
+17:57:47   start round                                  -> start     money   289 | round  4 | lives   1 | r=+1.00
+17:57:51   upgrade druid@slot 15 path 3 -> tier 1       -> upg_ok    money   179 | round  4 | lives   1 | r=+0.45
+17:57:55   upgrade dart_monkey@slot 9 path 2 -> tier 1  -> upg_ok    money    69 | round  4 | lives   1 | r=+0.17
+17:57:57   targeting: cycled 1 druid                    -> target_ok money    69 | round  4 | lives   1 | r=+0.12
+17:57:59   targeting: cycled 1 druid                    -> target_ok money    69 | round  4 | lives   1 | r=+0.11
+17:58:29 pops sampled on 3/3 towers (total 518) at round 5
+17:58:29   start round                                  -> start     money   383 | round  5 | lives   1 | r=+1.00
+17:58:30   buy skywarden @slot 17                       -> place_ok  money   163 | round  5 | lives   1 | r=+0.30
+17:58:34   upgrade skywarden@slot 17 path 3 -> tier 1   -> upg_ok    money     3 | round  5 | lives   1 | r=+0.12
+17:58:43   start round                                  -> start     money   192 | round  6 | lives   1 | r=+1.00
+17:58:51   start round                                  -> start     money   384 | round  7 | lives   1 | r=+1.00
+17:58:51   forced buy (the bank covers every upgrade on offer and it chose to start the round instead): bank $384
+17:58:55   upgrade druid@slot 15 path 1 -> tier 1       -> upg_ok    money     4 | round  7 | lives   1 | r=+0.45
+17:58:57   targeting: cycled 1 druid                    -> target_ok money     4 | round  7 | lives   1 | r=+0.11
+17:58:59   targeting: cycled 1 druid                    -> target_ok money     4 | round  7 | lives   1 | r=+0.10
+17:59:13   start round                                  -> start     money   286 | round  8 | lives   1 | r=+1.00
+17:59:16   upgrade dart_monkey@slot 9 path 2 -> tier 2  -> upg_ok    money    81 | round  8 | lives   1 | r=+0.15
+17:59:20   targeting: cycled 2 dart_monkey              -> target_ok money    81 | round  8 | lives   1 | r=+0.07
+17:59:34   start round                                  -> start     money   340 | round  9 | lives   1 | r=+1.00
+17:59:36   buy wizard_monkey @slot 19                   -> place_ok  money    70 | round  9 | lives   1 | r=+0.30
+17:59:37   targeting: cycled 1 skywarden                -> target_ok money    70 | round  9 | lives   1 | r=+0.06
+17:59:39   targeting: cycled 1 wizard_monkey            -> target_ok money    70 | round  9 | lives   1 | r=+0.12
+18:00:07 pops sampled on 4/5 towers (total 1034) at round 10
+18:00:07   start round                                  -> start     money   336 | round 10 | lives   1 | r=+1.00
+18:00:11   upgrade skywarden@slot 17 path 1 -> tier 1   -> upg_ok    money   186 | round 10 | lives   1 | r=+0.10
+18:00:13   targeting: cycled 1 druid                    -> target_ok money   186 | round 10 | lives   1 | r=+0.09
+18:00:14   targeting: cycled 1 druid                    -> target_ok money   186 | round 10 | lives   1 | r=+0.09
+18:00:23   start round                                  -> start     money   454 | round 11 | lives   1 | r=+1.00
+18:00:25   buy glue_gunner @slot 18                     -> place_ok  money   209 | round 11 | lives   1 | r=+0.30
+18:00:29   upgrade skywarden@slot 17 path 1 -> tier 2   -> upg_ok    money    19 | round 11 | lives   1 | r=+0.09
+18:00:33   targeting: cycled 2 dart_monkey              -> target_ok money    19 | round 11 | lives   1 | r=+0.07
+18:00:34   targeting: cycled 1 druid                    -> target_ok money    19 | round 11 | lives   1 | r=+0.09
+18:00:41   start round                                  -> start     money   184 | round 12 | lives   1 | r=+1.00
+18:00:43   targeting: cycled 1 glue_gunner              -> target_ok money   184 | round 12 | lives   1 | r=+0.12
+18:00:46   targeting: cycled 2 dart_monkey              -> target_ok money   184 | round 12 | lives   1 | r=+0.07
+18:00:50   upgrade glue_gunner@slot 18 path 2 -> tier 1 -> upg_ok    money    74 | round 12 | lives   1 | r=+0.21
+18:01:05   start round                                  -> start     money   432 | round 13 | lives   1 | r=+1.00
+18:01:06   buy ice_monkey @slot 3                       -> place_ok  money     2 | round 13 | lives   1 | r=+0.16
+18:01:08   targeting: cycled 1 ice_monkey               -> target_ok money     2 | round 13 | lives   1 | r=+0.00
+18:01:10   targeting: cycled 1 wizard_monkey            -> target_ok money     2 | round 13 | lives   1 | r=+0.00
+18:01:18   start round                                  -> start     money   262 | round 14 | lives   1 | r=+1.00
+18:01:22   upgrade ice_monkey@slot 3 path 2 -> tier 1   -> upg_ok    money    47 | round 14 | lives   1 | r=+0.00
+18:01:24   targeting: cycled 1 glue_gunner              -> target_ok money    47 | round 14 | lives   1 | r=+0.00
+18:01:49 pops sampled on 5/7 towers (total 1770) at round 15
+18:01:49   start round                                  -> start     money   233 | round 15 | lives   1 | r=+1.00
+18:01:53   upgrade wizard_monkey@slot 19 path 1 -> tier 1 -> upg_ok    money    43 | round 15 | lives   1 | r=+0.00
+18:02:03   start round                                  -> start     money   394 | round 16 | lives   1 | r=+1.00
+18:02:05   buy tack_shooter @slot 10                    -> place_ok  money   114 | round 16 | lives   1 | r=+0.00
+18:02:07   targeting: cycled 1 tack_shooter             -> target_ok money   114 | round 16 | lives   1 | r=+0.00
+18:02:08   targeting: cycled 1 druid                    -> target_ok money   114 | round 16 | lives   1 | r=+0.00
+18:02:12   upgrade tack_shooter@slot 10 path 2 -> tier 1 -> upg_ok    money     4 | round 16 | lives   1 | r=+0.00
+18:02:19   start round                                  -> start     money   302 | round 17 | lives   1 | r=+1.00
+18:02:23   upgrade dart_monkey@slot 0 path 1 -> tier 2  -> upg_ok    money    87 | round 17 | lives   1 | r=+0.00
+18:02:25   targeting: cycled 1 glue_gunner              -> target_ok money    87 | round 17 | lives   1 | r=+0.00
+18:02:27   targeting: cycled 1 glue_gunner              -> target_ok money    87 | round 17 | lives   1 | r=+0.00
+18:02:33   start round                                  -> start     money   364 | round 18 | lives   1 | r=+1.00
+18:02:35   targeting: cycled 1 glue_gunner              -> target_ok money   364 | round 18 | lives   1 | r=+0.00
+18:02:39   upgrade dart_monkey@slot 0 path 3 -> tier 2  -> upg_ok    money   149 | round 18 | lives   1 | r=+0.00
+18:02:41   targeting: cycled 1 druid                    -> target_ok money   149 | round 18 | lives   1 | r=+0.00
+18:02:47   start round                                  -> start     money   316 | round 19 | lives   1 | r=+1.00
+18:02:51   upgrade glue_gunner@slot 18 path 1 -> tier 1 -> upg_ok    money   101 | round 19 | lives   1 | r=+0.00
+18:02:53   targeting: cycled 1 tack_shooter             -> target_ok money   101 | round 19 | lives   1 | r=+0.00
+18:03:28 pops sampled on 6/8 towers (total 2586) at round 20
+18:03:28   start round                                  -> start     money   436 | round 20 | lives   1 | r=+1.00
+18:03:30   buy desperado @slot 12                       -> place_ok  money   111 | round 20 | lives   1 | r=+0.00
+18:03:32   targeting: cycled 1 tack_shooter             -> target_ok money   111 | round 20 | lives   1 | r=+0.00
+18:03:33   targeting: cycled 1 desperado                -> target_ok money   111 | round 20 | lives   1 | r=+0.00
+18:03:43   start round                                  -> start     money   444 | round 21 | lives   1 | r=+1.00
+18:03:44   targeting: cycled 1 tack_shooter             -> target_ok money   444 | round 21 | lives   1 | r=+0.00
+18:03:46   buy sniper_monkey @slot 16                   -> place_ok  money    64 | round 21 | lives   1 | r=+0.00
+18:03:48   targeting: cycled 1 ice_monkey               -> target_ok money    64 | round 21 | lives   1 | r=+0.00
+18:04:03   start round                                  -> start     money   726 | round 22 | lives   1 | r=+1.00
+18:04:05   buy tack_shooter @slot 13                    -> place_ok  money   446 | round 22 | lives   1 | r=+0.00
+18:04:07   buy bomb_shooter @slot 2                     -> place_ok  money    41 | round 22 | lives   1 | r=+0.00
+18:04:09   targeting: cycled 1 wizard_monkey            -> target_ok money    41 | round 22 | lives   1 | r=+0.00
+18:04:10   targeting: cycled 1 desperado                -> target_ok money    41 | round 22 | lives   1 | r=+0.00
+18:04:19   start round                                  -> start     money   307 | round 23 | lives   1 | r=+1.00
+18:04:23   upgrade tack_shooter@slot 10 path 1 -> tier 1 -> upg_ok    money   147 | round 23 | lives   1 | r=+0.00
+18:04:25   targeting: cycled 1 druid                    -> target_ok money   147 | round 23 | lives   1 | r=+0.00
+18:04:29   targeting: cycled 2 dart_monkey              -> target_ok money   147 | round 23 | lives   1 | r=+0.00
+18:04:36   start round                                  -> start     money   536 | round 24 | lives   1 | r=+1.00
+18:04:40   upgrade sniper_monkey@slot 16 path 2 -> tier 1 -> upg_ok    money   266 | round 24 | lives   1 | r=+0.00
+18:04:44   targeting: cycled 2 dart_monkey              -> target_ok money   266 | round 24 | lives   1 | r=+0.00
+18:04:48   upgrade desperado@slot 12 path 2 -> tier 1   -> upg_ok    money   106 | round 24 | lives   1 | r=+0.00
+18:04:50   targeting: cycled 1 ice_monkey               -> target_ok money   106 | round 24 | lives   1 | r=+0.00
+18:05:36 pops sampled on 8/12 towers (total 3745) at round 25
+18:05:36   start round                                  -> start     money   443 | round 25 | lives   1 | r=+1.00
+18:05:40   upgrade tack_shooter@slot 10 path 2 -> tier 2 -> upg_ok    money   198 | round 25 | lives   1 | r=+0.00
+18:05:44   upgrade ice_monkey@slot 3 path 3 -> tier 1   -> upg_ok    money    38 | round 25 | lives   1 | r=+0.00
+18:05:46   targeting: cycled 1 desperado                -> target_ok money    38 | round 25 | lives   1 | r=+0.00
+18:05:47   targeting: cycled 1 desperado                -> target_ok money    38 | round 25 | lives   1 | r=+0.00
+18:05:56   start round                                  -> start     money   575 | round 26 | lives   1 | r=+1.00
+18:06:00   upgrade desperado@slot 12 path 3 -> tier 1   -> upg_ok    money   340 | round 26 | lives   1 | r=+0.00
+18:06:04   upgrade bomb_shooter@slot 2 path 3 -> tier 1 -> upg_ok    money   125 | round 26 | lives   1 | r=+0.00
+18:06:05   targeting: cycled 1 sniper_monkey            -> target_ok money   125 | round 26 | lives   1 | r=+0.00
+18:06:07   targeting: cycled 1 ice_monkey               -> target_ok money   125 | round 26 | lives   1 | r=+0.00
+18:06:21   start round                                  -> start     money   752 | round 27 | lives   1 | r=+1.00
+18:06:25   upgrade wizard_monkey@slot 19 path 3 -> tier 1 -> upg_ok    money   427 | round 27 | lives   1 | r=+0.00
+18:06:27   buy bomb_shooter @slot 21                    -> place_ok  money    22 | round 27 | lives   1 | r=+0.00
+18:06:29   targeting: cycled 1 wizard_monkey            -> target_ok money    22 | round 27 | lives   1 | r=+0.00
+18:06:31   targeting: cycled 1 wizard_monkey            -> target_ok money    22 | round 27 | lives   1 | r=+0.00
+18:06:41   start round                                  -> start     money   227 | round 28 | lives   1 | r=+1.00
+18:06:43   targeting: cycled 1 ice_monkey               -> target_ok money   227 | round 28 | lives   1 | r=+0.00
+18:06:46   targeting: cycled 2 tack_shooter             -> target_ok money   227 | round 28 | lives   1 | r=+0.00
+18:06:50   upgrade ice_monkey@slot 3 path 3 -> tier 2   -> upg_ok    money    12 | round 28 | lives   1 | r=+0.00
+18:07:05   start round                                  -> start     money   924 | round 29 | lives   1 | r=+1.00
+18:07:07   buy engineer @slot 1                         -> place_ok  money   544 | round 29 | lives   1 | r=+0.00
+18:07:11   upgrade bomb_shooter@slot 2 path 3 -> tier 2 -> upg_ok    money   219 | round 29 | lives   1 | r=+0.00
+18:07:14   upgrade tack_shooter@slot 13 path 3 -> tier 1 -> upg_ok    money    59 | round 29 | lives   1 | r=+0.00
+18:07:16   targeting: cycled 1 skywarden                -> target_ok money    59 | round 29 | lives   1 | r=+0.00
+18:07:20   targeting: cycled 2 tack_shooter             -> target_ok money    59 | round 29 | lives   1 | r=+0.00
+18:08:12 pops sampled on 13/14 towers (total 6714) at round 30
+18:08:12   start round                                  -> start     money  1209 | round 30 | lives   1 | r=+1.00
+18:08:14   buy skywarden @slot 4                        -> place_ok  money   989 | round 30 | lives   1 | r=+0.00
+18:08:17   upgrade desperado@slot 12 path 3 -> tier 2   -> upg_ok    money   689 | round 30 | lives   1 | r=+0.00
+18:08:21   upgrade sniper_monkey@slot 16 path 1 -> tier 1 -> upg_ok    money   309 | round 30 | lives   1 | r=+0.00
+18:08:25   upgrade tack_shooter@slot 13 path 3 -> tier 2 -> upg_ok    money   149 | round 30 | lives   1 | r=+0.00
+18:08:27   targeting: cycled 1 desperado                -> target_ok money   149 | round 30 | lives   1 | r=+0.00
+18:09:26 pops sampled on 12/15 towers (total 7381) at round 30
+18:09:26 review map: clicking Continue at (2666, 1548)
+18:09:29   start round                                  -> start     money   904 | round 30 | lives   0 | r=-42.50
+18:09:30 ep    9 | rounds  30 (avg10 12.3, best 35) | defeat    |  126 steps |   796s | eps 0.90 | place 15/15 upg 30/30
+18:09:30 pops (last sample): 7381 total over 12 towers | top: skywarden@17[201] 1479 pops (79/$k/rd), dart_monkey@0[202] 1176 pops (43/$k/rd), dart_monkey@9[020] 1171 pops (79/$k/rd), ice_monkey@3[012] 1161 pops (63/$k/rd) | lost in the first round, so only the spots were judged: engineer@1 48 pops | opening dart_monkey|0 + druid|15: got past it | below tier 3: 13 towers punished (-0.5 each): dart_monkey@0, druid@15, dart_monkey@9, skywarden@17, wizard_monkey@19, glue_gunner@18, ice_monkey@3, tack_shooter@10, desperado@12, sniper_monkey@16, tack_shooter@13, bomb_shooter@2, bomb_shooter@21 | outcome: +2.44 over 12 towers (best skywarden@17)
+18:09:31 on the defeat screen - starting a new game
+18:09:35 defeat screen: clicking Restart at (1253, 1338)
+18:09:36 defeat screen: confirming restart at (1730, 1215)
+18:09:41 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy mortar (slot 27 is kept free for it)
+18:09:41 new game started: money 650, lives 1
+18:09:41 opening: mermonkey -> slot 8 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:09:43   buy mermonkey @slot 8                        -> place_ok  money   325 | round  0 | lives   1 | r=+0.30
+18:09:43 opening: skywarden -> slot 7 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:09:45   buy skywarden @slot 7                        -> place_ok  money   105 | round  0 | lives   1 | r=+0.21
+18:09:47   targeting: cycled 1 mermonkey                -> target_ok money   105 | round  0 | lives   1 | r=+0.12
+18:09:48   targeting: cycled 1 skywarden                -> target_ok money   105 | round  0 | lives   1 | r=+0.06
+18:09:59   start round                                  -> start     money   268 | round  1 | lives   1 | r=+1.00
+18:10:00   buy skywarden @slot 16                       -> place_ok  money    48 | round  1 | lives   1 | r=+0.30
+18:10:15   start round                                  -> start     money   230 | round  2 | lives   1 | r=+1.00
+18:10:19   upgrade mermonkey@slot 8 path 2 -> tier 1    -> upg_ok    money    15 | round  2 | lives   1 | r=+0.21
+18:10:22   targeting: cycled 2 skywarden                -> target_ok money    15 | round  2 | lives   1 | r=+0.05
+18:10:26   targeting: cycled 2 skywarden                -> target_ok money    15 | round  2 | lives   1 | r=+0.05
+18:10:40   start round                                  -> start     money   215 | round  3 | lives   1 | r=+1.00
+18:10:44   upgrade mermonkey@slot 8 path 3 -> tier 1    -> upg_ok    money     0 | round  3 | lives   1 | r=+0.30
+18:10:45   targeting: cycled 1 mermonkey                -> target_ok money     0 | round  3 | lives   1 | r=+0.11
+18:10:49   targeting: cycled 2 skywarden                -> target_ok money     0 | round  3 | lives   1 | r=+0.05
+18:10:59   start round                                  -> start     money   199 | round  4 | lives   1 | r=+1.00
+18:11:03   upgrade skywarden@slot 7 path 3 -> tier 1    -> upg_ok    money    39 | round  4 | lives   1 | r=+0.11
+18:11:05   targeting: cycled 1 mermonkey                -> target_ok money    39 | round  4 | lives   1 | r=+0.11
+18:11:07   targeting: cycled 1 mermonkey                -> target_ok money    39 | round  4 | lives   1 | r=+0.10
+18:11:37 pops sampled on 1/3 towers (total 94) at round 5
+18:11:37   start round                                  -> start     money   353 | round  5 | lives   1 | r=+1.00
+18:11:39   buy beast_handler @slot 21                   -> place_ok  money    83 | round  5 | lives   1 | r=+0.21
+18:11:49   start round                                  -> start     money   272 | round  6 | lives   1 | r=+1.00
+18:11:50   buy beast_handler @slot 12                   -> place_ok  money     2 | round  6 | lives   1 | r=+0.30
+18:11:52   targeting: cycled 1 mermonkey                -> target_ok money     2 | round  6 | lives   1 | r=+0.09
+18:11:54   targeting: cycled 1 mermonkey                -> target_ok money     2 | round  6 | lives   1 | r=+0.09
+18:12:03   start round                                  -> start     money   194 | round  7 | lives   1 | r=+1.00
+18:12:17   start round                                  -> start     money   476 | round  8 | lives   1 | r=+1.00
+18:12:21   upgrade mermonkey@slot 8 path 3 -> tier 2    -> upg_ok    money   176 | round  8 | lives   1 | r=+0.21
+18:12:25   targeting: cycled 2 skywarden                -> target_ok money   176 | round  8 | lives   1 | r=+0.05
+18:12:28   targeting: cycled 2 skywarden                -> target_ok money   176 | round  8 | lives   1 | r=+0.05
+18:12:42   start round                                  -> start     money   435 | round  9 | lives   1 | r=+1.00
+18:12:44   buy glue_gunner @slot 1                      -> place_ok  money   190 | round  9 | lives   1 | r=+0.30
+18:12:48   upgrade beast_handler@slot 21 path 2 -> tier 1 -> upg_ok    money     0 | round  9 | lives   1 | r=+0.15
+18:13:20 pops sampled on 4/6 towers (total 1017) at round 10
+18:13:20   start round                                  -> start     money   266 | round 10 | lives   1 | r=+1.00
+18:13:21   buy dart_monkey @slot 9                      -> place_ok  money    51 | round 10 | lives   1 | r=+0.21
+18:13:23   targeting: cycled 1 dart_monkey              -> target_ok money    51 | round 10 | lives   1 | r=+0.07
+18:13:25   targeting: cycled 1 mermonkey                -> target_ok money    51 | round 10 | lives   1 | r=+0.09
+18:13:34   start round                                  -> start     money   319 | round 11 | lives   1 | r=+1.00
+18:13:36   buy skywarden @slot 3                        -> place_ok  money    99 | round 11 | lives   1 | r=+0.30
+18:13:38   targeting: cycled 1 mermonkey                -> target_ok money    99 | round 11 | lives   1 | r=+0.08
+18:13:43   targeting: cycled 3 skywarden                -> target_ok money    99 | round 11 | lives   1 | r=+0.05
+18:13:46   upgrade dart_monkey@slot 9 path 3 -> tier 1  -> upg_ok    money     4 | round 11 | lives   1 | r=+0.11
+18:13:53   start round                                  -> start     money   169 | round 12 | lives   1 | r=+1.00
+18:13:55   targeting: cycled 1 mermonkey                -> target_ok money   169 | round 12 | lives   1 | r=+0.08
+18:13:56   targeting: cycled 1 mermonkey                -> target_ok money   169 | round 12 | lives   1 | r=+0.08
+18:14:00   upgrade glue_gunner@slot 1 path 2 -> tier 1  -> upg_ok    money    59 | round 12 | lives   1 | r=+0.17
+18:14:15   start round                                  -> start     money   417 | round 13 | lives   1 | r=+1.00
+18:14:18   upgrade mermonkey@slot 8 path 2 -> tier 2    -> upg_ok    money   172 | round 13 | lives   1 | r=+0.17
+18:14:22   upgrade dart_monkey@slot 9 path 1 -> tier 1  -> upg_ok    money    22 | round 13 | lives   1 | r=+0.11
+18:14:24   targeting: cycled 1 mermonkey                -> target_ok money    22 | round 13 | lives   1 | r=+0.07
+18:14:26   targeting: cycled 1 mermonkey                -> target_ok money    22 | round 13 | lives   1 | r=+0.07
+18:14:33   start round                                  -> start     money   282 | round 14 | lives   1 | r=+1.00
+18:15:02 pops sampled on 5/8 towers (total 1527) at round 15
+18:15:02   start round                                  -> start     money   468 | round 15 | lives   1 | r=+1.00
+18:15:12   start round                                  -> start     money   819 | round 16 | lives   1 | r=+1.00
+18:15:12   forced buy (spend rule, new-type trial or must-have upgrade): bank $819
+18:15:13 new-type trial done: mortar is on the board
+18:15:13   buy mortar @slot 26                          -> place_ok  money   169 | round 16 | lives   1 | r=+0.30
+18:15:20   start round                                  -> start     money   467 | round 17 | lives   1 | r=+1.00
+18:15:23   upgrade skywarden@slot 7 path 3 -> tier 2    -> upg_ok    money   197 | round 17 | lives   1 | r=+0.11
+18:15:28   upgrade skywarden@slot 3 path 2 -> tier 1    -> upg_ok    money     7 | round 17 | lives   1 | r=+0.12
+18:15:29   targeting: cycled 1 glue_gunner              -> target_ok money     7 | round 17 | lives   1 | r=+0.09
+18:15:31   targeting: cycled 1 glue_gunner              -> target_ok money     7 | round 17 | lives   1 | r=+0.09
+18:15:37   start round                                  -> start     money   284 | round 18 | lives   1 | r=+1.00
+18:15:39   buy skywarden @slot 0                        -> place_ok  money    64 | round 18 | lives   1 | r=+0.00
+18:15:41   targeting: cycled 1 dart_monkey              -> target_ok money    64 | round 18 | lives   1 | r=+0.00
+18:15:43   targeting: cycled 1 mermonkey                -> target_ok money    64 | round 18 | lives   1 | r=+0.00
+18:15:49   start round                                  -> start     money   231 | round 19 | lives   1 | r=+1.00
+18:15:53   upgrade dart_monkey@slot 9 path 1 -> tier 2  -> upg_ok    money    16 | round 19 | lives   1 | r=+0.00
+18:15:55   targeting: cycled 1 glue_gunner              -> target_ok money    16 | round 19 | lives   1 | r=+0.00
+18:16:37 pops sampled on 8/10 towers (total 2525) at round 20
+18:16:37   start round                                  -> start     money   351 | round 20 | lives   1 | r=+1.00
+18:16:45   start round                                  -> start     money   684 | round 21 | lives   1 | r=+1.00
+18:17:01   start round                                  -> start     money  1346 | round 22 | lives   1 | r=+1.00
+18:17:02   buy beast_handler @slot 10                   -> place_ok  money  1076 | round 22 | lives   1 | r=+0.00
+18:17:04   buy dart_monkey @slot 20                     -> place_ok  money   861 | round 22 | lives   1 | r=+0.00
+18:17:06   buy tack_shooter @slot 17                    -> place_ok  money   581 | round 22 | lives   1 | r=+0.00
+18:17:10   upgrade glue_gunner@slot 1 path 1 -> tier 1  -> upg_ok    money   366 | round 22 | lives   1 | r=+0.00
+18:17:14   upgrade mortar@slot 26 path 3 -> tier 1      -> upg_ok    money   151 | round 22 | lives   1 | r=+0.15
+18:17:20   targeting: cycled 4 skywarden                -> target_ok money   151 | round 22 | lives   1 | r=+0.00
+18:18:19 pops sampled on 8/13 towers (total 2442) at round 22
+18:18:19 review map: clicking Continue at (2666, 1548)
+18:18:21   start round                                  -> start     money   243 | round 22 | lives   0 | r=-46.50
+18:18:23 ep   10 | rounds  22 (avg10 13.3, best 35) | defeat    |   76 steps |   533s | eps 0.90 | place 13/13 upg 14/14
+18:18:23 pops (last sample): 3100 total over 9 towers | top: mermonkey@8[022] 1598 pops (53/$k/rd), beast_handler@12[000] 406 pops (107/$k/rd), skywarden@3[010] 297 pops (60/$k/rd), mortar@26[001] 281 pops (46/$k/rd) | lost in the first round, so only the spots were judged: beast_handler@10 0 pops, dart_monkey@20 0 pops | opening mermonkey|8 + skywarden|7: got past it | below tier 3: 10 towers punished (-0.5 each): mermonkey@8, skywarden@7, skywarden@16, beast_handler@21, beast_handler@12, glue_gunner@1, dart_monkey@9, skywarden@3, mortar@26, skywarden@0 | outcome: +1.77 over 9 towers (best beast_handler@12)
+18:18:23 on the defeat screen - starting a new game
+18:18:27 defeat screen: clicking Restart at (1253, 1338)
+18:18:29 defeat screen: confirming restart at (1730, 1215)
+18:18:34 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+18:18:34 new game started: money 650, lives 1
+18:18:34 opening: mermonkey -> slot 6 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:18:36   buy mermonkey @slot 6                        -> place_ok  money   325 | round  0 | lives   1 | r=+0.30
+18:18:36 opening: wizard_monkey -> slot 0 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:18:38   buy wizard_monkey @slot 0                    -> place_ok  money    55 | round  0 | lives   1 | r=+0.30
+18:18:40   targeting: cycled 1 mermonkey                -> target_ok money    55 | round  0 | lives   1 | r=+0.07
+18:18:55   start round                                  -> start     money   218 | round  1 | lives   1 | r=+1.00
+18:18:56   buy dart_monkey @slot 19                     -> place_ok  money     3 | round  1 | lives   1 | r=+0.21
+18:18:58   targeting: cycled 1 wizard_monkey            -> target_ok money     3 | round  1 | lives   1 | r=+0.09
+18:19:00   targeting: cycled 1 wizard_monkey            -> target_ok money     3 | round  1 | lives   1 | r=+0.09
+18:19:14   start round                                  -> start     money   185 | round  2 | lives   1 | r=+1.00
+18:19:18   upgrade dart_monkey@slot 19 path 2 -> tier 1 -> upg_ok    money    75 | round  2 | lives   1 | r=+0.13
+18:19:20   targeting: cycled 1 wizard_monkey            -> target_ok money    75 | round  2 | lives   1 | r=+0.08
+18:19:22   targeting: cycled 1 mermonkey                -> target_ok money    75 | round  2 | lives   1 | r=+0.07
+18:19:36   start round                                  -> start     money   275 | round  3 | lives   1 | r=+1.00
+18:19:37   targeting: cycled 1 dart_monkey              -> target_ok money   275 | round  3 | lives   1 | r=+0.06
+18:19:39   buy wizard_monkey @slot 18                   -> place_ok  money     5 | round  3 | lives   1 | r=+0.30
+18:19:43   targeting: cycled 2 wizard_monkey            -> target_ok money     5 | round  3 | lives   1 | r=+0.08
+18:19:57   start round                                  -> start     money   204 | round  4 | lives   1 | r=+1.00
+18:19:59   targeting: cycled 1 dart_monkey              -> target_ok money   204 | round  4 | lives   1 | r=+0.06
+18:20:03   upgrade dart_monkey@slot 19 path 3 -> tier 1 -> upg_ok    money   109 | round  4 | lives   1 | r=+0.11
+18:20:07   targeting: cycled 2 wizard_monkey            -> target_ok money   109 | round  4 | lives   1 | r=+0.08
+18:20:39 pops sampled on 4/4 towers (total 518) at round 5
+18:20:39   start round                                  -> start     money   423 | round  5 | lives   1 | r=+1.00
+18:20:43   upgrade wizard_monkey@slot 0 path 1 -> tier 1 -> upg_ok    money   233 | round  5 | lives   1 | r=+0.15
+18:20:47   upgrade mermonkey@slot 6 path 1 -> tier 1    -> upg_ok    money    73 | round  5 | lives   1 | r=+0.17
+18:20:49   targeting: cycled 1 dart_monkey              -> target_ok money    73 | round  5 | lives   1 | r=+0.06
+18:20:51   targeting: cycled 1 dart_monkey              -> target_ok money    73 | round  5 | lives   1 | r=+0.06
+18:21:00   start round                                  -> start     money   262 | round  6 | lives   1 | r=+1.00
+18:21:02 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+18:21:04 slot 11 refused the click - placed 140 px away at (970,1587) on try 2
+18:21:04   buy glue_gunner @slot 11                     -> place_ok  money    17 | round  6 | lives   1 | r=+0.30
+18:21:07   targeting: cycled 2 wizard_monkey            -> target_ok money    17 | round  6 | lives   1 | r=+0.07
+18:21:09   targeting: cycled 1 mermonkey                -> target_ok money    17 | round  6 | lives   1 | r=+0.07
+18:21:19   start round                                  -> start     money   209 | round  7 | lives   1 | r=+1.00
+18:21:23   upgrade glue_gunner@slot 11 path 2 -> tier 1 -> upg_ok    money    99 | round  7 | lives   1 | r=+0.15
+18:21:24   targeting: cycled 1 glue_gunner              -> target_ok money    99 | round  7 | lives   1 | r=+0.08
+18:21:26   targeting: cycled 1 mermonkey                -> target_ok money    99 | round  7 | lives   1 | r=+0.06
+18:21:40   start round                                  -> start     money   381 | round  8 | lives   1 | r=+1.00
+18:21:42   buy engineer @slot 14                        -> place_ok  money     1 | round  8 | lives   1 | r=+0.21
+18:21:44   targeting: cycled 1 engineer                 -> target_ok money     1 | round  8 | lives   1 | r=+0.07
+18:21:48   targeting: cycled 2 wizard_monkey            -> target_ok money     1 | round  8 | lives   1 | r=+0.07
+18:22:02   start round                                  -> start     money   260 | round  9 | lives   1 | r=+1.00
+18:22:05   upgrade mermonkey@slot 6 path 3 -> tier 1    -> upg_ok    money    45 | round  9 | lives   1 | r=+0.17
+18:22:09   targeting: cycled 2 wizard_monkey            -> target_ok money    45 | round  9 | lives   1 | r=+0.07
+18:22:11   targeting: cycled 1 engineer                 -> target_ok money    45 | round  9 | lives   1 | r=+0.07
+18:22:42 pops sampled on 3/6 towers (total 536) at round 10
+18:22:42   start round                                  -> start     money   311 | round 10 | lives   1 | r=+1.00
+18:22:43   buy tack_shooter @slot 3                     -> place_ok  money    31 | round 10 | lives   1 | r=+0.30
+18:22:47   targeting: cycled 2 wizard_monkey            -> target_ok money    31 | round 10 | lives   1 | r=+0.07
+18:22:49   targeting: cycled 1 glue_gunner              -> target_ok money    31 | round 10 | lives   1 | r=+0.08
+18:22:57   start round                                  -> start     money   299 | round 11 | lives   1 | r=+1.00
+18:22:59   buy glue_gunner @slot 8                      -> place_ok  money    54 | round 11 | lives   1 | r=+0.30
+18:23:03   targeting: cycled 2 glue_gunner              -> target_ok money    54 | round 11 | lives   1 | r=+0.07
+18:23:05   targeting: cycled 1 engineer                 -> target_ok money    54 | round 11 | lives   1 | r=+0.07
+18:23:11   start round                                  -> start     money   219 | round 12 | lives   1 | r=+1.00
+18:23:15   upgrade tack_shooter@slot 3 path 3 -> tier 1 -> upg_ok    money    59 | round 12 | lives   1 | r=+0.13
+18:23:18   targeting: cycled 2 glue_gunner              -> target_ok money    59 | round 12 | lives   1 | r=+0.07
+18:23:32   start round                                  -> start     money   417 | round 13 | lives   1 | r=+1.00
+18:23:37   upgrade mermonkey@slot 6 path 3 -> tier 2    -> upg_ok    money   117 | round 13 | lives   1 | r=+0.15
+18:23:41   targeting: cycled 2 wizard_monkey            -> target_ok money   117 | round 13 | lives   1 | r=+0.07
+18:23:46   upgrade tack_shooter@slot 3 path 2 -> tier 1 -> upg_ok    money     7 | round 13 | lives   1 | r=+0.13
+18:23:48   targeting: cycled 1 tack_shooter             -> target_ok money     7 | round 13 | lives   1 | r=+0.09
+18:23:56   start round                                  -> start     money   267 | round 14 | lives   1 | r=+1.00
+18:24:23 pops sampled on 7/8 towers (total 1853) at round 15
+18:24:23   start round                                  -> start     money   453 | round 15 | lives   1 | r=+1.00
+18:24:33   start round                                  -> start     money   804 | round 16 | lives   1 | r=+1.00
+18:24:40   start round                                  -> start     money  1102 | round 17 | lives   1 | r=+1.00
+18:24:47   start round                                  -> start     money  1379 | round 18 | lives   1 | r=+1.00
+18:24:53   start round                                  -> start     money  1546 | round 19 | lives   1 | r=+1.00
+18:25:29 pops sampled on 4/8 towers (total 2300) at round 20
+18:25:29   start round                                  -> start     money  1881 | round 20 | lives   1 | r=+1.00
+18:25:38   start round                                  -> start     money  2214 | round 21 | lives   1 | r=+1.00
+18:25:54   start round                                  -> start     money  2876 | round 22 | lives   1 | r=+1.00
+18:26:37 pops sampled on 6/8 towers (total 3294) at round 22
+18:26:37 review map: clicking Continue at (2666, 1548)
+18:26:40   start round                                  -> start     money  2876 | round 22 | lives   0 | r=-46.50
+18:26:41 ep   11 | rounds  22 (avg10 15.2, best 35) | defeat    |   66 steps |   498s | eps 0.90 | place 8/8 upg 9/9
+18:26:41 pops (last sample): 3260 total over 6 towers | top: wizard_monkey@0[100] 1130 pops (107/$k/rd), dart_monkey@19[011] 835 pops (90/$k/rd), tack_shooter@3[011] 818 pops (114/$k/rd), mermonkey@6[102] 272 pops (12/$k/rd) | opening mermonkey|6 + wizard_monkey|0: got past it | below tier 3: 8 towers punished (-0.5 each): mermonkey@6, wizard_monkey@0, dart_monkey@19, wizard_monkey@18, glue_gunner@11, engineer@14, tack_shooter@3, glue_gunner@8 | outcome: +1.33 over 6 towers (best tack_shooter@3)
+18:26:41 on the defeat screen - starting a new game
+18:26:46 defeat screen: clicking Restart at (1253, 1338)
+18:26:47 defeat screen: confirming restart at (1730, 1215)
+18:26:52 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy spike_factory (slot 21 is kept free for it)
+18:26:52 new game started: money 650, lives 1
+18:26:52 opening: mortar -> slot 22 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:26:54   buy mortar @slot 22                          -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+18:27:13 pops sampled on 1/1 towers (total 29) at round 0
+18:27:13 review map: clicking Continue at (2666, 1548)
+18:27:15   start round                                  -> start     money    29 | round  0 | lives   0 | r=-57.50
+18:27:16 ep   12 | rounds   0 (avg10 15.2, best 35) | defeat    |    2 steps |    36s | eps 0.90 | place 1/1 upg 0/0
+18:27:16 no pop readings | lost in the first round, so only the spots were judged: mortar@22 29 pops | opening mortar|22: lost within the first rounds
+18:27:17 on the defeat screen - starting a new game
+18:27:21 defeat screen: clicking Restart at (1437, 1338)
+18:27:23 defeat screen: confirming restart at (1730, 1215)
+18:27:28 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_ace (slot 27 is kept free for it)
+18:27:28 new game started: money 650, lives 1
+18:27:28 opening: wizard_monkey -> slot 3 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:27:29   buy wizard_monkey @slot 3                    -> place_ok  money   380 | round  0 | lives   1 | r=+0.30
+18:27:29   forced buy (the bank covers every upgrade on offer and it chose to start the round instead): bank $380
+18:27:33   upgrade wizard_monkey@slot 3 path 2 -> tier 1 -> upg_ok    money    55 | round  0 | lives   1 | r=+0.15
+18:27:35   targeting: cycled 1 wizard_monkey            -> target_ok money    55 | round  0 | lives   1 | r=+0.07
+18:27:37   targeting: cycled 1 wizard_monkey            -> target_ok money    55 | round  0 | lives   1 | r=+0.06
+18:28:01 pops sampled on 1/1 towers (total 52) at round 0
+18:28:01 review map: clicking Continue at (2666, 1548)
+18:28:04   start round                                  -> start     money   107 | round  0 | lives   0 | r=-57.50
+18:28:05 ep   13 | rounds   0 (avg10 15.2, best 35) | defeat    |    5 steps |    48s | eps 0.90 | place 1/1 upg 1/1
+18:28:05 no pop readings | lost in the first round, so only the spots were judged: wizard_monkey@3 52 pops | opening wizard_monkey|3: lost within the first rounds
+18:28:05 on the defeat screen - starting a new game
+18:28:09 defeat screen: clicking Restart at (1437, 1338)
+18:28:11 defeat screen: confirming restart at (1730, 1215)
+18:28:16 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+18:28:16 new game started: money 650, lives 1
+18:28:16 opening: boomerang -> slot 6 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:28:18   buy boomerang @slot 6                        -> place_ok  money   310 | round  0 | lives   1 | r=+0.21
+18:28:18 opening: dart_monkey -> slot 14 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:28:20   buy dart_monkey @slot 14                     -> place_ok  money    95 | round  0 | lives   1 | r=+0.30
+18:28:21   targeting: cycled 1 boomerang                -> target_ok money    95 | round  0 | lives   1 | r=+0.11
+18:28:25   upgrade dart_monkey@slot 14 path 3 -> tier 1 -> upg_ok    money     0 | round  0 | lives   1 | r=+0.10
+18:28:27   targeting: cycled 1 dart_monkey              -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+18:28:42   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+18:28:44   targeting: cycled 1 boomerang                -> target_ok money   163 | round  1 | lives   1 | r=+0.11
+18:28:47   upgrade dart_monkey@slot 14 path 1 -> tier 1 -> upg_ok    money    13 | round  1 | lives   1 | r=+0.09
+18:28:49   targeting: cycled 1 boomerang                -> target_ok money    13 | round  1 | lives   1 | r=+0.10
+18:29:03   start round                                  -> start     money   195 | round  2 | lives   1 | r=+1.00
+18:29:05   targeting: cycled 1 boomerang                -> target_ok money   195 | round  2 | lives   1 | r=+0.09
+18:29:09   upgrade boomerang@slot 6 path 2 -> tier 1    -> upg_ok    money     5 | round  2 | lives   1 | r=+0.21
+18:29:11   targeting: cycled 1 boomerang                -> target_ok money     5 | round  2 | lives   1 | r=+0.09
+18:29:25   start round                                  -> start     money   205 | round  3 | lives   1 | r=+1.00
+18:29:27   targeting: cycled 1 boomerang                -> target_ok money   205 | round  3 | lives   1 | r=+0.09
+18:29:31   upgrade boomerang@slot 6 path 3 -> tier 1    -> upg_ok    money    95 | round  3 | lives   1 | r=+0.15
+18:29:33   targeting: cycled 1 dart_monkey              -> target_ok money    95 | round  3 | lives   1 | r=+0.06
+18:29:47   start round                                  -> start     money   294 | round  4 | lives   1 | r=+1.00
+18:29:49   buy dart_monkey @slot 13                     -> place_ok  money    79 | round  4 | lives   1 | r=+0.30
+18:29:50   targeting: cycled 1 boomerang                -> target_ok money    79 | round  4 | lives   1 | r=+0.08
+18:29:52   targeting: cycled 1 boomerang                -> target_ok money    79 | round  4 | lives   1 | r=+0.08
+18:30:22 pops sampled on 3/3 towers (total 518) at round 5
+18:30:22   start round                                  -> start     money   393 | round  5 | lives   1 | r=+1.00
+18:30:24   buy beast_handler @slot 4                    -> place_ok  money   123 | round  5 | lives   1 | r=+0.30
+18:30:26   targeting: cycled 1 boomerang                -> target_ok money   123 | round  5 | lives   1 | r=+0.08
+18:30:30   upgrade dart_monkey@slot 13 path 2 -> tier 1 -> upg_ok    money    13 | round  5 | lives   1 | r=+0.12
+18:30:38   start round                                  -> start     money   202 | round  6 | lives   1 | r=+1.00
+18:30:42   upgrade beast_handler@slot 4 path 2 -> tier 1 -> upg_ok    money    12 | round  6 | lives   1 | r=+0.13
+18:30:45   targeting: cycled 2 dart_monkey              -> target_ok money    12 | round  6 | lives   1 | r=+0.06
+18:30:49   targeting: cycled 2 dart_monkey              -> target_ok money    12 | round  6 | lives   1 | r=+0.05
+18:30:59   start round                                  -> start     money   204 | round  7 | lives   1 | r=+1.00
+18:31:02 beast_handler on slot 4: its water path was refused with $204 in the bank - no water in range there, not tried again on that slot
+18:31:02   upgrade beast_handler@slot 4 path 1 -> tier 1 -> upg_fail  money   204 | round  7 | lives   1 | r=+0.12
+18:31:03   targeting: cycled 1 boomerang                -> target_ok money   204 | round  7 | lives   1 | r=+0.07
+18:31:07   targeting: cycled 2 dart_monkey              -> target_ok money   204 | round  7 | lives   1 | r=+0.05
+18:31:21   start round                                  -> start     money   486 | round  8 | lives   1 | r=+1.00
+18:31:23   buy druid @slot 18                           -> place_ok  money    56 | round  8 | lives   1 | r=+0.30
+18:31:26   targeting: cycled 2 dart_monkey              -> target_ok money    56 | round  8 | lives   1 | r=+0.05
+18:31:28   targeting: cycled 1 druid                    -> target_ok money    56 | round  8 | lives   1 | r=+0.07
+18:31:42   start round                                  -> start     money   315 | round  9 | lives   1 | r=+1.00
+18:31:44   buy beast_handler @slot 5                    -> place_ok  money    45 | round  9 | lives   1 | r=+0.30
+18:31:46   targeting: cycled 1 boomerang                -> target_ok money    45 | round  9 | lives   1 | r=+0.07
+18:31:49   targeting: cycled 2 dart_monkey              -> target_ok money    45 | round  9 | lives   1 | r=+0.05
+18:32:19 pops sampled on 5/6 towers (total 1020) at round 10
+18:32:19   start round                                  -> start     money   311 | round 10 | lives   1 | r=+1.00
+18:32:21   buy skywarden @slot 10                       -> place_ok  money    91 | round 10 | lives   1 | r=+0.21
+18:32:30   start round                                  -> start     money   359 | round 11 | lives   1 | r=+1.00
+18:32:32   buy dart_monkey @slot 19                     -> place_ok  money   144 | round 11 | lives   1 | r=+0.17
+18:32:36   upgrade druid@slot 18 path 3 -> tier 1       -> upg_ok    money    34 | round 11 | lives   1 | r=+0.21
+18:32:37   targeting: cycled 1 boomerang                -> target_ok money    34 | round 11 | lives   1 | r=+0.07
+18:32:39   targeting: cycled 1 boomerang                -> target_ok money    34 | round 11 | lives   1 | r=+0.07
+18:32:46   start round                                  -> start     money   199 | round 12 | lives   1 | r=+1.00
+18:32:47   targeting: cycled 1 skywarden                -> target_ok money   199 | round 12 | lives   1 | r=+0.05
+18:32:51   upgrade skywarden@slot 10 path 1 -> tier 1   -> upg_ok    money    49 | round 12 | lives   1 | r=+0.09
+18:33:06   start round                                  -> start     money   407 | round 13 | lives   1 | r=+1.00
+18:33:08 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+18:33:09 slot 11 refused the click - placed 140 px away at (970,1587) on try 2
+18:33:09   buy dart_monkey @slot 11                     -> place_ok  money   192 | round 13 | lives   1 | r=+0.21
+18:33:18   start round                                  -> start     money   452 | round 14 | lives   1 | r=+1.00
+18:33:48 pops sampled on 9/9 towers (total 1788) at round 15
+18:33:48   start round                                  -> start     money   638 | round 15 | lives   1 | r=+1.00
+18:33:58   start round                                  -> start     money   989 | round 16 | lives   1 | r=+1.00
+18:34:04   start round                                  -> start     money  1287 | round 17 | lives   1 | r=+1.00
+18:34:11   start round                                  -> start     money  1564 | round 18 | lives   1 | r=+1.00
+18:34:48 pops sampled on 8/9 towers (total 2307) at round 18
+18:34:48 review map: clicking Continue at (2666, 1548)
+18:34:50   start round                                  -> start     money  1604 | round 18 | lives   0 | r=-48.50
+18:34:51 ep   14 | rounds  18 (avg10 14.8, best 35) | defeat    |   59 steps |   406s | eps 0.90 | place 9/9 upg 8/9
+18:34:51 pops (last sample): 2329 total over 9 towers | top: boomerang@6[011] 1250 pops (103/$k/rd), beast_handler@4[010] 380 pops (59/$k/rd), dart_monkey@13[010] 303 pops (62/$k/rd), dart_monkey@19[000] 166 pops (97/$k/rd) | opening boomerang|6 + dart_monkey|14: got past it | 0 pops: 1 tower punished (-1.00 in all): dart_monkey@11 (-1.00, $215) | below tier 3: 9 towers punished (-0.5 each): boomerang@6, dart_monkey@14, dart_monkey@13, beast_handler@4, druid@18, beast_handler@5, skywarden@10, dart_monkey@19, dart_monkey@11 | outcome: +1.57 over 8 towers (best boomerang@6)
+18:34:52 on the defeat screen - starting a new game
+18:34:56 defeat screen: clicking Restart at (1253, 1338)
+18:34:57 defeat screen: confirming restart at (1730, 1215)
+18:35:03 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_village (slot 27 is kept free for it)
+18:35:03 new game started: money 650, lives 1
+18:35:03 opening: glue_gunner -> slot 4 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:35:04   buy glue_gunner @slot 4                      -> place_ok  money   405 | round  0 | lives   1 | r=+0.30
+18:35:04 opening: mermonkey -> slot 6 (its own pick; this spot got past the opening in 67% of 1 games; with the tower(s) already down: 67%)
+18:35:06   buy mermonkey @slot 6                        -> place_ok  money    80 | round  0 | lives   1 | r=+0.21
+18:35:08   targeting: cycled 1 mermonkey                -> target_ok money    80 | round  0 | lives   1 | r=+0.06
+18:35:10   targeting: cycled 1 mermonkey                -> target_ok money    80 | round  0 | lives   1 | r=+0.06
+18:35:33 pops sampled on 1/2 towers (total 17) at round 0
+18:35:33 review map: clicking Continue at (2666, 1548)
+18:35:35   start round                                  -> start     money    97 | round  0 | lives   0 | r=-57.50
+18:35:37 ep   15 | rounds   0 (avg10 14.7, best 35) | defeat    |    5 steps |    46s | eps 0.90 | place 2/2 upg 0/0
+18:35:37 no pop readings | lost in the first round, so only the spots were judged: mermonkey@6 17 pops | opening glue_gunner|4 + mermonkey|6: lost within the first rounds
+18:35:37 on the defeat screen - starting a new game
+18:35:41 defeat screen: clicking Restart at (1437, 1338)
+18:35:43 defeat screen: confirming restart at (1730, 1215)
+18:35:48 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy dartling (slot 21 is kept free for it)
+18:35:48 new game started: money 650, lives 1
+18:35:48 opening: ninja_monkey -> slot 4 (its own pick; this spot got past the opening in 67% of 1 games; with the tower(s) already down: 67%)
+18:35:50   buy ninja_monkey @slot 4                     -> place_ok  money   220 | round  0 | lives   1 | r=+0.21
+18:35:50 opening: dart_monkey -> slot 6 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:35:52   buy dart_monkey @slot 6                      -> place_ok  money     5 | round  0 | lives   1 | r=+0.30
+18:35:53   targeting: cycled 1 ninja_monkey             -> target_ok money     5 | round  0 | lives   1 | r=+0.09
+18:35:55   targeting: cycled 1 ninja_monkey             -> target_ok money     5 | round  0 | lives   1 | r=+0.08
+18:36:06   start round                                  -> start     money   168 | round  1 | lives   1 | r=+1.00
+18:36:10   upgrade dart_monkey@slot 6 path 2 -> tier 1  -> upg_ok    money    58 | round  1 | lives   1 | r=+0.11
+18:36:12   targeting: cycled 1 ninja_monkey             -> target_ok money    58 | round  1 | lives   1 | r=+0.08
+18:36:26   start round                                  -> start     money   240 | round  2 | lives   1 | r=+1.00
+18:36:27   targeting: cycled 1 ninja_monkey             -> target_ok money   240 | round  2 | lives   1 | r=+0.08
+18:36:29   buy skywarden @slot 0                        -> place_ok  money    20 | round  2 | lives   1 | r=+0.21
+18:36:31   targeting: cycled 1 ninja_monkey             -> target_ok money    20 | round  2 | lives   1 | r=+0.07
+18:36:45   start round                                  -> start     money   220 | round  3 | lives   1 | r=+1.00
+18:36:56   start round                                  -> start     money   419 | round  4 | lives   1 | r=+1.00
+18:36:59   upgrade ninja_monkey@slot 4 path 3 -> tier 1 -> upg_ok    money    94 | round  4 | lives   1 | r=+0.30
+18:37:01   targeting: cycled 1 ninja_monkey             -> target_ok money    94 | round  4 | lives   1 | r=+0.07
+18:37:03   targeting: cycled 1 ninja_monkey             -> target_ok money    94 | round  4 | lives   1 | r=+0.07
+18:37:33 pops sampled on 3/3 towers (total 518) at round 5
+18:37:33   start round                                  -> start     money   408 | round  5 | lives   1 | r=+1.00
+18:37:35   buy glue_gunner @slot 10                     -> place_ok  money   163 | round  5 | lives   1 | r=+0.30
+18:37:39   upgrade skywarden@slot 0 path 3 -> tier 1    -> upg_ok    money     3 | round  5 | lives   1 | r=+0.10
+18:37:48   start round                                  -> start     money   192 | round  6 | lives   1 | r=+1.00
+18:37:57   start round                                  -> start     money   384 | round  7 | lives   1 | r=+1.00
+18:38:11   start round                                  -> start     money   666 | round  8 | lives   1 | r=+1.00
+18:38:15   upgrade ninja_monkey@slot 4 path 3 -> tier 2 -> upg_ok    money   181 | round  8 | lives   1 | r=+0.21
+18:38:17   targeting: cycled 1 dart_monkey              -> target_ok money   181 | round  8 | lives   1 | r=+0.05
+18:38:19   targeting: cycled 1 ninja_monkey             -> target_ok money   181 | round  8 | lives   1 | r=+0.07
+18:38:23   upgrade glue_gunner@slot 10 path 2 -> tier 1 -> upg_ok    money    71 | round  8 | lives   1 | r=+0.13
+18:38:37   start round                                  -> start     money   330 | round  9 | lives   1 | r=+1.00
+18:38:39   targeting: cycled 1 dart_monkey              -> target_ok money   330 | round  9 | lives   1 | r=+0.05
+18:38:43   upgrade ninja_monkey@slot 4 path 2 -> tier 1 -> upg_ok    money    60 | round  9 | lives   1 | r=+0.17
+18:38:45   targeting: cycled 1 glue_gunner              -> target_ok money    60 | round  9 | lives   1 | r=+0.07
+18:39:10 pops sampled on 3/4 towers (total 1141) at round 10
+18:39:10   start round                                  -> start     money   326 | round 10 | lives   1 | r=+1.00
+18:39:12   targeting: cycled 1 ninja_monkey             -> target_ok money   326 | round 10 | lives   1 | r=+0.07
+18:39:14   buy skywarden @slot 9                        -> place_ok  money   106 | round 10 | lives   1 | r=+0.30
+18:39:16   targeting: cycled 1 ninja_monkey             -> target_ok money   106 | round 10 | lives   1 | r=+0.07
+18:39:21   upgrade dart_monkey@slot 6 path 3 -> tier 1  -> upg_ok    money    11 | round 10 | lives   1 | r=+0.09
+18:39:30   start round                                  -> start     money   279 | round 11 | lives   1 | r=+1.00
+18:39:31   buy glue_gunner @slot 14                     -> place_ok  money    34 | round 11 | lives   1 | r=+0.30
+18:39:33   targeting: cycled 1 ninja_monkey             -> target_ok money    34 | round 11 | lives   1 | r=+0.06
+18:39:37   targeting: cycled 2 skywarden                -> target_ok money    34 | round 11 | lives   1 | r=+0.05
+18:39:43   start round                                  -> start     money   199 | round 12 | lives   1 | r=+1.00
+18:39:58   start round                                  -> start     money   557 | round 13 | lives   1 | r=+1.00
+18:40:00   buy bomb_shooter @slot 1                     -> place_ok  money   152 | round 13 | lives   1 | r=+0.30
+18:40:03   targeting: cycled 2 glue_gunner              -> target_ok money   152 | round 13 | lives   1 | r=+0.07
+18:40:05   targeting: cycled 1 bomb_shooter             -> target_ok money   152 | round 13 | lives   1 | r=+0.11
+18:40:09   upgrade skywarden@slot 0 path 1 -> tier 1    -> upg_ok    money     2 | round 13 | lives   1 | r=+0.09
+18:40:17   start round                                  -> start     money   262 | round 14 | lives   1 | r=+1.00
+18:40:41 pops sampled on 5/7 towers (total 1403) at round 15
+18:40:41   start round                                  -> start     money   448 | round 15 | lives   1 | r=+1.00
+18:40:51   start round                                  -> start     money   799 | round 16 | lives   1 | r=+1.00
+18:41:21 pops sampled on 6/7 towers (total 2216) at round 16
+18:41:21 review map: clicking Continue at (2666, 1548)
+18:41:23   start round                                  -> start     money   932 | round 16 | lives   0 | r=-49.50
+18:41:24 ep   16 | rounds  16 (avg10 12.8, best 35) | defeat    |   49 steps |   348s | eps 0.90 | place 7/7 upg 8/8
+18:41:24 pops (last sample): 2151 total over 5 towers | top: ninja_monkey@4[012] 1290 pops (50/$k/rd), skywarden@0[101] 536 pops (67/$k/rd), skywarden@9[000] 201 pops (131/$k/rd), bomb_shooter@1[000] 78 pops (48/$k/rd) | opening ninja_monkey|4 + dart_monkey|6: got past it | below tier 3: 7 towers punished (-0.5 each): ninja_monkey@4, dart_monkey@6, skywarden@0, glue_gunner@10, skywarden@9, glue_gunner@14, bomb_shooter@1 | outcome: +1.13 over 5 towers (best skywarden@9)
+18:41:25 on the defeat screen - starting a new game
+18:41:29 defeat screen: clicking Restart at (1253, 1338)
+18:41:31 defeat screen: confirming restart at (1730, 1215)
+18:41:36 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy bloonscrapper (slot 21 is kept free for it)
+18:41:36 new game started: money 650, lives 1
+18:41:36 opening: ice_monkey -> slot 16 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:41:38   buy ice_monkey @slot 16                      -> place_ok  money   220 | round  0 | lives   1 | r=+0.30
+18:41:42   upgrade ice_monkey@slot 16 path 2 -> tier 1  -> upg_ok    money     5 | round  0 | lives   1 | r=+0.21
+18:41:43   targeting: cycled 1 ice_monkey               -> target_ok money     5 | round  0 | lives   1 | r=+0.08
+18:41:45   targeting: cycled 1 ice_monkey               -> target_ok money     5 | round  0 | lives   1 | r=+0.08
+18:42:04 pops sampled on 0/1 towers (total 0) at round 0
+18:42:04 review map: clicking Continue at (2666, 1548)
+18:42:07   start round                                  -> start     money     6 | round  0 | lives   0 | r=-57.50
+18:42:08 ep   17 | rounds   0 (avg10 11.0, best 35) | defeat    |    5 steps |    43s | eps 0.90 | place 1/1 upg 1/1
+18:42:08 no pop readings | opening ice_monkey|16: lost within the first rounds
+18:42:08 on the defeat screen - starting a new game
+18:42:12 defeat screen: clicking Restart at (1437, 1338)
+18:42:14 defeat screen: confirming restart at (1730, 1215)
+18:42:19 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_ace (slot 27 is kept free for it)
+18:42:19 new game started: money 650, lives 1
+18:42:26   start round                                  -> start     money   650 | round  0 | lives   0 | r=-57.50
+18:42:28 ep   18 | rounds   0 (avg10 10.8, best 35) | defeat    |    1 steps |    20s | eps 0.90 | place 0/0 upg 0/0
+18:42:28 no pop readings
+18:42:28 on the defeat screen - starting a new game
+18:42:32 defeat screen: clicking Restart at (1437, 1338)
+18:42:34 defeat screen: confirming restart at (1730, 1215)
+18:42:39 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy spike_factory (slot 21 is kept free for it)
+18:42:39 new game started: money 650, lives 1
+18:42:39 opening: engineer -> slot 1 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:42:41   buy engineer @slot 1                         -> place_ok  money   270 | round  0 | lives   1 | r=+0.21
+18:42:41 opening: wizard_monkey -> slot 8 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:42:42   buy wizard_monkey @slot 8                    -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+18:42:44   targeting: cycled 1 engineer                 -> target_ok money     0 | round  0 | lives   1 | r=+0.07
+18:42:46   targeting: cycled 1 wizard_monkey            -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+18:42:55   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+18:42:57   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.06
+18:42:59   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.06
+18:43:13   start round                                  -> start     money   345 | round  2 | lives   1 | r=+1.00
+18:43:28   start round                                  -> start     money   545 | round  3 | lives   1 | r=+1.00
+18:43:30   buy tack_shooter @slot 6                     -> place_ok  money   265 | round  3 | lives   1 | r=+0.30
+18:43:33   upgrade wizard_monkey@slot 8 path 1 -> tier 1 -> upg_ok    money    75 | round  3 | lives   1 | r=+0.13
+18:43:35   targeting: cycled 1 engineer                 -> target_ok money    75 | round  3 | lives   1 | r=+0.07
+18:43:37   targeting: cycled 1 engineer                 -> target_ok money    75 | round  3 | lives   1 | r=+0.06
+18:43:47   start round                                  -> start     money   274 | round  4 | lives   1 | r=+1.00
+18:43:49   buy skywarden @slot 4                        -> place_ok  money    54 | round  4 | lives   1 | r=+0.21
+18:43:51   targeting: cycled 1 engineer                 -> target_ok money    54 | round  4 | lives   1 | r=+0.06
+18:43:53   targeting: cycled 1 tack_shooter             -> target_ok money    54 | round  4 | lives   1 | r=+0.08
+18:44:26 pops sampled on 3/4 towers (total 518) at round 5
+18:44:26   start round                                  -> start     money   368 | round  5 | lives   1 | r=+1.00
+18:44:27   buy mermonkey @slot 5                        -> place_ok  money    43 | round  5 | lives   1 | r=+0.30
+18:44:29   targeting: cycled 1 tack_shooter             -> target_ok money    43 | round  5 | lives   1 | r=+0.08
+18:44:31   targeting: cycled 1 wizard_monkey            -> target_ok money    43 | round  5 | lives   1 | r=+0.06
+18:44:40   start round                                  -> start     money   232 | round  6 | lives   1 | r=+1.00
+18:44:49   start round                                  -> start     money   424 | round  7 | lives   1 | r=+1.00
+18:44:53   upgrade tack_shooter@slot 6 path 1 -> tier 1 -> upg_ok    money   264 | round  7 | lives   1 | r=+0.21
+18:44:57   upgrade tack_shooter@slot 6 path 2 -> tier 1 -> upg_ok    money   154 | round  7 | lives   1 | r=+0.12
+18:45:11   start round                                  -> start     money   436 | round  8 | lives   1 | r=+1.00
+18:45:13   buy wizard_monkey @slot 10                   -> place_ok  money   166 | round  8 | lives   1 | r=+0.21
+18:45:14   targeting: cycled 1 engineer                 -> target_ok money   166 | round  8 | lives   1 | r=+0.06
+18:45:18   upgrade mermonkey@slot 5 path 1 -> tier 1    -> upg_ok    money     6 | round  8 | lives   1 | r=+0.15
+18:45:22   targeting: cycled 2 wizard_monkey            -> target_ok money     6 | round  8 | lives   1 | r=+0.06
+18:45:35   start round                                  -> start     money   265 | round  9 | lives   1 | r=+1.00
+18:45:37   buy dart_monkey @slot 12                     -> place_ok  money    50 | round  9 | lives   1 | r=+0.30
+18:45:41   targeting: cycled 2 wizard_monkey            -> target_ok money    50 | round  9 | lives   1 | r=+0.06
+18:45:43   targeting: cycled 1 engineer                 -> target_ok money    50 | round  9 | lives   1 | r=+0.06
+18:46:16 pops sampled on 6/7 towers (total 1141) at round 10
+18:46:16   start round                                  -> start     money   316 | round 10 | lives   1 | r=+1.00
+18:46:17   targeting: cycled 1 dart_monkey              -> target_ok money   316 | round 10 | lives   1 | r=+0.05
+18:46:21   upgrade dart_monkey@slot 12 path 1 -> tier 1 -> upg_ok    money   166 | round 10 | lives   1 | r=+0.09
+18:46:23   targeting: cycled 1 tack_shooter             -> target_ok money   166 | round 10 | lives   1 | r=+0.08
+18:46:27   upgrade dart_monkey@slot 12 path 3 -> tier 1 -> upg_ok    money    71 | round 10 | lives   1 | r=+0.09
+18:46:36   start round                                  -> start     money   339 | round 11 | lives   1 | r=+1.00
+18:46:38   buy glue_gunner @slot 2                      -> place_ok  money    94 | round 11 | lives   1 | r=+0.30
+18:46:40   targeting: cycled 1 glue_gunner              -> target_ok money    94 | round 11 | lives   1 | r=+0.07
+18:46:42   targeting: cycled 1 mermonkey                -> target_ok money    94 | round 11 | lives   1 | r=+0.06
+18:46:48   start round                                  -> start     money   259 | round 12 | lives   1 | r=+1.00
+18:46:52   upgrade dart_monkey@slot 12 path 3 -> tier 2 -> upg_ok    money    44 | round 12 | lives   1 | r=+0.09
+18:46:54   targeting: cycled 1 engineer                 -> target_ok money    44 | round 12 | lives   1 | r=+0.06
+18:47:08   start round                                  -> start     money   402 | round 13 | lives   1 | r=+1.00
+18:47:10   buy sniper_monkey @slot 19                   -> place_ok  money    22 | round 13 | lives   1 | r=+0.30
+18:47:14   targeting: cycled 2 wizard_monkey            -> target_ok money    22 | round 13 | lives   1 | r=+0.06
+18:47:22   start round                                  -> start     money   282 | round 14 | lives   1 | r=+1.00
+18:47:53 pops sampled on 6/9 towers (total 1614) at round 15
+18:47:54   start round                                  -> start     money   468 | round 15 | lives   1 | r=+1.00
+18:48:03   start round                                  -> start     money   819 | round 16 | lives   1 | r=+1.00
+18:48:09   start round                                  -> start     money  1117 | round 17 | lives   1 | r=+1.00
+18:48:09   forced buy (spend rule, new-type trial or must-have upgrade): bank $1117
+18:48:11 new-type trial done: spike_factory is on the board
+18:48:11   buy spike_factory @slot 15                   -> place_ok  money    37 | round 17 | lives   1 | r=+0.30
+18:48:13   targeting: cycled 1 sniper_monkey            -> target_ok money    37 | round 17 | lives   1 | r=+0.11
+18:48:15   targeting: cycled 1 engineer                 -> target_ok money    37 | round 17 | lives   1 | r=+0.06
+18:48:21   start round                                  -> start     money   314 | round 18 | lives   1 | r=+1.00
+18:48:25   upgrade dart_monkey@slot 12 path 1 -> tier 2 -> upg_ok    money    99 | round 18 | lives   1 | r=+0.09
+18:48:27   targeting: cycled 1 engineer                 -> target_ok money    99 | round 18 | lives   1 | r=+0.06
+18:48:29   targeting: cycled 1 tack_shooter             -> target_ok money    99 | round 18 | lives   1 | r=+0.07
+18:48:35   start round                                  -> start     money   266 | round 19 | lives   1 | r=+1.00
+18:48:37   targeting: cycled 1 spike_factory            -> target_ok money   266 | round 19 | lives   1 | r=+0.30
+18:49:14 pops sampled on 7/10 towers (total 1796) at round 20
+18:49:14   start round                                  -> start     money   601 | round 20 | lives   1 | r=+1.00
+18:49:16   buy wizard_monkey @slot 20                   -> place_ok  money   331 | round 20 | lives   1 | r=+0.21
+18:49:18   buy beast_handler @slot 14                   -> place_ok  money    61 | round 20 | lives   1 | r=+0.16
+18:49:20   targeting: cycled 1 spike_factory            -> target_ok money    61 | round 20 | lives   1 | r=+0.00
+18:49:21   targeting: cycled 1 dart_monkey              -> target_ok money    61 | round 20 | lives   1 | r=+0.00
+18:49:30   start round                                  -> start     money   394 | round 21 | lives   1 | r=+1.00
+18:49:31   buy engineer @slot 18                        -> place_ok  money    14 | round 21 | lives   1 | r=+0.00
+18:49:33   targeting: cycled 1 spike_factory            -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+18:49:38   targeting: cycled 3 wizard_monkey            -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+18:49:53   start round                                  -> start     money   676 | round 22 | lives   1 | r=+1.00
+18:49:55   buy ninja_monkey @slot 7                     -> place_ok  money   246 | round 22 | lives   1 | r=+0.00
+18:49:59   upgrade tack_shooter@slot 6 path 2 -> tier 2 -> upg_ok    money     1 | round 22 | lives   1 | r=+0.00
+18:50:01   targeting: cycled 1 sniper_monkey            -> target_ok money     1 | round 22 | lives   1 | r=+0.00
+18:51:00 pops sampled on 9/14 towers (total 2766) at round 22
+18:51:01 review map: clicking Continue at (2666, 1548)
+18:51:03   start round                                  -> start     money     1 | round 22 | lives   0 | r=-46.50
+18:51:04 ep   19 | rounds  22 (avg10 10.0, best 35) | defeat    |   76 steps |   516s | eps 0.90 | place 14/14 upg 9/9
+18:51:04 pops (last sample): 3114 total over 11 towers | top: engineer@1[000] 1089 pops (125/$k/rd), wizard_monkey@8[100] 779 pops (74/$k/rd), skywarden@4[000] 523 pops (125/$k/rd), dart_monkey@12[202] 303 pops (31/$k/rd) | opening engineer|1 + wizard_monkey|8: got past it | 0 pops: 1 tower punished (-1.00 in all): wizard_monkey@20 (-1.00, $270) | below tier 3: 12 towers punished (-0.5 each): engineer@1, wizard_monkey@8, tack_shooter@6, skywarden@4, mermonkey@5, wizard_monkey@10, dart_monkey@12, glue_gunner@2, sniper_monkey@19, spike_factory@15, wizard_monkey@20, beast_handler@14 | outcome: +1.83 over 10 towers (best engineer@1)
+18:51:05 on the defeat screen - starting a new game
+18:51:09 defeat screen: clicking Restart at (1253, 1338)
+18:51:11 defeat screen: confirming restart at (1730, 1215)
+18:51:16 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy dartling (slot 21 is kept free for it)
+18:51:16 new game started: money 650, lives 1
+18:51:23   start round                                  -> start     money   650 | round  0 | lives   0 | r=-57.50
+18:51:24 ep   20 | rounds   0 (avg10 7.8, best 35) | defeat    |    1 steps |    20s | eps 0.90 | place 0/0 upg 0/0
+18:51:24 no pop readings
+18:51:25 on the defeat screen - starting a new game
+18:51:29 defeat screen: clicking Restart at (1437, 1338)
+18:51:31 defeat screen: confirming restart at (1730, 1215)
+18:51:36 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+18:51:36 new game started: money 650, lives 1
+18:51:43   start round                                  -> start     money   650 | round  0 | lives   0 | r=-57.50
+18:51:44 ep   21 | rounds   0 (avg10 5.6, best 35) | defeat    |    1 steps |    20s | eps 0.90 | place 0/0 upg 0/0
+18:51:44 no pop readings
+18:51:45 on the defeat screen - starting a new game
+18:51:49 defeat screen: clicking Restart at (1437, 1338)
+18:51:51 defeat screen: confirming restart at (1730, 1215)
+18:51:56 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy dartling (slot 21 is kept free for it)
+18:51:56 new game started: money 650, lives 1
+18:51:56 opening: mermonkey -> slot 6 (its own pick; this spot got past the opening in 50% of 2 games; with the tower(s) already down: 50%)
+18:51:57   buy mermonkey @slot 6                        -> place_ok  money   325 | round  0 | lives   1 | r=+0.17
+18:51:57 opening: desperado -> slot 11 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:51:59 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+18:52:01 slot 11 refused the click - placed 140 px away at (970,1587) on try 2
+18:52:01 new-type trial done: desperado is on the board (it counts as well as dartling: any type not bought lately does)
+18:52:01   buy desperado @slot 11                       -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+18:52:03   targeting: cycled 1 desperado                -> target_ok money     0 | round  0 | lives   1 | r=+0.08
+18:52:05   targeting: cycled 1 mermonkey                -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+18:52:20   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+18:52:24   upgrade mermonkey@slot 6 path 1 -> tier 1    -> upg_ok    money     3 | round  1 | lives   1 | r=+0.13
+18:52:25   targeting: cycled 1 desperado                -> target_ok money     3 | round  1 | lives   1 | r=+0.08
+18:52:27   targeting: cycled 1 desperado                -> target_ok money     3 | round  1 | lives   1 | r=+0.07
+18:52:45   start round                                  -> start     money   185 | round  2 | lives   1 | r=+1.00
+18:52:46   targeting: cycled 1 desperado                -> target_ok money   185 | round  2 | lives   1 | r=+0.07
+18:52:50   upgrade desperado@slot 11 path 2 -> tier 1   -> upg_ok    money    25 | round  2 | lives   1 | r=+0.30
+18:52:52   targeting: cycled 1 mermonkey                -> target_ok money    25 | round  2 | lives   1 | r=+0.06
+18:53:08   start round                                  -> start     money   225 | round  3 | lives   1 | r=+1.00
+18:53:10 placement at slot 16 (970,1587) was refused - trying 29 nearby valid spots
+18:53:17 slot 16 refused the click - placed 140 px away at (970,1447) on try 5
+18:53:17   buy skywarden @slot 16                       -> place_ok  money     5 | round  3 | lives   1 | r=+0.21
+18:53:19   targeting: cycled 1 desperado                -> target_ok money     5 | round  3 | lives   1 | r=+0.07
+18:53:21   targeting: cycled 1 desperado                -> target_ok money     5 | round  3 | lives   1 | r=+0.07
+18:53:35   start round                                  -> start     money   204 | round  4 | lives   1 | r=+1.00
+18:53:39   upgrade skywarden@slot 16 path 1 -> tier 1   -> upg_ok    money    54 | round  4 | lives   1 | r=+0.08
+18:53:41   targeting: cycled 1 skywarden                -> target_ok money    54 | round  4 | lives   1 | r=+0.05
+18:53:43   targeting: cycled 1 mermonkey                -> target_ok money    54 | round  4 | lives   1 | r=+0.06
+18:54:17 pops sampled on 1/3 towers (total 198) at round 5
+18:54:17   start round                                  -> start     money   368 | round  5 | lives   1 | r=+1.00
+18:54:18   buy glue_gunner @slot 5                      -> place_ok  money   123 | round  5 | lives   1 | r=+0.30
+18:54:20   targeting: cycled 1 glue_gunner              -> target_ok money   123 | round  5 | lives   1 | r=+0.07
+18:54:24   upgrade glue_gunner@slot 5 path 2 -> tier 1  -> upg_ok    money    13 | round  5 | lives   1 | r=+0.12
+18:54:26   targeting: cycled 1 skywarden                -> target_ok money    13 | round  5 | lives   1 | r=+0.05
+18:54:40   start round                                  -> start     money   202 | round  6 | lives   1 | r=+1.00
+18:54:42   targeting: cycled 1 desperado                -> target_ok money   202 | round  6 | lives   1 | r=+0.07
+18:54:44   targeting: cycled 1 mermonkey                -> target_ok money   202 | round  6 | lives   1 | r=+0.06
+18:54:48   upgrade skywarden@slot 16 path 2 -> tier 1   -> upg_ok    money    12 | round  6 | lives   1 | r=+0.11
+18:54:57   start round                                  -> start     money   204 | round  7 | lives   1 | r=+1.00
+18:54:59   targeting: cycled 1 desperado                -> target_ok money   204 | round  7 | lives   1 | r=+0.07
+18:55:01   targeting: cycled 1 glue_gunner              -> target_ok money   204 | round  7 | lives   1 | r=+0.06
+18:55:05   upgrade skywarden@slot 16 path 1 -> tier 2   -> upg_ok    money    14 | round  7 | lives   1 | r=+0.08
+18:55:20   start round                                  -> start     money   296 | round  8 | lives   1 | r=+1.00
+18:55:35   start round                                  -> start     money   555 | round  9 | lives   1 | r=+1.00
+18:56:05 pops sampled on 3/4 towers (total 1105) at round 9
+18:56:05 review map: clicking Continue at (2666, 1548)
+18:56:07   start round                                  -> start     money   670 | round  9 | lives   0 | r=-53.00
+18:56:08 ep   22 | rounds   9 (avg10 6.5, best 35) | defeat    |   36 steps |   264s | eps 0.90 | place 4/4 upg 6/6
+18:56:08 pops (last sample): 1105 total over 3 towers | top: skywarden@16[210] 449 pops (86/$k/rd), desperado@11[010] 354 pops (73/$k/rd), mermonkey@6[100] 302 pops (62/$k/rd) | opening mermonkey|6 + desperado|11: got past it | below tier 3: 4 towers punished (-0.5 each): mermonkey@6, desperado@11, skywarden@16, glue_gunner@5 | outcome: +0.80 over 3 towers (best skywarden@16)
+18:56:09 on the defeat screen - starting a new game
+18:56:13 defeat screen: clicking Restart at (1253, 1338)
+18:56:15 defeat screen: confirming restart at (1730, 1215)
+18:56:20 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+18:56:20 new game started: money 650, lives 1
+18:56:27   start round                                  -> start     money   650 | round  0 | lives   0 | r=-57.50
+18:56:28 ep   23 | rounds   0 (avg10 6.5, best 35) | defeat    |    1 steps |    20s | eps 0.90 | place 0/0 upg 0/0
+18:56:28 no pop readings
+18:56:29 on the defeat screen - starting a new game
+18:56:33 defeat screen: clicking Restart at (1437, 1338)
+18:56:34 defeat screen: confirming restart at (1730, 1215)
+18:56:39 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_village (slot 27 is kept free for it)
+18:56:39 new game started: money 650, lives 1
+18:56:39 opening: desperado -> slot 8 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:56:41   buy desperado @slot 8                        -> place_ok  money   325 | round  0 | lives   1 | r=+0.30
+18:56:41 opening: desperado -> slot 12 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+18:56:43   buy desperado @slot 12                       -> place_ok  money     0 | round  0 | lives   1 | r=+0.21
+18:56:46   targeting: cycled 2 desperado                -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+18:56:50   targeting: cycled 2 desperado                -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+18:57:00   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+18:57:14   start round                                  -> start     money   345 | round  2 | lives   1 | r=+1.00
+18:57:16   buy desperado @slot 19                       -> place_ok  money    20 | round  2 | lives   1 | r=+0.30
+18:57:21   targeting: cycled 3 desperado                -> target_ok money    20 | round  2 | lives   1 | r=+0.06
+18:57:27   targeting: cycled 3 desperado                -> target_ok money    20 | round  2 | lives   1 | r=+0.06
+18:57:41   start round                                  -> start     money   220 | round  3 | lives   1 | r=+1.00
+18:57:45   upgrade desperado@slot 8 path 2 -> tier 1    -> upg_ok    money    60 | round  3 | lives   1 | r=+0.13
+18:57:53   start round                                  -> start     money   259 | round  4 | lives   1 | r=+1.00
+18:57:55   buy skywarden @slot 2                        -> place_ok  money    39 | round  4 | lives   1 | r=+0.30
+18:58:28 pops sampled on 3/4 towers (total 402) at round 5
+18:58:28   start round                                  -> start     money   353 | round  5 | lives   1 | r=+1.00
+18:58:30   buy glue_gunner @slot 4                      -> place_ok  money   108 | round  5 | lives   1 | r=+0.21
+18:58:35   targeting: cycled 3 desperado                -> target_ok money   108 | round  5 | lives   1 | r=+0.06
+18:58:40   targeting: cycled 3 desperado                -> target_ok money   108 | round  5 | lives   1 | r=+0.06
+18:58:49   start round                                  -> start     money   297 | round  6 | lives   1 | r=+1.00
+18:58:51   buy beast_handler @slot 15                   -> place_ok  money    27 | round  6 | lives   1 | r=+0.30
+18:58:56   targeting: cycled 3 desperado                -> target_ok money    27 | round  6 | lives   1 | r=+0.06
+18:58:58   targeting: cycled 1 skywarden                -> target_ok money    27 | round  6 | lives   1 | r=+0.05
+18:59:06   start round                                  -> start     money   219 | round  7 | lives   1 | r=+1.00
+18:59:08   buy dart_monkey @slot 6                      -> place_ok  money     4 | round  7 | lives   1 | r=+0.21
+18:59:09   targeting: cycled 1 skywarden                -> target_ok money     4 | round  7 | lives   1 | r=+0.05
+18:59:11   targeting: cycled 1 glue_gunner              -> target_ok money     4 | round  7 | lives   1 | r=+0.06
+18:59:25   start round                                  -> start     money   286 | round  8 | lives   1 | r=+1.00
+18:59:27   buy tack_shooter @slot 7                     -> place_ok  money     6 | round  8 | lives   1 | r=+0.30
+18:59:29   targeting: cycled 1 tack_shooter             -> target_ok money     6 | round  8 | lives   1 | r=+0.07
+18:59:31   targeting: cycled 1 dart_monkey              -> target_ok money     6 | round  8 | lives   1 | r=+0.05
+18:59:45   start round                                  -> start     money   265 | round  9 | lives   1 | r=+1.00
+18:59:47   buy skywarden @slot 21                       -> place_ok  money    45 | round  9 | lives   1 | r=+0.30
+18:59:51   targeting: cycled 2 skywarden                -> target_ok money    45 | round  9 | lives   1 | r=+0.05
+18:59:52   targeting: cycled 1 glue_gunner              -> target_ok money    45 | round  9 | lives   1 | r=+0.06
+19:00:31 pops sampled on 6/9 towers (total 1030) at round 10
+19:00:31   start round                                  -> start     money   311 | round 10 | lives   1 | r=+1.00
+19:00:33   buy skywarden @slot 9                        -> place_ok  money    91 | round 10 | lives   1 | r=+0.21
+19:00:35   targeting: cycled 1 tack_shooter             -> target_ok money    91 | round 10 | lives   1 | r=+0.07
+19:00:37   targeting: cycled 1 tack_shooter             -> target_ok money    91 | round 10 | lives   1 | r=+0.07
+19:00:45   start round                                  -> start     money   359 | round 11 | lives   1 | r=+1.00
+19:00:47   buy mermonkey @slot 16                       -> place_ok  money    34 | round 11 | lives   1 | r=+0.30
+19:00:49   targeting: cycled 1 mermonkey                -> target_ok money    34 | round 11 | lives   1 | r=+0.05
+19:00:51   targeting: cycled 1 tack_shooter             -> target_ok money    34 | round 11 | lives   1 | r=+0.07
+19:00:57   start round                                  -> start     money   199 | round 12 | lives   1 | r=+1.00
+19:01:01   upgrade tack_shooter@slot 7 path 2 -> tier 1 -> upg_ok    money    89 | round 12 | lives   1 | r=+0.11
+19:01:03   targeting: cycled 1 tack_shooter             -> target_ok money    89 | round 12 | lives   1 | r=+0.07
+19:01:08   targeting: cycled 3 desperado                -> target_ok money    89 | round 12 | lives   1 | r=+0.06
+19:01:23   start round                                  -> start     money   447 | round 13 | lives   1 | r=+1.00
+19:01:25   buy mermonkey @slot 5                        -> place_ok  money   122 | round 13 | lives   1 | r=+0.21
+19:01:28   upgrade glue_gunner@slot 4 path 2 -> tier 1  -> upg_ok    money    12 | round 13 | lives   1 | r=+0.11
+19:01:30   targeting: cycled 1 tack_shooter             -> target_ok money    12 | round 13 | lives   1 | r=+0.06
+19:01:32   targeting: cycled 1 tack_shooter             -> target_ok money    12 | round 13 | lives   1 | r=+0.06
+19:01:42   start round                                  -> start     money   272 | round 14 | lives   1 | r=+1.00
+19:02:21 pops sampled on 9/12 towers (total 1788) at round 15
+19:02:21   start round                                  -> start     money   458 | round 15 | lives   1 | r=+1.00
+19:02:31   start round                                  -> start     money   809 | round 16 | lives   1 | r=+1.00
+19:02:38   start round                                  -> start     money  1107 | round 17 | lives   1 | r=+1.00
+19:02:45   start round                                  -> start     money  1384 | round 18 | lives   1 | r=+1.00
+19:02:45   forced buy (spend rule, new-type trial or must-have upgrade): bank $1384
+19:02:46 new-type trial done: monkey_village is on the board
+19:02:46   buy monkey_village @slot 26                  -> place_ok  money    89 | round 18 | lives   1 | r=+0.30
+19:02:48   targeting: cycled 1 dart_monkey              -> target_ok money    89 | round 18 | lives   1 | r=+0.05
+19:02:53   targeting: cycled 3 desperado                -> target_ok money    89 | round 18 | lives   1 | r=+0.05
+19:03:00   start round                                  -> start     money   256 | round 19 | lives   1 | r=+1.00
+19:03:02   buy skywarden @slot 0                        -> place_ok  money    36 | round 19 | lives   1 | r=+0.17
+19:03:04   targeting: cycled 1 glue_gunner              -> target_ok money    36 | round 19 | lives   1 | r=+0.06
+19:03:09   targeting: cycled 3 desperado                -> target_ok money    36 | round 19 | lives   1 | r=+0.05
+19:04:01 pops sampled on 10/14 towers (total 2601) at round 20
+19:04:01   start round                                  -> start     money   371 | round 20 | lives   1 | r=+1.00
+19:04:05   upgrade monkey_village@slot 26 path 2 -> tier 1 -> upg_ok    money   101 | round 20 | lives   1 | r=+0.45
+19:04:09   upgrade dart_monkey@slot 6 path 3 -> tier 1  -> upg_ok    money     6 | round 20 | lives   1 | r=+0.08
+19:04:11   targeting: cycled 1 glue_gunner              -> target_ok money     6 | round 20 | lives   1 | r=+0.05
+19:04:12   targeting: cycled 1 dart_monkey              -> target_ok money     6 | round 20 | lives   1 | r=+0.00
+19:04:21   start round                                  -> start     money   339 | round 21 | lives   1 | r=+1.00
+19:04:23   buy mermonkey @slot 20                       -> place_ok  money    14 | round 21 | lives   1 | r=+0.00
+19:04:25   targeting: cycled 1 tack_shooter             -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+19:04:27   targeting: cycled 1 glue_gunner              -> target_ok money    14 | round 21 | lives   1 | r=+0.00
+19:04:42   start round                                  -> start     money   676 | round 22 | lives   1 | r=+1.00
+19:04:47   targeting: cycled 3 mermonkey                -> target_ok money   676 | round 22 | lives   1 | r=+0.00
+19:04:51   upgrade skywarden@slot 2 path 2 -> tier 1    -> upg_ok    money   486 | round 22 | lives   1 | r=+0.00
+19:04:55   upgrade glue_gunner@slot 4 path 1 -> tier 1  -> upg_ok    money   271 | round 22 | lives   1 | r=+0.00
+19:04:59   upgrade tack_shooter@slot 7 path 2 -> tier 2 -> upg_ok    money    26 | round 22 | lives   1 | r=+0.00
+19:05:01   targeting: cycled 1 glue_gunner              -> target_ok money    26 | round 22 | lives   1 | r=+0.00
+19:06:03 pops sampled on 9/15 towers (total 2426) at round 22
+19:06:03 review map: clicking Continue at (2666, 1548)
+19:06:06   start round                                  -> start     money    26 | round 22 | lives   0 | r=-46.50
+19:06:07 ep   24 | rounds  22 (avg10 6.9, best 35) | defeat    |   78 steps |   579s | eps 0.90 | place 15/15 upg 8/8
+19:06:07 pops (last sample): 3104 total over 10 towers | top: desperado@12[000] 678 pops (104/$k/rd), desperado@19[000] 647 pops (95/$k/rd), desperado@8[010] 574 pops (51/$k/rd), skywarden@9[000] 433 pops (151/$k/rd) | lost in the first round, so only the spots were judged: skywarden@0 28 pops | opening desperado|8 + desperado|12: got past it | 0 pops: 1 tower punished (-1.00 in all): mermonkey@20 (-1.00, $325) | below tier 3: 14 towers punished (-0.5 each): desperado@8, desperado@12, desperado@19, skywarden@2, glue_gunner@4, beast_handler@15, dart_monkey@6, tack_shooter@7, skywarden@21, skywarden@9, mermonkey@16, mermonkey@5, monkey_village@26, skywarden@0 | outcome: +1.92 over 9 towers (best skywarden@9)
+19:06:08 on the defeat screen - starting a new game
+19:06:12 defeat screen: clicking Restart at (1253, 1338)
+19:06:13 defeat screen: confirming restart at (1730, 1215)
+19:06:18 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy super_monkey (slot 27 is kept free for it)
+19:06:18 new game started: money 650, lives 1
+19:06:18 opening: wizard_monkey -> slot 7 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:06:20   buy wizard_monkey @slot 7                    -> place_ok  money   380 | round  0 | lives   1 | r=+0.30
+19:06:20 opening: sniper_monkey -> slot 15 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:06:22   buy sniper_monkey @slot 15                   -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+19:06:24   targeting: cycled 1 sniper_monkey            -> target_ok money     0 | round  0 | lives   1 | r=+0.09
+19:06:25   targeting: cycled 1 sniper_monkey            -> target_ok money     0 | round  0 | lives   1 | r=+0.09
+19:06:40   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+19:06:42   targeting: cycled 1 sniper_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.09
+19:06:44   targeting: cycled 1 sniper_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.08
+19:06:59   start round                                  -> start     money   345 | round  2 | lives   1 | r=+1.00
+19:07:01   targeting: cycled 1 sniper_monkey            -> target_ok money   345 | round  2 | lives   1 | r=+0.08
+19:07:02   buy desperado @slot 6                        -> place_ok  money    20 | round  2 | lives   1 | r=+0.17
+19:07:04   targeting: cycled 1 wizard_monkey            -> target_ok money    20 | round  2 | lives   1 | r=+0.05
+19:07:18   start round                                  -> start     money   220 | round  3 | lives   1 | r=+1.00
+19:07:20   buy dart_monkey @slot 16                     -> place_ok  money     5 | round  3 | lives   1 | r=+0.30
+19:07:22   targeting: cycled 1 dart_monkey              -> target_ok money     5 | round  3 | lives   1 | r=+0.05
+19:07:24   targeting: cycled 1 dart_monkey              -> target_ok money     5 | round  3 | lives   1 | r=+0.05
+19:07:34   start round                                  -> start     money   204 | round  4 | lives   1 | r=+1.00
+19:07:36   targeting: cycled 1 dart_monkey              -> target_ok money   204 | round  4 | lives   1 | r=+0.05
+19:07:38   targeting: cycled 1 desperado                -> target_ok money   204 | round  4 | lives   1 | r=+0.05
+19:07:42   upgrade dart_monkey@slot 16 path 1 -> tier 1 -> upg_ok    money    54 | round  4 | lives   1 | r=+0.08
+19:08:15 pops sampled on 2/4 towers (total 369) at round 5
+19:08:15   start round                                  -> start     money   368 | round  5 | lives   1 | r=+1.00
+19:08:18   upgrade sniper_monkey@slot 15 path 2 -> tier 1 -> upg_ok    money    98 | round  5 | lives   1 | r=+0.15
+19:08:20   targeting: cycled 1 dart_monkey              -> target_ok money    98 | round  5 | lives   1 | r=+0.05
+19:08:22   targeting: cycled 1 sniper_monkey            -> target_ok money    98 | round  5 | lives   1 | r=+0.08
+19:08:26   upgrade dart_monkey@slot 16 path 3 -> tier 1 -> upg_ok    money     3 | round  5 | lives   1 | r=+0.08
+19:08:36   start round                                  -> start     money   192 | round  6 | lives   1 | r=+1.00
+19:08:40   upgrade wizard_monkey@slot 7 path 1 -> tier 1 -> upg_ok    money     2 | round  6 | lives   1 | r=+0.12
+19:08:49   start round                                  -> start     money   194 | round  7 | lives   1 | r=+1.00
+19:08:53   upgrade desperado@slot 6 path 2 -> tier 1    -> upg_ok    money    34 | round  7 | lives   1 | r=+0.12
+19:08:55   targeting: cycled 1 wizard_monkey            -> target_ok money    34 | round  7 | lives   1 | r=+0.05
+19:08:57   targeting: cycled 1 desperado                -> target_ok money    34 | round  7 | lives   1 | r=+0.05
+19:09:12   start round                                  -> start     money   316 | round  8 | lives   1 | r=+1.00
+19:09:16   upgrade desperado@slot 6 path 1 -> tier 1    -> upg_ok    money   101 | round  8 | lives   1 | r=+0.15
+19:09:18   targeting: cycled 1 sniper_monkey            -> target_ok money   101 | round  8 | lives   1 | r=+0.07
+19:09:19   targeting: cycled 1 sniper_monkey            -> target_ok money   101 | round  8 | lives   1 | r=+0.07
+19:09:34   start round                                  -> start     money   360 | round  9 | lives   1 | r=+1.00
+19:09:37   upgrade wizard_monkey@slot 7 path 2 -> tier 1 -> upg_ok    money    35 | round  9 | lives   1 | r=+0.13
+19:09:39   targeting: cycled 1 sniper_monkey            -> target_ok money    35 | round  9 | lives   1 | r=+0.07
+19:09:41   targeting: cycled 1 dart_monkey              -> target_ok money    35 | round  9 | lives   1 | r=+0.04
+19:10:12 pops sampled on 2/4 towers (total 383) at round 9
+19:10:12 review map: clicking Continue at (2666, 1548)
+19:10:14   start round                                  -> start     money   175 | round  9 | lives   0 | r=-53.00
+19:10:15 ep   25 | rounds   9 (avg10 7.8, best 35) | defeat    |   39 steps |   249s | eps 0.90 | place 4/4 upg 7/7
+19:10:15 pops (last sample): 548 total over 3 towers | top: sniper_monkey@15[010] 350 pops (54/$k/rd), desperado@6[110] 165 pops (169/$k/rd), dart_monkey@16[101] 33 pops (10/$k/rd) | opening wizard_monkey|7 + sniper_monkey|15: got past it | below tier 3: 4 towers punished (-0.5 each): wizard_monkey@7, sniper_monkey@15, desperado@6, dart_monkey@16 | outcome: +0.65 over 3 towers (best desperado@6)
+19:10:16 on the defeat screen - starting a new game
+19:10:20 defeat screen: clicking Restart at (1253, 1338)
+19:10:22 defeat screen: confirming restart at (1730, 1215)
+19:10:27 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+19:10:27 new game started: money 650, lives 1
+19:10:27 opening: ice_monkey -> slot 2 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:10:28   buy ice_monkey @slot 2                       -> place_ok  money   220 | round  0 | lives   1 | r=+0.30
+19:10:29   forced buy (the bank covers every upgrade on offer and it chose to start the round instead): bank $220
+19:10:32   upgrade ice_monkey@slot 2 path 2 -> tier 1   -> upg_ok    money     5 | round  0 | lives   1 | r=+0.17
+19:10:34   targeting: cycled 1 ice_monkey               -> target_ok money     5 | round  0 | lives   1 | r=+0.08
+19:10:36   targeting: cycled 1 ice_monkey               -> target_ok money     5 | round  0 | lives   1 | r=+0.07
+19:10:54 pops sampled on 1/1 towers (total 29) at round 0
+19:10:54 review map: clicking Continue at (2666, 1548)
+19:10:57   start round                                  -> start     money    34 | round  0 | lives   0 | r=-57.50
+19:10:58 ep   26 | rounds   0 (avg10 6.2, best 35) | defeat    |    5 steps |    43s | eps 0.90 | place 1/1 upg 1/1
+19:10:58 no pop readings | lost in the first round, so only the spots were judged: ice_monkey@2 29 pops | opening ice_monkey|2: lost within the first rounds
+19:10:59 on the defeat screen - starting a new game
+19:11:03 defeat screen: clicking Restart at (1437, 1338)
+19:11:04 defeat screen: confirming restart at (1730, 1215)
+19:11:09 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy bloonscrapper (slot 21 is kept free for it)
+19:11:09 new game started: money 650, lives 1
+19:11:09 opening: alchemist -> slot 7 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:11:11 new-type trial done: alchemist is on the board (it counts as well as bloonscrapper: any type not bought lately does)
+19:11:11   buy alchemist @slot 7                        -> place_ok  money    55 | round  0 | lives   1 | r=+0.30
+19:11:13   targeting: cycled 1 alchemist                -> target_ok money    55 | round  0 | lives   1 | r=+0.13
+19:11:15   targeting: cycled 1 alchemist                -> target_ok money    55 | round  0 | lives   1 | r=+0.12
+19:11:39 pops sampled on 1/1 towers (total 45) at round 0
+19:11:40 review map: clicking Continue at (2666, 1548)
+19:11:42   start round                                  -> start     money   100 | round  0 | lives   0 | r=-57.50
+19:11:43 ep   27 | rounds   0 (avg10 6.2, best 35) | defeat    |    4 steps |    45s | eps 0.90 | place 1/1 upg 0/0
+19:11:43 no pop readings | lost in the first round, so only the spots were judged: alchemist@7 45 pops | opening alchemist|7: lost within the first rounds
+19:11:44 on the defeat screen - starting a new game
+19:11:48 defeat screen: clicking Restart at (1437, 1338)
+19:11:50 defeat screen: confirming restart at (1730, 1215)
+19:11:55 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy super_monkey (slot 27 is kept free for it)
+19:11:55 new game started: money 650, lives 1
+19:11:55 opening: engineer -> slot 1 (its own pick; this spot got past the opening in 67% of 1 games; with the tower(s) already down: 67%)
+19:11:56   buy engineer @slot 1                         -> place_ok  money   270 | round  0 | lives   1 | r=+0.17
+19:11:57 opening: wizard_monkey -> slot 8 (its own pick; this spot got past the opening in 67% of 1 games; with the tower(s) already down: 78%)
+19:11:58   buy wizard_monkey @slot 8                    -> place_ok  money     0 | round  0 | lives   1 | r=+0.21
+19:12:00   targeting: cycled 1 engineer                 -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+19:12:02   targeting: cycled 1 engineer                 -> target_ok money     0 | round  0 | lives   1 | r=+0.05
+19:12:11   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+19:12:13   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.05
+19:12:15   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.05
+19:12:29   start round                                  -> start     money   345 | round  2 | lives   1 | r=+1.00
+19:12:31   buy mermonkey @slot 10                       -> place_ok  money    20 | round  2 | lives   1 | r=+0.30
+19:12:33   targeting: cycled 1 engineer                 -> target_ok money    20 | round  2 | lives   1 | r=+0.05
+19:12:34   targeting: cycled 1 engineer                 -> target_ok money    20 | round  2 | lives   1 | r=+0.05
+19:12:49   start round                                  -> start     money   220 | round  3 | lives   1 | r=+1.00
+19:12:50   buy dart_monkey @slot 19                     -> place_ok  money     5 | round  3 | lives   1 | r=+0.15
+19:12:52   targeting: cycled 1 wizard_monkey            -> target_ok money     5 | round  3 | lives   1 | r=+0.05
+19:12:54   targeting: cycled 1 wizard_monkey            -> target_ok money     5 | round  3 | lives   1 | r=+0.05
+19:13:04   start round                                  -> start     money   204 | round  4 | lives   1 | r=+1.00
+19:13:37 pops sampled on 3/4 towers (total 518) at round 5
+19:13:37   start round                                  -> start     money   518 | round  5 | lives   1 | r=+1.00
+19:13:39   buy ninja_monkey @slot 16                    -> place_ok  money    88 | round  5 | lives   1 | r=+0.30
+19:13:41   targeting: cycled 1 mermonkey                -> target_ok money    88 | round  5 | lives   1 | r=+0.05
+19:13:43   targeting: cycled 1 wizard_monkey            -> target_ok money    88 | round  5 | lives   1 | r=+0.05
+19:13:51   start round                                  -> start     money   277 | round  6 | lives   1 | r=+1.00
+19:13:53   buy beast_handler @slot 4                    -> place_ok  money     7 | round  6 | lives   1 | r=+0.21
+19:13:55   targeting: cycled 1 mermonkey                -> target_ok money     7 | round  6 | lives   1 | r=+0.05
+19:13:57   targeting: cycled 1 ninja_monkey             -> target_ok money     7 | round  6 | lives   1 | r=+0.06
+19:14:05   start round                                  -> start     money   199 | round  7 | lives   1 | r=+1.00
+19:14:07   targeting: cycled 1 engineer                 -> target_ok money   199 | round  7 | lives   1 | r=+0.05
+19:14:22   start round                                  -> start     money   481 | round  8 | lives   1 | r=+1.00
+19:14:25   upgrade wizard_monkey@slot 8 path 3 -> tier 1 -> upg_ok    money   156 | round  8 | lives   1 | r=+0.21
+19:14:29   upgrade dart_monkey@slot 19 path 3 -> tier 1 -> upg_ok    money    61 | round  8 | lives   1 | r=+0.08
+19:14:31   targeting: cycled 1 ninja_monkey             -> target_ok money    61 | round  8 | lives   1 | r=+0.06
+19:14:33   targeting: cycled 1 ninja_monkey             -> target_ok money    61 | round  8 | lives   1 | r=+0.06
+19:14:47   start round                                  -> start     money   320 | round  9 | lives   1 | r=+1.00
+19:14:49   buy tack_shooter @slot 0                     -> place_ok  money    40 | round  9 | lives   1 | r=+0.30
+19:14:51   targeting: cycled 1 wizard_monkey            -> target_ok money    40 | round  9 | lives   1 | r=+0.05
+19:14:53   targeting: cycled 1 mermonkey                -> target_ok money    40 | round  9 | lives   1 | r=+0.05
+19:15:22 pops sampled on 5/7 towers (total 1141) at round 10
+19:15:22   start round                                  -> start     money   306 | round 10 | lives   1 | r=+1.00
+19:15:31   start round                                  -> start     money   574 | round 11 | lives   1 | r=+1.00
+19:15:32   buy wizard_monkey @slot 5                    -> place_ok  money   304 | round 11 | lives   1 | r=+0.30
+19:15:34 placement at slot 11 (1110,1587) was refused - trying 29 nearby valid spots
+19:15:36 slot 11 refused the click - placed 140 px away at (1250,1587) on try 2
+19:15:36   buy tack_shooter @slot 11                    -> place_ok  money    24 | round 11 | lives   1 | r=+0.30
+19:15:38   targeting: cycled 1 ninja_monkey             -> target_ok money    24 | round 11 | lives   1 | r=+0.06
+19:15:40   targeting: cycled 1 mermonkey                -> target_ok money    24 | round 11 | lives   1 | r=+0.05
+19:15:46   start round                                  -> start     money   189 | round 12 | lives   1 | r=+1.00
+19:15:48   targeting: cycled 1 engineer                 -> target_ok money   189 | round 12 | lives   1 | r=+0.05
+19:16:02   start round                                  -> start     money   547 | round 13 | lives   1 | r=+1.00
+19:16:04 placement at slot 20 (1250,1587) was refused - trying 29 nearby valid spots
+19:16:12 slot 20 refused the click - placed 140 px away at (1250,1447) on try 5
+19:16:12   buy mermonkey @slot 20                       -> place_ok  money   222 | round 13 | lives   1 | r=+0.21
+19:16:21   start round                                  -> start     money   482 | round 14 | lives   1 | r=+1.00
+19:16:54 pops sampled on 6/10 towers (total 1251) at round 15
+19:16:54   start round                                  -> start     money   668 | round 15 | lives   1 | r=+1.00
+19:17:04   start round                                  -> start     money  1019 | round 16 | lives   1 | r=+1.00
+19:17:10   start round                                  -> start     money  1317 | round 17 | lives   1 | r=+1.00
+19:17:17   start round                                  -> start     money  1594 | round 18 | lives   1 | r=+1.00
+19:17:25   start round                                  -> start     money  1761 | round 19 | lives   1 | r=+1.00
+19:18:07 pops sampled on 8/10 towers (total 1519) at round 20
+19:18:07   start round                                  -> start     money  2096 | round 20 | lives   1 | r=+1.00
+19:18:16   start round                                  -> start     money  2429 | round 21 | lives   1 | r=+1.00
+19:18:31   start round                                  -> start     money  3091 | round 22 | lives   1 | r=+1.00
+19:18:31   forced buy (spend rule, new-type trial or must-have upgrade): bank $3091
+19:18:33 new-type trial done: super_monkey is on the board
+19:18:33   buy super_monkey @slot 24                    -> place_ok  money   391 | round 22 | lives   1 | r=+0.30
+19:18:34   buy boomerang @slot 12                       -> place_ok  money    51 | round 22 | lives   1 | r=+0.30
+19:18:36   targeting: cycled 1 super_monkey             -> target_ok money    51 | round 22 | lives   1 | r=+0.30
+19:19:28 pops sampled on 9/12 towers (total 3401) at round 22
+19:19:28 review map: clicking Continue at (2666, 1548)
+19:19:30   start round                                  -> start     money    51 | round 22 | lives   0 | r=-46.50
+19:19:31 ep   28 | rounds  22 (avg10 8.4, best 35) | defeat    |   58 steps |   468s | eps 0.90 | place 12/12 upg 2/2
+19:19:31 pops (last sample): 3429 total over 10 towers | top: engineer@1[000] 987 pops (113/$k/rd), wizard_monkey@8[001] 616 pops (45/$k/rd), dart_monkey@19[001] 615 pops (99/$k/rd), beast_handler@4[000] 521 pops (114/$k/rd) | opening engineer|1 + wizard_monkey|8: got past it | 0 pops: 2 towers punished (-2.00 in all): tack_shooter@11 (-1.00, $280), mermonkey@20 (-1.00, $325) | below tier 3: 10 towers punished (-0.5 each): engineer@1, wizard_monkey@8, mermonkey@10, dart_monkey@19, ninja_monkey@16, beast_handler@4, tack_shooter@0, wizard_monkey@5, tack_shooter@11, mermonkey@20 | outcome: +1.76 over 8 towers (best engineer@1)
+19:19:32 on the defeat screen - starting a new game
+19:19:36 defeat screen: clicking Restart at (1253, 1338)
+19:19:37 defeat screen: confirming restart at (1730, 1215)
+19:19:43 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy heli_pilot (slot 27 is kept free for it)
+19:19:43 new game started: money 650, lives 1
+19:19:43 opening: wizard_monkey -> slot 8 (its own pick; this spot got past the opening in 75% of 2 games; with the tower(s) already down: 75%)
+19:19:44   buy wizard_monkey @slot 8                    -> place_ok  money   380 | round  0 | lives   1 | r=+0.17
+19:19:45 opening: engineer -> slot 0 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:19:46   buy engineer @slot 0                         -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+19:19:48   targeting: cycled 1 engineer                 -> target_ok money     0 | round  0 | lives   1 | r=+0.05
+19:19:50   targeting: cycled 1 wizard_monkey            -> target_ok money     0 | round  0 | lives   1 | r=+0.05
+19:19:59   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+19:20:01   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.05
+19:20:03   targeting: cycled 1 wizard_monkey            -> target_ok money   163 | round  1 | lives   1 | r=+0.05
+19:20:17   start round                                  -> start     money   345 | round  2 | lives   1 | r=+1.00
+19:20:19   buy wizard_monkey @slot 9                    -> place_ok  money    75 | round  2 | lives   1 | r=+0.30
+19:20:21   targeting: cycled 1 engineer                 -> target_ok money    75 | round  2 | lives   1 | r=+0.05
+19:20:23   targeting: cycled 1 engineer                 -> target_ok money    75 | round  2 | lives   1 | r=+0.05
+19:20:37   start round                                  -> start     money   275 | round  3 | lives   1 | r=+1.00
+19:20:46   start round                                  -> start     money   474 | round  4 | lives   1 | r=+1.00
+19:20:48   buy mermonkey @slot 7                        -> place_ok  money   149 | round  4 | lives   1 | r=+0.30
+19:20:49   targeting: cycled 1 engineer                 -> target_ok money   149 | round  4 | lives   1 | r=+0.05
+19:20:51   targeting: cycled 1 mermonkey                -> target_ok money   149 | round  4 | lives   1 | r=+0.05
+19:21:25 pops sampled on 1/4 towers (total 281) at round 5
+19:21:25   start round                                  -> start     money   463 | round  5 | lives   1 | r=+1.00
+19:21:34   start round                                  -> start     money   652 | round  6 | lives   1 | r=+1.00
+19:21:36   buy engineer @slot 20                        -> place_ok  money   272 | round  6 | lives   1 | r=+0.30
+19:21:38   buy beast_handler @slot 5                    -> place_ok  money     2 | round  6 | lives   1 | r=+0.21
+19:21:47   start round                                  -> start     money   194 | round  7 | lives   1 | r=+1.00
+19:21:50 beast_handler on slot 5: its water path was refused with $194 in the bank - no water in range there, not tried again on that slot
+19:21:50   upgrade beast_handler@slot 5 path 1 -> tier 1 -> upg_fail  money   194 | round  7 | lives   1 | r=+0.10
+19:21:53   upgrade mermonkey@slot 7 path 1 -> tier 1    -> upg_ok    money    34 | round  7 | lives   1 | r=+0.12
+19:21:55   targeting: cycled 1 mermonkey                -> target_ok money    34 | round  7 | lives   1 | r=+0.05
+19:21:57   targeting: cycled 1 mermonkey                -> target_ok money    34 | round  7 | lives   1 | r=+0.05
+19:22:12   start round                                  -> start     money   316 | round  8 | lives   1 | r=+1.00
+19:22:14   buy wizard_monkey @slot 19                   -> place_ok  money    46 | round  8 | lives   1 | r=+0.21
+19:22:15   targeting: cycled 1 mermonkey                -> target_ok money    46 | round  8 | lives   1 | r=+0.05
+19:22:29   start round                                  -> start     money   305 | round  9 | lives   1 | r=+1.00
+19:22:31   buy glue_gunner @slot 16                     -> place_ok  money    60 | round  9 | lives   1 | r=+0.30
+19:22:33   targeting: cycled 1 glue_gunner              -> target_ok money    60 | round  9 | lives   1 | r=+0.06
+19:22:36   targeting: cycled 2 engineer                 -> target_ok money    60 | round  9 | lives   1 | r=+0.05
+19:23:08 pops sampled on 6/8 towers (total 1141) at round 10
+19:23:08   start round                                  -> start     money   326 | round 10 | lives   1 | r=+1.00
+19:23:17   start round                                  -> start     money   594 | round 11 | lives   1 | r=+1.00
+19:23:18   forced buy (the bank covers every upgrade on offer and it chose to start the round instead): bank $594
+19:23:21   upgrade engineer@slot 0 path 1 -> tier 1     -> upg_ok    money    54 | round 11 | lives   1 | r=+0.30
+19:23:25   targeting: cycled 2 engineer                 -> target_ok money    54 | round 11 | lives   1 | r=+0.05
+19:23:27   targeting: cycled 1 glue_gunner              -> target_ok money    54 | round 11 | lives   1 | r=+0.05
+19:23:33   start round                                  -> start     money   219 | round 12 | lives   1 | r=+1.00
+19:23:37   upgrade beast_handler@slot 5 path 3 -> tier 1 -> upg_ok    money    14 | round 12 | lives   1 | r=+0.17
+19:23:42   targeting: cycled 3 wizard_monkey            -> target_ok money    14 | round 12 | lives   1 | r=+0.05
+19:23:45   targeting: cycled 2 engineer                 -> target_ok money    14 | round 12 | lives   1 | r=+0.05
+19:24:00   start round                                  -> start     money   372 | round 13 | lives   1 | r=+1.00
+19:24:01   buy wizard_monkey @slot 6                    -> place_ok  money   102 | round 13 | lives   1 | r=+0.30
+19:24:05   targeting: cycled 2 engineer                 -> target_ok money   102 | round 13 | lives   1 | r=+0.05
+19:24:07   targeting: cycled 1 mermonkey                -> target_ok money   102 | round 13 | lives   1 | r=+0.05
+19:24:14   start round                                  -> start     money   362 | round 14 | lives   1 | r=+1.00
+19:24:46 pops sampled on 6/9 towers (total 1577) at round 15
+19:24:46   start round                                  -> start     money   548 | round 15 | lives   1 | r=+1.00
+19:24:56   start round                                  -> start     money   899 | round 16 | lives   1 | r=+1.00
+19:25:03   start round                                  -> start     money  1197 | round 17 | lives   1 | r=+1.00
+19:25:09   start round                                  -> start     money  1474 | round 18 | lives   1 | r=+1.00
+19:25:47 pops sampled on 7/9 towers (total 2365) at round 18
+19:25:47 review map: clicking Continue at (2666, 1548)
+19:25:50   start round                                  -> start     money  1514 | round 18 | lives   0 | r=-48.50
+19:25:51 ep   29 | rounds  18 (avg10 8.0, best 35) | defeat    |   51 steps |   380s | eps 0.90 | place 9/9 upg 3/4
+19:25:51 pops (last sample): 2374 total over 8 towers | top: engineer@0[100] 1156 pops (66/$k/rd), wizard_monkey@9[000] 542 pops (118/$k/rd), wizard_monkey@8[000] 368 pops (72/$k/rd), wizard_monkey@19[000] 278 pops (94/$k/rd) | opening wizard_monkey|8 + engineer|0: got past it | 0 pops: 1 tower punished (-1.00 in all): engineer@20 (-1.00, $380) | below tier 3: 9 towers punished (-0.5 each): wizard_monkey@8, engineer@0, wizard_monkey@9, mermonkey@7, engineer@20, beast_handler@5, wizard_monkey@19, glue_gunner@16, wizard_monkey@6 | outcome: +1.22 over 7 towers (best wizard_monkey@9)
+19:25:52 on the defeat screen - starting a new game
+19:25:56 defeat screen: clicking Restart at (1253, 1338)
+19:25:57 defeat screen: confirming restart at (1730, 1215)
+19:26:02 new-type trial: a type not bought in the last 10 games must be on the board by round 20 - if the bot picks none itself it is made to buy monkey_ace (slot 27 is kept free for it)
+19:26:03 new game started: money 650, lives 1
+19:26:03 opening: ninja_monkey -> slot 21 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:26:04   buy ninja_monkey @slot 21                    -> place_ok  money   220 | round  0 | lives   1 | r=+0.30
+19:26:04 opening: skywarden -> slot 18 (its own pick; this spot got past the opening in 50% of 0 games; with the tower(s) already down: 50%)
+19:26:06   buy skywarden @slot 18                       -> place_ok  money     0 | round  0 | lives   1 | r=+0.30
+19:26:08   targeting: cycled 1 skywarden                -> target_ok money     0 | round  0 | lives   1 | r=+0.05
+19:26:09   targeting: cycled 1 ninja_monkey             -> target_ok money     0 | round  0 | lives   1 | r=+0.06
+19:26:21   start round                                  -> start     money   163 | round  1 | lives   1 | r=+1.00
+19:26:22   targeting: cycled 1 ninja_monkey             -> target_ok money   163 | round  1 | lives   1 | r=+0.06
+19:26:24   targeting: cycled 1 skywarden                -> target_ok money   163 | round  1 | lives   1 | r=+0.04
+19:26:28   upgrade skywarden@slot 18 path 3 -> tier 1   -> upg_ok    money     3 | round  1 | lives   1 | r=+0.09
+19:26:42   start round                                  -> start     money   185 | round  2 | lives   1 | r=+1.00
+19:26:44   targeting: cycled 1 skywarden                -> target_ok money   185 | round  2 | lives   1 | r=+0.04
+19:26:48   upgrade skywarden@slot 18 path 1 -> tier 1   -> upg_ok    money    35 | round  2 | lives   1 | r=+0.08
+19:26:50 f10 pressed - stopping after this action...
+19:26:50 stopped in the middle of a game (round 2): learned from the last pop readings - no pop readings
+19:26:50 Saved. 29 episodes this session, 29 total.
+19:28:54 click-off spots (to close a tower's panel): [(2295, 1300), (1965, 280), (1455, 1225)]
+19:28:55 home step 0: state=idle cog=None placing_score=0.171 frame=(1800, 2880, 3) mean=139
+19:29:02 home step 1: state=idle cog=None placing_score=0.091 frame=(1800, 2880, 3) mean=139
+19:29:09 home step 2: state=idle cog=None placing_score=0.109 frame=(1800, 2880, 3) mean=139
+19:29:32 f10 pressed - stopping after this action...
+19:30:02 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
+19:30:03 f10 pressed - stopping after this action...
