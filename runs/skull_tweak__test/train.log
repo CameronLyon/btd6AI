@@ -5946,3 +5946,7 @@
 11:15:11   start round                                  -> start     money   387 | round  3 | lives 187 | r=+0.00
 11:15:23 stopped in the middle of a game (round 3): learned from the last pop readings - no pop readings | opening monkey_buccaneer|24 + dart_monkey|8: got past it | score: unfinished  3 rounds (1 perfect)  lives -13 +0  total 1.8
 11:15:23 Saved. 47 episodes this session, 47 total.
+23:24:40 saving-up note: C:\Users\camer\OneDrive\Desktop\btd6_ai\saving_for.txt (shown in the trainer window)
+23:24:40 price table on: 0 remembered prices replaced by the wiki's (28 towers known)
+23:24:42 click-off spots (to close a tower's panel): [(1100, 1137), (2295, 280), (2010, 1135)]
+23:24:42 Could not load the saved brain (replay buffer has 392 inputs, expected 175 or 184). Use a new run_name in config.json or pass --fresh.

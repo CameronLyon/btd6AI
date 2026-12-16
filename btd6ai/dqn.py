@@ -586,7 +586,7 @@ def widen_replay_for_threats(src, dst, n_threat, base_obs):
     with np.load(src) as zf:
         z = {k: np.array(zf[k]) for k in zf.files}
     obs = z["s"].shape[1]
-    if obs == base_obs + int(n_threat):
+    if obs >= base_obs + int(n_threat):
         return False
     if obs != base_obs:
         raise ValueError("replay buffer has %d inputs, expected %d or %d" % (obs, base_obs, base_obs + int(n_threat)))
