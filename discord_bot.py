@@ -676,6 +676,12 @@ def main():
                 return
             await self.app.press_stop(interaction)
 
+        @discord.ui.button(label="Skip action", style=discord.ButtonStyle.primary, custom_id="btd6:skip", row=0)
+        async def skip_btn(self, interaction, button):
+            if not await self._owner(interaction):
+                return
+            await self.app.press_skip(interaction)
+
         @discord.ui.button(label="−10%", style=discord.ButtonStyle.secondary, custom_id="btd6:eps-10", row=1)
         async def down10(self, interaction, button):
             if not await self._owner(interaction):
@@ -805,7 +811,7 @@ def main():
 
         def _gather(self):
             from btd6ai.rewardlog import learned_summary
-            from btd6ai.webpanel import game_jpeg, zone_jpeg
+            from btd6ai.shots import game_jpeg, zone_jpeg
             live = _read_json(os.path.join(RUNS, "_ui", "live.json")) or {}
             charting = bool(cfg.get("builds_channel_id"))
             status = build_status(
@@ -1041,6 +1047,31 @@ def main():
                 livefeed.send_remote(RUNS, {"op": "stop"})
             await interaction.response.send_message(
                 "Stopping after the current action.", ephemeral=True)
+
+        async def press_skip(self, interaction):
+            """Give up the build action the trainer is stuck on; the next action is START ROUND."""
+            if not _running():
+                await interaction.response.send_message(
+                    "The trainer is not running, so there is no action to skip.", ephemeral=True)
+                return
+            from btd6ai import failsafe
+            await interaction.response.defer(ephemeral=True, thinking=True)
+            asked = failsafe.request_skip(RUNS)
+            answer = None
+            for _ in range(14):
+                await asyncio.sleep(0.5)
+                answer = failsafe.read_skip_result(RUNS, asked)
+                if answer:
+                    break
+            if answer and answer.get("status") == "skipped":
+                text = "Skipped: %s. The next action is START ROUND." % (answer.get("label") or "the current action")
+            elif answer:
+                text = ("Nothing to skip. It is not in the middle of a buy or upgrade "
+                        "(it is playing a round, or between games).")
+            else:
+                text = ("No answer from the trainer. Restart the trainer so it has the skip feature, "
+                        "or it is stuck somewhere Python cannot interrupt (Stop still works).")
+            await interaction.followup.send(text, ephemeral=True)
 
         async def press_kill(self, interaction):
             now = time.time()

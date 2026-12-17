@@ -6,7 +6,8 @@ import logging
 import numpy as np
 
 from .buildmodel import BuildModel
-from .scoring import LOSS, Ledger
+from . import scoring
+from .scoring import Ledger
 
 
 class GameStateError(RuntimeError):
@@ -323,7 +324,7 @@ class BaseEnv:
 
     def defeat_cost(self):
         """Losing the game costs 20, whatever round it happened on. Rounds already survived keep their own points."""
-        return abs(float(LOSS))
+        return abs(float(scoring.LOSS))
 
     def _score_rounds(self, n_rounds, lives_after, won=False, lost=False):
         """Points for the rounds just finished, from the life counter before and after them."""

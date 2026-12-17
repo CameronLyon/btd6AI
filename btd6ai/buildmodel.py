@@ -166,6 +166,9 @@ class BuildModel:
         self.T = len(self.towers_cfg)
         self.slots = [tuple(s) for s in cfg["slots"]]
         self.n_slots = len(self.slots)
+        # spots that do not work on THIS screen (the ghost tower showed red there when the shared spots were checked): they keep their
+        # number, so the action space is the same on every PC, but this PC never offers them
+        self.slot_off = {int(i) for i in (cfg.get("slot_off") or []) if 0 <= int(i) < self.n_slots}
         # slot kinds: "land" (default) or "water" (naval towers only). cfg["slot_kinds"] runs parallel to cfg["slots"].
         kinds = list(cfg.get("slot_kinds") or [])
         self.slot_kind = (kinds + ["land"] * self.n_slots)[: self.n_slots]
@@ -278,7 +281,7 @@ class BuildModel:
         self.taken = set()
         self.ep_bad = set()          # (t, slot) pairs that failed this episode only
         self.ep_fail_types = {}      # slot -> tower types refused there this episode
-        self.ep_dead = set()         # slots that refused two different types this episode: not offered again this game
+        self.ep_dead = set(self.slot_off)   # slots that refused two different types this episode (+ the ones off on this screen): not offered again this game
         self.gate_block = {}         # gated slot -> the round count at which a placement there was refused (not retried that round)
         self.actions_since_start = 0
         self.target_cycles = [0] * self.T     # times the targeting of each type was cycled this game

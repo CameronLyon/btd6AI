@@ -78,6 +78,11 @@ DEFAULT_CONFIG = {
     # The live score is btd6ai/scoring.py: +1 a round, +1.1 when that round loses no lives,
     # +50 for a win, -20 for a loss, -0.1 per life lost, +0.1 per life gained.
     # The keys below stay so an older config.json still loads. The trainer does not pay them.
+    # Failsafe: a build action (buy, upgrade, merge, target) that has not finished after this many seconds is given up, what is on
+    # the cursor is dropped, and the next action is START ROUND. 0 or enabled false = off.
+    "failsafe": {"enabled": True, "action_timeout_s": 300},
+    # Playing together with another PC through a shared cloud folder (btd6ai/sync.py, btd6ai/pool.py). Off until "dir" is set.
+    "sync": {"enabled": True, "dir": "", "machine": "", "pool": True, "interval_s": 120},
     "reward": {
         "progress": 1.0,        # unused by the trainer; the round points live in scoring.py
         "life_penalty": 0.02,   # per life leaked
@@ -198,11 +203,35 @@ def deep_merge(base, over):
     return base
 
 
+# What shared_settings.json may change. These are the settings both PCs should agree on. Everything else (screen size, regions,
+# hotkeys, slots, timing, the game mode and the run name, ...) stays in this PC's config.json: it describes this PC.
+SHARED_KEYS = ("agent", "episode", "allowed_towers", "hero", "targeting", "failsafe", "reward_points")
+LOCAL_LEAVES = (("episode", "neighbor_px"),)          # a distance in screen pixels, so it belongs to this PC's screen
+
+
+def shared_settings(root):
+    """The shared settings of the bot that lives in `root`, cut down to the keys above ({} if there is no file)."""
+    try:
+        with open(os.path.join(root, "shared_settings.json"), "r", encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {k: copy.deepcopy(v) for k, v in data.items() if k in SHARED_KEYS}
+    for top, leaf in LOCAL_LEAVES:
+        if isinstance(out.get(top), dict):
+            out[top].pop(leaf, None)
+    return out
+
+
 def load_config(path="config.json"):
     cfg = copy.deepcopy(DEFAULT_CONFIG)
     if path and os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             deep_merge(cfg, json.load(f))
+        # the settings both PCs share are laid over this PC's own file; they are read here, never written into config.json
+        deep_merge(cfg, shared_settings(os.path.dirname(os.path.abspath(path))))
     return cfg
 
 

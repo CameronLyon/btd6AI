@@ -18,6 +18,55 @@ PER_LIFE_LOST = -0.1
 PER_LIFE_GAINED = 0.1
 
 
+_DEFAULTS = {"ROUND": ROUND, "PERFECT_ROUND": PERFECT_ROUND, "WIN": WIN, "LOSS": LOSS,
+             "PER_LIFE_LOST": PER_LIFE_LOST, "PER_LIFE_GAINED": PER_LIFE_GAINED}
+_NAMES = {"round": "ROUND", "perfect_round": "PERFECT_ROUND", "win": "WIN", "loss": "LOSS",
+          "per_life_lost": "PER_LIFE_LOST", "per_life_gained": "PER_LIFE_GAINED"}
+
+
+def configure(values=None):
+    """Set the point values for the games that start from now on. `values` is a dict like {"round": 1, "win": 60}; a name
+    that is missing goes back to the number written above, so deleting a line from the shared settings undoes it. This is how
+    the shared settings change the reward on both PCs without a code edit. Returns the values now in force."""
+    g = globals()
+    for name, default in _DEFAULTS.items():
+        g[name] = default
+    for key, value in (values or {}).items():
+        name = _NAMES.get(str(key).lower())
+        if name is None:
+            continue
+        try:
+            g[name] = float(value)
+        except (TypeError, ValueError):
+            pass
+    return current()
+
+
+def current():
+    return {k.lower(): float(globals()[v]) for k, v in _NAMES.items()}
+
+
+def fingerprint():
+    """Short code for 'this is how a game is scored': the code of this file (comments and docstrings do not count) plus the values
+    in force. Two PCs whose games were scored the same way have the same code, and only those share experience."""
+    import ast
+    import hashlib
+    try:
+        with open(__file__.replace(".pyc", ".py"), "rb") as fh:
+            raw = fh.read().replace(b"\r\n", b"\n")
+        tree = ast.parse(raw.decode("utf-8"))
+        for node in ast.walk(tree):
+            body = getattr(node, "body", None)
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and body and isinstance(body[0], ast.Expr) \
+                    and isinstance(getattr(body[0], "value", None), ast.Constant) and isinstance(body[0].value.value, str):
+                node.body = body[1:] or [ast.Pass()]
+        text = ast.dump(tree).encode()
+    except (OSError, SyntaxError, UnicodeDecodeError, ValueError):
+        text = b""
+    key = text + repr(sorted(current().items())).encode()
+    return hashlib.sha1(key).hexdigest()[:10]
+
+
 def _num(value):
     value = float(value)
     if abs(value) < 5e-4:
@@ -102,26 +151,26 @@ class Ledger:
         gained_pts = self.lives_gained * PER_LIFE_GAINED
         lines = [
             "Last game",
-            "%d perfect %s (no lives lost that round) at +1.1 = %s" % (
-                self.perfect, "round" if self.perfect == 1 else "rounds", _signed(perfect_pts)),
-            "%d %s survived at +1 = %s" % (
-                ordinary, "round" if ordinary == 1 else "rounds", _signed(ordinary_pts)),
+            "%d perfect %s (no lives lost that round) at %s = %s" % (
+                self.perfect, "round" if self.perfect == 1 else "rounds", _signed(PERFECT_ROUND), _signed(perfect_pts)),
+            "%d %s survived at %s = %s" % (
+                ordinary, "round" if ordinary == 1 else "rounds", _signed(ROUND), _signed(ordinary_pts)),
         ]
         if self.won:
-            lines.append("Win +50")
+            lines.append("Win %s" % _signed(WIN))
         elif self.lost:
-            lines.append("Loss -20")
+            lines.append("Loss %s" % _signed(LOSS))
         else:
             lines.append("The game had not ended")
-        lines.append("%d %s lost at -0.1 = %s" % (
-            self.lives_lost, "life" if self.lives_lost == 1 else "lives", _signed(lost_pts)))
-        lines.append("%d %s gained at +0.1 = %s" % (
-            self.lives_gained, "life" if self.lives_gained == 1 else "lives", _signed(gained_pts)))
+        lines.append("%d %s lost at %s = %s" % (
+            self.lives_lost, "life" if self.lives_lost == 1 else "lives", _signed(PER_LIFE_LOST), _signed(lost_pts)))
+        lines.append("%d %s gained at %s = %s" % (
+            self.lives_gained, "life" if self.lives_gained == 1 else "lives", _signed(PER_LIFE_GAINED), _signed(gained_pts)))
         parts = [_num(perfect_pts), _num(ordinary_pts)]
         if self.won:
-            parts.append("50")
+            parts.append(_num(WIN))
         elif self.lost:
-            parts.append("-20")
+            parts.append(_num(LOSS))
         parts.append(_num(lost_pts))
         parts.append(_num(gained_pts))
         lines.append("Total = %s = %s" % (" + ".join(parts).replace("+ -", "- "), _num(self.total())))
