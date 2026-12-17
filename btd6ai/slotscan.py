@@ -820,10 +820,10 @@ def use_spacing(step_x=None, step_y=None, slot_gap=None):
     """Override the sideways jump, the row jump, and the gap between chosen spots for the sweep about to run."""
     global STEP, STEP_X, STEP_Y, MIN_SPACING
     if step_x is not None:
-        STEP_X = max(20, int(step_x))
+        STEP_X = max(5, int(step_x))
         STEP = STEP_X
     if step_y is not None:
-        STEP_Y = max(20, int(step_y))
+        STEP_Y = max(5, int(step_y))
     elif step_x is not None:
         STEP_Y = STEP_X
     if slot_gap is not None:
@@ -847,11 +847,11 @@ def _scaled_grid(width, height, step_x=None, step_y=None):
     if step_x is None:
         step_x = usual
     else:
-        step_x = max(20, int(step_x))
+        step_x = max(5, int(step_x))
     if step_y is None:
         step_y = step_x
     else:
-        step_y = max(20, int(step_y))
+        step_y = max(5, int(step_y))
     xs = list(range(field[0], field[2] + 1, step_x))
     ys = list(range(field[1], field[3] + 1, step_y))
     return xs, ys, hud, step_x, step_y

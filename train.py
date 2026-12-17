@@ -29,7 +29,7 @@ from btd6ai import brains, livefeed
 from btd6ai.dqn import (DQNAgent, Replay, expand_brain, widen_for_slots, widen_for_targets, widen_for_threats,
                         widen_replay_for_slots, widen_replay_for_targets, widen_replay_for_threats)
 from btd6ai.envbase import GameStateError, UserStop
-from btd6ai import savingnote, winutil
+from btd6ai import failsafe, savingnote, winutil
 
 CSV_FIELDS = ["episode", "wallclock", "seconds", "steps", "rounds_done", "status", "ret", "lives",
               "eps", "loss", "place_ok", "place_fail", "upg_ok", "upg_fail", "towers"]
@@ -134,6 +134,12 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
     info = {"status": "ok"}
     feed = getattr(env, "feed", None)
     last = None
+    fs_cfg = cfg.get("failsafe") or {}
+    wd = failsafe.get()
+    wd.limit_s = float(fs_cfg.get("action_timeout_s", 300)) if fs_cfg.get("enabled", True) else 0.0   # 0 = no timeout
+    if feed is not None and getattr(feed, "runs", None):
+        wd.watch(feed.runs)                   # the Discord panel's "Skip action" button works even with the timeout off
+    force_start = False                   # set by the failsafe: the next action is START ROUND
     while True:
         if stop.is_set():
             raise UserStop()
@@ -154,6 +160,8 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
         mask = env.valid_mask()
         a = env.forced_action() if hasattr(env, "forced_action") else None
         reason = "rule" if a is not None else "network"
+        if force_start:
+            a, reason, force_start = 0, "failsafe", False      # the last action ran past the limit: start the round
         if savingnote.NOTE.path:
             savingnote.NOTE.step(env, agent, obs, mask, a)      # what it is saving up for, shown in the trainer window
         if a is not None and getattr(env.model, "slot_pick", False) and 1 <= a <= env.model.T:
@@ -176,7 +184,34 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
                                                         "start the round instead): bank $%d", env.money)
         elif verbose:
             logging.getLogger("train").info("  forced buy (spend rule, new-type trial or must-have upgrade): bank $%d", env.money)
-        obs2, r, done, info = env.step(a)
+        try:
+            if a != 0:                            # a build action (START has its own round timeout)
+                try:
+                    what = " ".join(str(x) for x in env.model.decode(a))
+                except Exception:
+                    what = ""
+                wd.arm("action %s %s" % (a, what))
+            try:
+                obs2, r, done, info = env.step(a)
+            finally:
+                wd.disarm()
+        except failsafe.ActionTimeout:
+            skipped = wd.last_why == "skip"
+            logging.getLogger("train").error(
+                "failsafe: action %s %s - given up; dropping what is on the cursor and starting the round",
+                a, "skipped from the Discord panel" if skipped else "ran past %.0f s" % wd.limit_s)
+            failsafe.recover(env)
+            force_start = True
+            if feed is not None:
+                try:
+                    feed.note_decision(env, agent, obs, mask, a, "failsafe", {
+                        "event": "failsafe", "status": "ok", "reward": 0.0,
+                        "desc": ("skipped an action from the Discord panel - starting the round" if skipped else
+                                 "gave up an action that ran past %d s - starting the round" % int(wd.limit_s)),
+                        "rounds_done": env.rounds_done, "lives": env.lives, "money": env.money})
+                except Exception:
+                    pass
+            continue
         if isinstance(info, dict):
             info["reward"] = float(r)
         last = (obs, mask, a, reason, info)
@@ -511,6 +546,80 @@ def apply_panel_commands(feed, agent, env, cfg, args, run_dir, model_path, repla
             log.error("could not load the foundation (%s)", exc)
 
 
+def _apply_reward(root, log=None):
+    """Point values from shared_settings.json ("reward_points", e.g. {"round": 1.2, "win": 60}) for the games that start now. Takes
+    effect every game; nothing needs a restart. Missing names go back to the numbers written in btd6ai/scoring.py."""
+    from btd6ai import scoring
+    from btd6ai.config import shared_settings
+    before = scoring.current()
+    now = scoring.configure(shared_settings(root).get("reward_points"))
+    if log is not None and now != before:
+        log.info("Reward values changed from the shared settings: %s",
+                 ", ".join("%s %g" % (k, v) for k, v in sorted(now.items()) if before.get(k) != v))
+    return now
+
+
+def _shared_setup(cfg, agent, run_dir, root, log):
+    """Shared folder + shared experience for this run. Returns (syncer, pool); either is None when it is not set up.
+    Nothing here may stop a game from being played: every problem is logged and the bot carries on alone."""
+    syncer = pool = None
+    try:
+        from btd6ai import sync as syncmod, pool as poolmod, mapswitch
+        syncer = syncmod.from_config(root, cfg)
+        if syncer is None:
+            return None, None
+        rep = syncer.run()
+        log.info(syncer.summary(rep))
+        slug, mode_id = mapswitch.current(cfg)
+        why = []
+        pool = poolmod.from_config(cfg, agent, run_dir, slug, mode_id, root, why) if slug else None
+        if pool is None:
+            log.info("Not sharing experience: %s", why[0] if why else "this run is not a campaign map")
+        else:
+            log.info("Sharing experience under code %s (%s)", pool.fp, pool.summary())
+            _pool_pull(pool, agent, log)
+    except Exception as exc:
+        log.warning("Shared folder is not working (%s: %s) - playing on alone", type(exc).__name__, exc)
+    return syncer, pool
+
+
+def _pool_pull(pool, agent, log):
+    got = pool.import_new(agent)
+    if got["games"]:
+        log.info("Learned from %d game(s) played on the other PC (%d steps added to the replay, %d samples now)",
+                 got["games"], got["transitions"], agent.replay.n)
+    return got
+
+
+def _shared_tick(syncer, pool, agent, root, log, notes=None):
+    """Between games: the reward values, new files from the other PC, new experience from the other PC."""
+    try:
+        _apply_reward(root, log)
+        if syncer is not None:
+            rep = syncer.maybe_run(float((syncer_interval(syncer))))
+            if rep is not None and (rep["pulled"] or rep["merged"] or rep["conflicts"] or rep["errors"]):
+                msg = syncer.summary(rep)
+                log.info(msg)
+                if notes is not None:
+                    notes.add(msg)
+        if pool is not None:
+            _pool_pull(pool, agent, log)
+    except Exception as exc:
+        log.warning("Shared folder step failed (%s: %s)", type(exc).__name__, exc)
+
+
+def _read_last_report(syncer):
+    try:
+        with open(syncer.local + os.sep + "last_report.json", encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def syncer_interval(syncer):
+    return getattr(syncer, "interval_s", 120.0)
+
+
 def train_session(args, cfg, stop, deadline, stage, completed=()):
     """Train one run folder (one mode) until it wins (curriculum only), the limit is hit, or something stops it.
     Returns {"code": exit code, "won": bool}."""
@@ -530,6 +639,13 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             log.info("closed %d leftover saving-note window(s); the note stays in the trainer window", closed)
         winutil.focus_window()                                  # hand the keyboard back to the game
 
+    _apply_reward(os.path.dirname(os.path.abspath(__file__)), log)
+    try:                                   # is this map on the shared spot numbering on this PC, and which spots are off here?
+        from btd6ai import screenmap
+        if screenmap.apply_shared_state(cfg, os.path.dirname(os.path.abspath(__file__))) and cfg.get("slot_off"):
+            log.info("Shared spots: switched off on this screen: %s", ", ".join(str(i) for i in cfg["slot_off"]))
+    except Exception as exc:               # noqa: BLE001
+        log.warning("Could not read the shared spot state (%s)", exc)
     brains.apply_settings(cfg, args.runs)
     from btd6ai.heroes import apply_hero, reconcile_trained_hero
     apply_hero(cfg, brains.read_settings(args.runs))
@@ -540,7 +656,7 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
         dflt = brains.get_default(args.runs)
         src = os.path.join(args.runs, dflt) if dflt else ""
         if dflt and dflt != run_name and os.path.isfile(os.path.join(src, "model.npz")):
-            warm = seed_run_from(src, run_dir, log, len(cfg["towers"]), fresh_slots=True)
+            warm = seed_run_from(src, run_dir, log, len(cfg["towers"]), fresh_slots=not cfg.get("shared_slots"))   # shared spot numbers: the per-spot knowledge still applies
             if warm:
                 cfg["seed_from"] = dflt
                 log.info("No brain for this map yet. Foundation copied from runs/%s (the default algorithm). "
@@ -692,6 +808,15 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                  env.n_actions, env.model.n_slots))
     notes.add("How to read this: 'ep' lines = finished games; 'ERROR' lines = bot lost track (screenshots in "
               "debug/error_*/full.png); the last line says why it stopped. Full detail is in train.log / episodes.csv.")
+    root = os.path.dirname(os.path.abspath(__file__))
+    # the simulator never touches a shared folder, unless a test asks for it (it would otherwise mix fake games into the real pile)
+    syncer, pool = ((None, None) if args.sim and not os.environ.get("BTD6_SIM_SHARED") else
+                    _shared_setup(cfg, agent, run_dir, root, log))
+    if syncer is not None:
+        syncer.interval_s = float((cfg.get("sync") or {}).get("interval_s", 120))
+        rep0 = (_read_last_report(syncer) or {})
+        if rep0.get("restart_needed"):
+            notes.add("Shared folder: new code arrived from the other PC. Stop and start the trainer to use it.")
     t_start = time.time()
     done_eps = 0
     errors = 0
@@ -709,6 +834,7 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             if stop.is_set():
                 stop_reason = "stopped from the control panel"
                 break
+            _shared_tick(syncer, pool, agent, root, log, notes)
             if deadline and time.time() > deadline:
                 log.info("Time limit reached.")
                 stop_reason = "time limit reached (%.2f h)" % args.hours
@@ -747,6 +873,16 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                 notes.add("ERROR %d/%d (round %s, money %s): %s  [screenshot: %s]"
                           % (errors, MAX_ERRORS_IN_A_ROW, getattr(env, "rounds_done", "?"),
                              getattr(env, "money", "?"), e, shot))
+                if not args.sim and errors == 2 and "money counter" in str(e):
+                    # Cash that stays unreadable in the build phase can never change by itself: the build phase pays nothing, so
+                    # six retries just wait for the quit (live: '$1' after a $920 buy, four idle minutes, then the trainer gave
+                    # up). Start the round once - income makes the counter readable again - like the 5-minute failsafe would.
+                    try:
+                        if env.game.state() == "idle":
+                            log.warning("money still unreadable in the build phase - starting the round so income comes in")
+                            env.game.press_start()
+                    except Exception as ex:      # best effort: never let this break the retry loop
+                        log.warning("could not start the round blindly: %r", ex)
                 if errors >= MAX_ERRORS_IN_A_ROW:
                     log.error("Giving up so the bot doesn't click around blindly. "
                               "Run diagnose.py, fix the calibration, then restart train.py (progress is saved).")
@@ -787,6 +923,14 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             agent.flush_visits()
             agent.save(model_path, replay_path)
             knowledge.save()
+            if pool is not None:
+                try:
+                    out = pool.export_game(agent, {"episode": int(agent.episodes), "rounds": int(res["rounds_done"]),
+                                                   "status": res["status"], "ret": round(float(res["ret"]), 2)})
+                    if out:
+                        log.info("Shared this game's experience (%d steps) with the other PC", int(agent._ep_steps))
+                except Exception as exc:
+                    log.warning("Could not share this game's experience: %s", exc)
             feed.note_net_update(max(0, int(agent.updates) - 1))
             try:
                 from btd6ai.rewardlog import learned_summary
@@ -840,6 +984,13 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                 stage_won = True
                 stop_reason = "MEDAL WON - %s (first victory)" % cfg.get("stage_name", cfg.get("stage_id"))
                 log.info("*** %s ***", stop_reason)
+                break
+            if res["status"] == "victory" and stage is None and cfg.get("stop_on_win", bool(cfg["game"].get("test"))):
+                # Test mode: the way back into a game after a win (home menu -> Play -> map -> Hard -> Standard) may not open the
+                # game that was being played, so the bot stops on the win and the next game is set up by hand.
+                stop_reason = "VICTORY - stopped on the win so the next game can be set up by hand (stop_on_win)"
+                log.info("*** %s ***", stop_reason)
+                notes.add("   VICTORY: the bot stopped here and left the game on its victory screen")
                 break
             if stage is not None and cfg.get("tower_rescan", True) and not args.sim:
                 # a tower type was refused somewhere and has no scan of its own on this map: end the session here, between

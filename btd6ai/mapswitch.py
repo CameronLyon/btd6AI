@@ -91,6 +91,7 @@ def apply_to_config(cfg, m, mode, hud, info, screen):
         for key in ("slot_aim", "slot_room", "slot_gate", "slot_cat", "slot_big", "slot_allow"):
             if key in ov:
                 cfg[key] = ov[key]
+        cfg.pop("slot_off", None)
         label = ov["game"]["label"]
         played = ov["game"]["max_round"]
     else:
@@ -375,6 +376,7 @@ def apply_scan_slots(cfg, m, info):
     for key in ("slot_aim", "slot_room", "slot_gate", "slot_cat", "slot_big", "slot_allow"):
         if key in ov:
             cfg[key] = ov[key]
+    cfg.pop("slot_off", None)             # new spots: nothing is switched off until they are checked on this screen
 
 
 def rescan(config_path, runs, slug, step_x, step_y, slot_gap, stop_check=None, on_status=None):
@@ -399,8 +401,8 @@ def rescan(config_path, runs, slug, step_x, step_y, slot_gap, stop_check=None, o
         status("Pick a map.", phase="error")
         return {"ok": False, "message": "Pick a map."}
     try:
-        step_x = max(20, int(step_x))
-        step_y = max(20, int(step_y))
+        step_x = max(5, int(step_x))
+        step_y = max(5, int(step_y))
         slot_gap = max(40, int(slot_gap))
     except (TypeError, ValueError):
         status("The steps and the spot gap need to be numbers.", phase="error")

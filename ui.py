@@ -618,8 +618,8 @@ class Panel(tk.Tk):
         except (OSError, ValueError, TypeError):
             pass
         step_x, step_y, gap = default_spacing(width, height)
-        self.sweep_step_x = self._spin(row, "Step X", 20, 160, step_x)
-        self.sweep_step_y = self._spin(row, "Step Y", 20, 160, step_y)
+        self.sweep_step_x = self._spin(row, "Step X", 5, 160, step_x)
+        self.sweep_step_y = self._spin(row, "Step Y", 5, 160, step_y)
         self.sweep_gap = self._spin(row, "Spot gap", 40, 400, gap)
         row2 = tk.Frame(card, bg=PANEL)
         row2.pack(anchor="w", padx=10, pady=(0, 4))
@@ -1519,6 +1519,9 @@ class Panel(tk.Tk):
         try:
             from btd6ai import webpanel
             info = webpanel.serve(self.runs, self)
+        except ImportError:                       # this PC does not use the phone page: webpanel.py is not installed
+            self.phone.configure(text="Phone page: not installed on this PC.", fg=MUTED)
+            return
         except OSError as exc:
             self.phone.configure(text="Phone page did not start: %s" % exc, fg=BAD)
             self._append_log("Phone page did not start: %s\n" % exc, "err")
@@ -1688,8 +1691,8 @@ class Panel(tk.Tk):
             self.conn.configure(text="pick a map", fg=WARN)
             return
         name = self._label_by_slug.get(slug, slug)
-        step_x = self._spin_int(self.sweep_step_x, 20, 160, 44)
-        step_y = self._spin_int(self.sweep_step_y, 20, 160, 44)
+        step_x = self._spin_int(self.sweep_step_x, 5, 160, 44)
+        step_y = self._spin_int(self.sweep_step_y, 5, 160, 44)
         gap = self._spin_int(self.sweep_gap, 40, 400, 88)
         if not messagebox.askyesno(
                 "Sweep the map",

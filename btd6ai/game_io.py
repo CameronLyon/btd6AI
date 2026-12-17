@@ -268,26 +268,66 @@ class Screen:
                 return self._grab_once(rect)
 
 
+def placeable_cells(cfg):
+    """Every spot a tower can stand on in this map (land and water cells of the saved sweep), as an (N, 2) array of screen
+    pixels - or None when the map has no usable sweep. A click that lands near one of these can hit a tower."""
+    try:
+        from .mapswitch import current
+        from . import slotscan as _S
+        slug, _mode = current(cfg)
+        info = _S.load_scan(slug) if slug else None
+        sc = cfg.get("screen") or {}
+        w, h = int(sc.get("w") or 1920), int(sc.get("h") or 1080)
+        got = _S.zone_arrays(info, w, h) if info else None
+        if not got:
+            return None
+        land, water, xs, ys = got[0], got[1], got[2], got[3]
+        jj, ii = np.nonzero(land | water)
+        if not len(jj):
+            return None
+        return np.stack([np.asarray(xs, float)[ii], np.asarray(ys, float)[jj]], axis=1)
+    except Exception:       # noqa: BLE001 - a click-off spot must never stop a game from starting
+        return None
+
+
+def _clearance(grid, pts, chunk=400):
+    """For each grid point: the distance to the nearest of `pts` (999 when there are none)."""
+    if pts is None or not len(pts):
+        return np.full(len(grid), 999.0)
+    out = np.empty(len(grid))
+    for i in range(0, len(grid), chunk):
+        g = grid[i:i + chunk]
+        out[i:i + chunk] = np.min(np.linalg.norm(g[:, None, :] - pts[None, :, :], axis=2), axis=1)
+    return out
+
+
+# A tower's click area reaches about this far past the spot it stands on, so a click-off spot must be at least this far from
+# every spot a tower can stand on. (Seen live: the old top-center spot sat on the pond's tower spots and kept re-opening a tower.)
+CLICKOFF_CLEARANCE = 80
+
+
 def compute_safe_points(cfg, n=3):
     """Empty-ground spots to click so a selected tower's info panel closes.
 
     BTD6 puts that panel on the far left (x < ~430) or - when the tower is on the left half - on the right, in the
     strip just left of the shop (x ~1245-1650). A click that lands ON the panel does not close it, so only the middle
-    band is usable: the points are the spots in it that are furthest from every tower slot."""
+    band is usable: the points are the spots in it that are furthest from every tower slot AND from every spot the
+    map sweep says a tower can stand on (towers also go to 'nearby valid spots' when their own slot is refused)."""
     pc = cfg.get("pops") or {}
     x0, x1 = pc.get("safe_x", [480, 1215])
     y0, y1 = pc.get("safe_y", [130, 990])
+    inset = 60                                  # stay off the band's edges: the panels start right beside them
+    gx0, gx1, gy0, gy1 = int(x0) + inset, int(x1) - inset, int(y0) + inset, int(y1) - inset
     slots = np.array(cfg.get("slots") or [], dtype=float).reshape(-1, 2)
+    cells = placeable_cells(cfg)
+    grid = np.array([(x, y) for x in range(gx0, gx1 + 1, 15) for y in range(gy0, gy1 + 1, 15)], dtype=float)
+    d = np.minimum(_clearance(grid, slots), _clearance(grid, cells))
     pts = []
     sc = cfg.get("safe_click")
     if sc and x0 <= sc[0] <= x1 and y0 <= sc[1] <= y1:
-        pts.append((int(sc[0]), int(sc[1])))
-    grid = np.array([(x, y) for x in range(int(x0), int(x1) + 1, 15) for y in range(int(y0), int(y1) + 1, 15)],
-                    dtype=float)
-    if len(slots):
-        d = np.min(np.linalg.norm(grid[:, None, :] - slots[None, :, :], axis=2), axis=1)
-    else:
-        d = np.full(len(grid), 999.0)
+        near = float(min(_clearance(np.array([sc], float), slots)[0], _clearance(np.array([sc], float), cells)[0]))
+        if near >= CLICKOFF_CLEARANCE or (cells is None and not len(slots)):
+            pts.append((int(sc[0]), int(sc[1])))
     while len(pts) < n:
         score = d.copy()
         for p in pts:
@@ -499,6 +539,7 @@ class Game:
         self.max_round = cfg["game"]["max_round"]
         self._check_setup()
         self.safe_pts = compute_safe_points(cfg)
+        self._safe_known = placeable_cells(cfg) is not None or bool(cfg.get("slots"))    # else: no map data to pick them from
         log.info("click-off spots (to close a tower's panel): %s", self.safe_pts)
 
     def _check_setup(self):
@@ -688,6 +729,8 @@ class Game:
                 continue
             self.sleep(poll)
 
+    MONEY_LEFT_EXT = 24      # px the money strip is moved left in the last-resort read (see _read_number)
+
     def _read_number(self, region_name, parser, tries=4, need=2, ceiling=None, votes=None):
         """OCR a HUD number. Each screen capture is read through several image variants; the value
         wins once at least `need` readings agree and it leads the runner-up. None if it never settles."""
@@ -709,13 +752,23 @@ class Game:
         # Lives: the HUD leaf just to the right of the number is inside the box, and the wide crop reads it as an
         # extra digit (186 -> 1861), which is over the ceiling so the look is thrown away. The trimmed strip stops
         # at the digits. The wide crop is not used as a fallback, because that leaf is what it would read.
+        # Money, last resort (only reached when nothing above settled): the same trimmed strip, but starting MONEY_LEFT_EXT px
+        # further left so the whole '$' is in the crop. A lone thin '1' ('$1') next to a sliver of the '$' trims to a 20 px
+        # strip that neither OCR reads (live, round 21 of Skull Tweak: $921 - a $920 Dartling = $1, 'could not read the money
+        # counter' six times and the trainer quit); with the whole '$' it reads '1' on the fixed-threshold look and '0' on Otsu,
+        # and the dead-heat rule below settles it for the fixed-threshold '1'.
         if region_name == "money":
-            plan = [(True, tries), (False, 2)]
+            plan = [(True, tries, 0), (False, 2, 0), (True, 3, self.MONEY_LEFT_EXT)]
         elif region_name == "lives":
-            plan = [(True, tries)]
+            plan = [(True, tries, 0)]
         else:
-            plan = [(False, tries)]
-        for trim, n_tries in plan:
+            plan = [(False, tries, 0)]
+        base_rect = rect
+        for trim, n_tries, left_ext in plan:
+            rect = base_rect
+            if left_ext:
+                ext = min(left_ext, int(base_rect[0]))
+                rect = [base_rect[0] - ext, base_rect[1], base_rect[2] + ext, base_rect[3]]
             for _ in range(n_tries):
                 img = self.screen.grab(rect)
                 if trim and region_name in ("money", "lives"):
@@ -1023,11 +1076,15 @@ class Game:
             self.sleep(0.15)
 
     def panel_dismiss_at(self):
-        """Empty grass at the top center, just under the brown border.
+        """The spot clicked to close a tower's panel: the open ground furthest from every spot a tower can stand on.
 
-        Closing the upgrade panel by clicking the map was buying an upgrade: the pop-count check selects a tower,
-        and the click that was meant to leave the panel landed on an upgrade button. This strip is grass with no
-        button and no tower. On this screen the border ends near y=64 and the lives and money icons start near y=105."""
+        It used to be the top-center strip (just under the brown border), which was empty grass on the first map but is
+        the pond on Skull Tweak - a click there opened the water tower's panel instead of closing the one that was open.
+        Now it is the first of the safe points (the spot furthest from every tower slot and every placeable cell of the
+        map sweep); with no sweep it falls back to the old top-center strip."""
+        pts = getattr(self, "safe_pts", None)
+        if pts and getattr(self, "_safe_known", False):
+            return pts[0]
         w = int(getattr(getattr(self, "screen", None), "w", 0) or (self.cfg.get("screen") or {}).get("w") or 2880)
         return (w // 2, 80)
 

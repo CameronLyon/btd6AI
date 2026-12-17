@@ -38,6 +38,24 @@ class RealEnv(BaseEnv):
         self._heat_err = False
 
     # ---- new game ------------------------------------------------------------------------
+    def _test_game_begun(self, money, lives):
+        """Test mode only: why the game on screen is NOT at its start ('' when it is fresh or when that can't be told).
+        A fresh game shows the start cash, the start lives and the first round on the HUD; anything else means it was played."""
+        game = self.cfg["game"]
+        start_money, start_lives = int(game.get("start_money") or 0), int(game.get("start_lives") or 0)
+        if start_money and int(money) != start_money:
+            return "cash $%s, a new game has $%s" % (money, start_money)
+        if start_lives and int(lives) != start_lives:
+            return "%s lives, a new game has %s" % (lives, start_lives)
+        try:
+            rng = self.game.read_round_range()
+        except Exception:                      # noqa: BLE001 - an unreadable round counter is not a reason to restart
+            rng = None
+        first = int(game.get("first_round") or 0)
+        if rng and first and int(rng[0]) != first:
+            return "round %s, a new game starts at round %s" % (rng[0], first)
+        return ""
+
     def _reset_game(self):
         g = self.game
         g.focus()
@@ -51,6 +69,7 @@ class RealEnv(BaseEnv):
         self._pops_unreachable = {}
         self._cont_hud = int(self.cfg["game"].get("first_round", 1))    # the round the HUD showed last
         tried_menu = False
+        test_restarts = 0                                # Test mode: restarts of a game that had already begun (at most 2 a call)
         for attempt in range(5):
             # first look: allow up to 30 s so a round that is still running (3x speed) can finish
             st = g.wait_state(("idle", "defeat", "victory", "paused"), timeout=30 if attempt == 0 else 10)
@@ -68,6 +87,17 @@ class RealEnv(BaseEnv):
                     # Play the game that is already up. A CHIMPS game with the lives changed still counts.
                     lives = g.read_lives(default=self.cfg["game"].get("start_lives", 1))
                     self._unverified = False
+                    why = self._test_game_begun(money, lives)
+                    if why and test_restarts < 2:
+                        # The game on screen is not at its start (the bot was stopped mid-game, or the map was played a bit
+                        # by hand): the bot's own picture of the board would be blind, so start the map over first.
+                        test_restarts += 1
+                        log.info("test mode: the game on screen has already begun (%s) - restarting the map first", why)
+                        try:
+                            g.restart_game()
+                        except GameStateError as e:
+                            log.warning("restart did not go through: %s", e)
+                        continue
                     self.start_money = int(money)
                     log.info("test mode: playing the game on screen ($%s, %s lives), not checking it against a mode",
                              money, lives)
@@ -114,9 +144,17 @@ class RealEnv(BaseEnv):
     def _money_after(self, before):
         """Read the money right after a buy/upgrade click. When a purchase can't be afforded the counter
         flashes red for about a second and the OCR returns junk (seen as 2201), so ignore readings that are
-        impossibly high and, if nothing sensible is readable, wait out the flash and look again."""
+        impossibly high and, if nothing sensible is readable, wait out the flash and look again.
+
+        `self._expect_spend` (set by the caller just before, used once): what the click should have cost. When the counter stays unreadable (live: $921 - a $920 Dartling = '$1'
+        read as nothing, so the whole game was thrown away and the trainer quit with 'could not read the money counter') the
+        balance is estimated as before - expect_spend and self.money_estimated is set; the caller must then confirm from the
+        screen that the purchase really happened. Without `expect_spend` the error is raised as before."""
         g = self.game
+        expect_spend = getattr(self, "_expect_spend", None)
+        self._expect_spend = None
         self.income_jump = False
+        self.money_estimated = False
         overs = []
         for i in range(3):
             try:
@@ -136,6 +174,12 @@ class RealEnv(BaseEnv):
                                     "taking it as income, not junk", before, vals[2])
                         self.income_jump = True
                         return vals[2]
+                    if expect_spend and not any(overs):
+                        est = max(0, int(before) - int(expect_spend))
+                        log.warning("money counter unreadable after the click (bank was $%s, expected price $%s) - going on with "
+                                    "an estimate of $%d if the screen confirms the purchase", before, expect_spend, est)
+                        self.money_estimated = True
+                        return est
                     raise
                 g.sleep(0.7)
 
@@ -642,7 +686,7 @@ class RealEnv(BaseEnv):
             got = zone_arrays(info, w, h) if w > 100 and h > 100 else None
             if not got:
                 return empty
-            land, water, xs, ys, hud, step = got
+            land, water, xs, ys, hud, step = got[:6]
 
             def cells(mask):
                 out = []
@@ -756,12 +800,23 @@ class RealEnv(BaseEnv):
             g.sleep(self.tm["after_move"])
             g.click()
             g.sleep(self.tm["after_click"])
+            self._expect_spend = expect_cost or None
             after = self._money_after(before)
         except GameStateError:
             g.cancel_placement()   # don't leave a tower glued to the cursor
             raise
         spent = before - after
         ok = spent >= max(20, 0.5 * expect_cost)
+        if getattr(self, "money_estimated", False):
+            # The counter could not be read, so 'spent' is only the price we expected. Believe it only if the screen agrees: the
+            # ghost is off the cursor (the red cancel-X is gone) and the new tower's own panel is open. Otherwise it was refused.
+            self.money_estimated = False
+            ok = bool(ok and g.placing_calibrated() and g.placing_visible() is False and g.wait_panel(0.8) is not None)
+            if ok:
+                log.info("placement confirmed from the screen (tower panel open, nothing on the cursor); bank estimated at $%d", after)
+            else:
+                after, spent = before, 0
+                log.warning("could not confirm the placement from the screen - counted as not placed")
         if not ok and allow_free and spent <= 5 and g.placing_calibrated():
             # Some towers can be free (e.g. the first Dart Monkey): money didn't move, but if the red
             # cancel-X is gone the placement went through.
