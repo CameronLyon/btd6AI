@@ -1,33 +1,34 @@
 {
  "place_cost": {
+  "banana_farm": 1350,
+  "skywarden": 220,
   "dart_monkey": 215,
+  "desperado": 325,
+  "bloonscrapper": 920,
+  "mortar": 650,
+  "monkey_buccaneer": 430,
+  "glue_gunner": 245,
+  "monkey_sub": 350,
   "boomerang": 340,
-  "bomb_shooter": 405,
-  "tack_shooter": 280,
   "ice_monkey": 430,
+  "druid": 430,
+  "silas": 920,
+  "bomb_shooter": 405,
+  "quincy": 585,
   "sniper_monkey": 380,
   "wizard_monkey": 270,
-  "banana_farm": 1350,
-  "glue_gunner": 245,
-  "desperado": 325,
-  "monkey_sub": 350,
-  "monkey_buccaneer": 430,
-  "monkey_ace": 865,
-  "heli_pilot": 1620,
-  "super_monkey": 2700,
-  "ninja_monkey": 430,
-  "alchemist": 595,
-  "druid": 430,
-  "mermonkey": 325,
-  "skywarden": 220,
-  "spike_factory": 1080,
-  "monkey_village": 1295,
-  "engineer": 380,
-  "bloonscrapper": 920,
   "beast_handler": 270,
-  "mortar": 650,
+  "spike_factory": 1080,
+  "tack_shooter": 280,
   "dartling": 920,
-  "quincy": 585
+  "monkey_village": 1295,
+  "heli_pilot": 1620,
+  "ninja_monkey": 430,
+  "mermonkey": 325,
+  "monkey_ace": 865,
+  "alchemist": 595,
+  "super_monkey": 2700,
+  "engineer": 380
  },
  "slot_fail": {},
  "type_streak": {
@@ -57,569 +58,467 @@
   "engineer": 0,
   "quincy": 0,
   "heli_pilot": 0,
-  "spike_factory": 0
+  "spike_factory": 0,
+  "silas": 0
  },
  "disabled": {},
  "upg_cost": {
-  "dart_monkey|0|1": 150,
-  "dart_monkey|0|2": 215,
-  "dart_monkey|0|3": 345,
-  "dart_monkey|0|4": 1945,
-  "dart_monkey|0|5": 16200,
-  "dart_monkey|1|1": 110,
-  "dart_monkey|1|2": 205,
-  "dart_monkey|1|3": 485,
-  "dart_monkey|1|4": 7775,
-  "dart_monkey|1|5": 48600,
-  "dart_monkey|2|1": 95,
-  "dart_monkey|2|2": 215,
-  "dart_monkey|2|3": 620,
-  "dart_monkey|2|4": 2215,
-  "dart_monkey|2|5": 23220,
-  "boomerang|0|1": 215,
-  "boomerang|0|2": 300,
-  "boomerang|0|3": 650,
-  "boomerang|0|4": 2160,
-  "boomerang|0|5": 35100,
-  "boomerang|1|1": 190,
-  "boomerang|1|2": 270,
-  "boomerang|1|3": 1350,
-  "boomerang|1|4": 4535,
-  "boomerang|1|5": 37800,
-  "boomerang|2|1": 110,
-  "boomerang|2|2": 325,
-  "boomerang|2|3": 1405,
-  "boomerang|2|4": 2915,
-  "boomerang|2|5": 54000,
-  "bomb_shooter|0|1": 270,
-  "bomb_shooter|0|2": 700,
-  "bomb_shooter|0|3": 1190,
-  "bomb_shooter|0|4": 3025,
-  "bomb_shooter|0|5": 59400,
-  "bomb_shooter|1|1": 270,
-  "bomb_shooter|1|2": 430,
-  "bomb_shooter|1|3": 1080,
-  "bomb_shooter|1|4": 3725,
-  "bomb_shooter|1|5": 28080,
-  "bomb_shooter|2|1": 215,
-  "bomb_shooter|2|2": 325,
-  "bomb_shooter|2|3": 755,
-  "bomb_shooter|2|4": 2700,
-  "bomb_shooter|2|5": 32400,
-  "tack_shooter|0|1": 160,
-  "tack_shooter|0|2": 240,
-  "tack_shooter|0|3": 650,
-  "tack_shooter|0|4": 3780,
-  "tack_shooter|0|5": 49140,
-  "tack_shooter|1|1": 110,
-  "tack_shooter|1|2": 245,
-  "tack_shooter|1|3": 595,
-  "tack_shooter|1|4": 2915,
-  "tack_shooter|1|5": 16200,
-  "tack_shooter|2|1": 160,
-  "tack_shooter|2|2": 160,
-  "tack_shooter|2|3": 485,
-  "tack_shooter|2|4": 3455,
-  "tack_shooter|2|5": 21600,
-  "ice_monkey|0|1": 160,
-  "ice_monkey|0|2": 380,
-  "ice_monkey|0|3": 1620,
-  "ice_monkey|0|4": 2485,
-  "ice_monkey|0|5": 30240,
-  "ice_monkey|1|1": 215,
-  "ice_monkey|1|2": 325,
-  "ice_monkey|1|3": 2970,
-  "ice_monkey|1|4": 4320,
-  "ice_monkey|1|5": 22680,
-  "ice_monkey|2|1": 160,
-  "ice_monkey|2|2": 215,
-  "ice_monkey|2|3": 2050,
-  "ice_monkey|2|4": 2970,
-  "ice_monkey|2|5": 32400,
-  "sniper_monkey|0|1": 380,
-  "sniper_monkey|0|2": 1405,
-  "sniper_monkey|0|3": 2375,
-  "sniper_monkey|0|4": 6805,
-  "sniper_monkey|0|5": 34560,
-  "sniper_monkey|1|1": 270,
-  "sniper_monkey|1|2": 485,
-  "sniper_monkey|1|3": 2270,
-  "sniper_monkey|1|4": 8210,
-  "sniper_monkey|1|5": 12960,
-  "sniper_monkey|2|1": 485,
-  "sniper_monkey|2|2": 485,
-  "sniper_monkey|2|3": 2915,
-  "sniper_monkey|2|4": 4430,
-  "sniper_monkey|2|5": 16090,
-  "wizard_monkey|0|1": 190,
-  "wizard_monkey|0|2": 485,
-  "wizard_monkey|0|3": 1565,
-  "wizard_monkey|0|4": 10800,
-  "wizard_monkey|1|1": 325,
-  "wizard_monkey|1|2": 865,
-  "wizard_monkey|2|1": 325,
-  "wizard_monkey|2|2": 325,
-  "banana_farm|0|1": 540,
-  "banana_farm|0|2": 650,
-  "banana_farm|0|3": 3240,
-  "banana_farm|0|4": 20520,
-  "banana_farm|0|5": 108000,
-  "banana_farm|1|1": 325,
-  "banana_farm|1|2": 865,
-  "banana_farm|1|3": 3780,
-  "banana_farm|1|4": 8100,
-  "banana_farm|1|5": 108000,
-  "banana_farm|2|1": 270,
-  "banana_farm|2|2": 215,
-  "banana_farm|2|3": 3130,
-  "banana_farm|2|4": 16200,
-  "banana_farm|2|5": 64800,
-  "glue_gunner|0|1": 215,
-  "glue_gunner|0|2": 325,
-  "glue_gunner|0|3": 2160,
-  "glue_gunner|0|4": 5400,
-  "glue_gunner|0|5": 24300,
-  "glue_gunner|1|1": 110,
-  "glue_gunner|1|2": 1050,
-  "glue_gunner|1|3": 2105,
-  "glue_gunner|1|4": 4320,
-  "glue_gunner|1|5": 17280,
-  "glue_gunner|2|1": 300,
-  "glue_gunner|2|2": 430,
-  "glue_gunner|2|3": 3890,
-  "glue_gunner|2|4": 4320,
-  "glue_gunner|2|5": 25920,
-  "desperado|0|1": 215,
-  "desperado|0|2": 215,
-  "desperado|0|3": 1295,
-  "desperado|0|4": 6265,
-  "desperado|0|5": 17820,
-  "desperado|1|1": 160,
-  "desperado|1|2": 380,
-  "desperado|1|3": 3240,
-  "desperado|1|4": 6480,
-  "desperado|1|5": 45360,
-  "desperado|2|1": 240,
-  "desperado|2|2": 300,
-  "desperado|2|3": 2270,
-  "desperado|2|4": 10260,
-  "desperado|2|5": 33480,
-  "monkey_sub|0|1": 140,
-  "monkey_sub|0|2": 540,
-  "monkey_sub|0|3": 755,
-  "monkey_sub|0|4": 2485,
-  "monkey_sub|0|5": 31320,
-  "monkey_sub|1|1": 485,
-  "monkey_sub|1|2": 325,
-  "monkey_sub|1|3": 1460,
-  "monkey_sub|1|4": 14040,
-  "monkey_sub|1|5": 31320,
-  "monkey_sub|2|1": 485,
-  "monkey_sub|2|2": 1080,
-  "monkey_sub|2|3": 1190,
-  "monkey_sub|2|4": 3240,
-  "monkey_sub|2|5": 27000,
-  "monkey_buccaneer|0|1": 295,
-  "monkey_buccaneer|0|2": 460,
-  "monkey_buccaneer|0|3": 3620,
-  "monkey_buccaneer|0|4": 8640,
-  "monkey_buccaneer|0|5": 28080,
-  "monkey_buccaneer|1|1": 595,
-  "monkey_buccaneer|1|2": 540,
-  "monkey_buccaneer|1|3": 970,
-  "monkey_buccaneer|1|4": 4210,
-  "monkey_buccaneer|1|5": 31320,
-  "monkey_buccaneer|2|1": 215,
-  "monkey_buccaneer|2|2": 380,
   "monkey_buccaneer|2|3": 2590,
-  "monkey_buccaneer|2|4": 5940,
-  "monkey_buccaneer|2|5": 24840,
-  "monkey_ace|0|1": 485,
-  "monkey_ace|0|2": 595,
-  "monkey_ace|0|3": 1080,
-  "monkey_ace|0|4": 3565,
-  "monkey_ace|0|5": 45900,
-  "monkey_ace|1|1": 215,
-  "monkey_ace|1|2": 380,
-  "monkey_ace|1|3": 970,
-  "monkey_ace|1|4": 17280,
-  "monkey_ace|1|5": 28080,
-  "monkey_ace|2|1": 540,
-  "monkey_ace|2|2": 595,
-  "monkey_ace|2|3": 2755,
-  "monkey_ace|2|4": 25270,
-  "monkey_ace|2|5": 97200,
-  "heli_pilot|0|1": 865,
-  "heli_pilot|0|2": 540,
-  "heli_pilot|0|3": 1565,
   "heli_pilot|0|4": 21600,
-  "heli_pilot|0|5": 48600,
-  "heli_pilot|1|1": 325,
-  "heli_pilot|1|2": 650,
-  "heli_pilot|1|3": 3780,
-  "heli_pilot|1|4": 10260,
-  "heli_pilot|1|5": 32400,
-  "heli_pilot|2|1": 270,
-  "heli_pilot|2|2": 380,
-  "heli_pilot|2|3": 3670,
-  "heli_pilot|2|4": 9180,
-  "heli_pilot|2|5": 37800,
-  "super_monkey|0|1": 2160,
-  "super_monkey|0|2": 2700,
-  "super_monkey|0|3": 21600,
-  "super_monkey|0|4": 108000,
-  "super_monkey|0|5": 540000,
-  "super_monkey|1|1": 1620,
-  "super_monkey|1|2": 2050,
-  "super_monkey|1|3": 8100,
-  "super_monkey|1|4": 27000,
-  "super_monkey|1|5": 75600,
-  "super_monkey|2|1": 3240,
-  "super_monkey|2|2": 1295,
-  "super_monkey|2|3": 6050,
-  "super_monkey|2|4": 60000,
-  "super_monkey|2|5": 178900,
-  "ninja_monkey|0|1": 380,
-  "ninja_monkey|0|2": 380,
-  "ninja_monkey|0|3": 970,
-  "ninja_monkey|0|4": 2970,
-  "ninja_monkey|0|5": 37800,
-  "ninja_monkey|1|1": 270,
-  "ninja_monkey|1|2": 430,
-  "ninja_monkey|1|3": 1295,
-  "ninja_monkey|1|4": 5615,
-  "ninja_monkey|1|5": 23760,
-  "ninja_monkey|2|1": 325,
-  "ninja_monkey|2|2": 485,
-  "ninja_monkey|2|3": 2430,
-  "ninja_monkey|2|4": 5400,
-  "ninja_monkey|2|5": 43200,
-  "alchemist|0|1": 270,
-  "alchemist|0|2": 380,
-  "alchemist|0|3": 1510,
-  "alchemist|0|4": 3080,
-  "alchemist|0|5": 51840,
-  "alchemist|1|1": 270,
-  "alchemist|1|2": 515,
-  "alchemist|1|3": 3025,
-  "alchemist|1|4": 4535,
-  "alchemist|1|5": 48600,
-  "alchemist|2|1": 700,
-  "alchemist|2|2": 485,
-  "alchemist|2|3": 1080,
-  "alchemist|2|4": 2970,
-  "alchemist|2|5": 43200,
-  "druid|0|1": 380,
-  "druid|0|2": 920,
-  "druid|0|3": 1835,
-  "druid|0|4": 4860,
-  "druid|0|5": 64800,
-  "druid|1|1": 270,
-  "druid|1|2": 380,
-  "druid|1|3": 1135,
-  "druid|1|4": 5290,
-  "druid|1|5": 37800,
-  "druid|2|1": 110,
-  "druid|2|2": 325,
-  "druid|2|3": 650,
-  "druid|2|4": 2540,
-  "druid|2|5": 48600,
-  "mermonkey|0|1": 160,
-  "mermonkey|0|2": 270,
-  "mermonkey|0|3": 1945,
-  "mermonkey|0|4": 4535,
-  "mermonkey|0|5": 24840,
-  "mermonkey|1|1": 215,
-  "mermonkey|1|2": 245,
-  "mermonkey|1|3": 2160,
-  "mermonkey|1|4": 8640,
-  "mermonkey|1|5": 56160,
-  "mermonkey|2|1": 215,
-  "mermonkey|2|2": 300,
-  "mermonkey|2|3": 2160,
-  "mermonkey|2|4": 8210,
-  "mermonkey|2|5": 27000,
-  "skywarden|2|2": 270,
-  "spike_factory|0|1": 865,
-  "spike_factory|0|2": 650,
-  "spike_factory|0|3": 2485,
-  "spike_factory|0|4": 10260,
-  "spike_factory|0|5": 135000,
-  "spike_factory|1|1": 650,
-  "spike_factory|1|2": 865,
-  "spike_factory|1|3": 2700,
-  "spike_factory|1|4": 7560,
-  "spike_factory|1|5": 44280,
-  "spike_factory|2|1": 160,
-  "spike_factory|2|2": 430,
-  "spike_factory|2|3": 1405,
-  "spike_factory|2|4": 3890,
-  "spike_factory|2|5": 32400,
-  "monkey_village|0|1": 430,
-  "monkey_village|0|2": 1620,
-  "monkey_village|0|3": 865,
-  "monkey_village|0|4": 2700,
-  "monkey_village|0|5": 27000,
-  "monkey_village|1|1": 270,
-  "monkey_village|1|2": 2160,
-  "monkey_village|1|3": 8100,
-  "monkey_village|1|4": 21600,
-  "monkey_village|1|5": 43200,
-  "monkey_village|2|1": 540,
-  "monkey_village|2|2": 540,
-  "monkey_village|2|3": 10800,
-  "monkey_village|2|4": 3240,
-  "engineer|0|1": 540,
-  "engineer|0|2": 430,
-  "engineer|0|3": 620,
-  "engineer|0|4": 2700,
-  "engineer|0|5": 34560,
-  "engineer|1|1": 270,
-  "engineer|1|2": 380,
-  "engineer|1|3": 970,
-  "engineer|1|4": 14580,
-  "engineer|1|5": 77760,
-  "engineer|2|1": 485,
-  "engineer|2|2": 235,
-  "engineer|2|3": 485,
-  "engineer|2|4": 3890,
-  "engineer|2|5": 48600,
-  "bloonscrapper|0|1": 380,
-  "bloonscrapper|0|2": 485,
-  "bloonscrapper|0|3": 2915,
-  "bloonscrapper|0|4": 10260,
-  "bloonscrapper|0|5": 46665,
-  "bloonscrapper|1|1": 215,
-  "bloonscrapper|1|2": 540,
-  "bloonscrapper|1|3": 1295,
-  "bloonscrapper|1|4": 9070,
-  "bloonscrapper|1|5": 54000,
-  "bloonscrapper|2|1": 160,
-  "bloonscrapper|2|2": 700,
-  "bloonscrapper|2|3": 1190,
-  "bloonscrapper|2|4": 3240,
-  "bloonscrapper|2|5": 51840,
   "beast_handler|0|1": 170,
-  "beast_handler|0|2": 875,
-  "beast_handler|0|3": 2170,
-  "beast_handler|0|4": 13500,
-  "beast_handler|0|5": 48600,
-  "beast_handler|1|1": 190,
-  "beast_handler|1|2": 895,
-  "beast_handler|1|3": 2230,
-  "beast_handler|1|4": 10260,
-  "beast_handler|1|5": 64800,
-  "beast_handler|2|1": 205,
-  "beast_handler|2|2": 930,
-  "beast_handler|2|3": 2290,
-  "beast_handler|2|4": 9720,
-  "beast_handler|2|5": 32400,
-  "mortar|0|1": 325,
-  "mortar|0|2": 540,
-  "mortar|0|3": 890,
-  "mortar|0|4": 7560,
-  "mortar|0|5": 38880,
-  "mortar|1|1": 430,
-  "mortar|1|2": 540,
-  "mortar|1|3": 970,
-  "mortar|1|4": 7020,
-  "mortar|1|5": 41040,
-  "mortar|2|1": 215,
-  "mortar|2|2": 430,
-  "mortar|2|3": 1190,
-  "mortar|2|4": 10260,
-  "mortar|2|5": 43200,
-  "dartling|0|1": 325,
-  "dartling|0|2": 970,
+  "glue_gunner|1|3": 2105,
   "dartling|0|3": 3240,
+  "dart_monkey|2|3": 620,
+  "alchemist|0|3": 1510,
+  "monkey_village|2|2": 540,
+  "beast_handler|2|1": 205,
+  "engineer|0|3": 620,
+  "bloonscrapper|0|4": 10260,
+  "mortar|2|2": 430,
+  "ninja_monkey|0|4": 2970,
+  "sniper_monkey|2|2": 485,
+  "mermonkey|1|1": 215,
+  "monkey_buccaneer|0|2": 460,
+  "tack_shooter|2|2": 160,
+  "spike_factory|1|3": 2700,
+  "wizard_monkey|1|4": 6479,
+  "engineer|0|1": 540,
+  "tack_shooter|0|4": 3780,
+  "mortar|2|5": 43200,
+  "boomerang|2|1": 110,
+  "monkey_ace|2|2": 595,
+  "monkey_buccaneer|2|2": 380,
+  "banana_farm|1|3": 3780,
+  "boomerang|0|1": 215,
+  "ice_monkey|1|2": 325,
+  "glue_gunner|0|2": 325,
+  "monkey_sub|0|5": 31320,
+  "mortar|0|3": 890,
+  "spike_factory|2|3": 1405,
   "dartling|0|4": 12690,
-  "dartling|0|5": 81000,
-  "dartling|1|1": 270,
-  "dartling|1|2": 1025,
-  "dartling|1|3": 4860,
-  "dartling|1|4": 5400,
+  "desperado|2|4": 10260,
+  "spike_factory|0|3": 2485,
+  "boomerang|1|1": 190,
+  "banana_farm|1|1": 325,
+  "mortar|1|4": 7020,
+  "bomb_shooter|0|2": 700,
+  "boomerang|2|2": 325,
+  "super_monkey|2|4": 60000,
+  "beast_handler|0|2": 875,
+  "monkey_sub|2|1": 485,
+  "monkey_village|1|2": 2160,
+  "desperado|1|1": 160,
+  "super_monkey|2|5": 178900,
+  "monkey_sub|1|4": 14040,
+  "monkey_ace|1|1": 215,
+  "alchemist|0|4": 3080,
+  "ninja_monkey|2|4": 5400,
+  "ice_monkey|2|2": 215,
+  "ice_monkey|0|4": 2485,
+  "ninja_monkey|0|5": 37800,
+  "sniper_monkey|0|3": 2375,
+  "skywarden|1|1": 190,
+  "druid|1|3": 1135,
+  "tack_shooter|0|5": 49140,
+  "monkey_ace|1|4": 17280,
+  "druid|2|3": 650,
+  "monkey_ace|0|1": 485,
+  "tack_shooter|1|2": 245,
+  "boomerang|0|5": 35100,
+  "monkey_sub|1|3": 1460,
+  "bloonscrapper|1|3": 1295,
+  "beast_handler|1|1": 190,
+  "skywarden|0|4": 3240,
+  "monkey_ace|1|5": 28080,
+  "super_monkey|0|2": 2700,
+  "dart_monkey|2|2": 215,
   "dartling|1|5": 70200,
   "dartling|2|1": 160,
+  "super_monkey|2|1": 3240,
+  "banana_farm|0|2": 650,
+  "bloonscrapper|2|2": 700,
+  "super_monkey|2|2": 1295,
+  "mermonkey|0|1": 160,
+  "monkey_village|1|3": 8100,
+  "dart_monkey|0|1": 150,
+  "beast_handler|2|4": 9720,
+  "alchemist|1|3": 3025,
+  "desperado|0|3": 1295,
+  "ninja_monkey|2|3": 2430,
+  "monkey_sub|0|3": 755,
+  "beast_handler|2|3": 2290,
   "dartling|2|2": 1295,
-  "dartling|2|3": 3240,
-  "dartling|2|4": 12960,
-  "dartling|2|5": 62640,
-  "skywarden|2|1": 160,
-  "skywarden|0|1": 150,
-  "skywarden|1|1": 190,
+  "super_monkey|0|3": 21600,
+  "sniper_monkey|1|4": 8210,
+  "bloonscrapper|0|2": 485,
+  "desperado|0|1": 215,
+  "monkey_village|0|3": 865,
+  "mermonkey|2|2": 300,
+  "sniper_monkey|2|1": 485,
+  "bomb_shooter|2|2": 325,
+  "mortar|0|2": 540,
+  "druid|2|2": 325,
+  "spike_factory|2|2": 430,
+  "beast_handler|2|5": 32400,
+  "desperado|0|2": 215,
+  "heli_pilot|0|1": 865,
+  "druid|1|5": 37800,
+  "alchemist|2|4": 2970,
+  "beast_handler|2|2": 930,
+  "engineer|2|5": 48600,
+  "monkey_buccaneer|0|4": 8640,
+  "mermonkey|0|5": 24840,
+  "mortar|1|3": 970,
+  "monkey_village|0|5": 27000,
+  "dartling|0|5": 81000,
+  "dart_monkey|1|2": 205,
+  "spike_factory|1|4": 7560,
+  "glue_gunner|0|5": 24300,
+  "mortar|0|5": 38880,
+  "ice_monkey|2|4": 2970,
+  "glue_gunner|2|3": 3890,
+  "engineer|0|5": 34560,
+  "spike_factory|0|5": 135000,
+  "bomb_shooter|0|5": 59400,
+  "mermonkey|2|4": 8210,
+  "monkey_sub|0|4": 2485,
+  "banana_farm|2|2": 215,
+  "monkey_sub|0|2": 540,
+  "ice_monkey|2|5": 32400,
+  "druid|1|4": 5290,
+  "bomb_shooter|1|2": 430,
+  "desperado|1|2": 380,
+  "bloonscrapper|1|5": 54000,
+  "mermonkey|0|3": 1945,
+  "monkey_buccaneer|1|4": 4210,
+  "ninja_monkey|1|4": 5615,
+  "desperado|0|5": 17820,
+  "bloonscrapper|1|4": 9070,
+  "ice_monkey|2|1": 160,
+  "bloonscrapper|0|3": 2915,
+  "heli_pilot|0|5": 48600,
+  "druid|0|1": 380,
+  "bomb_shooter|0|1": 270,
+  "boomerang|1|4": 4535,
+  "beast_handler|1|4": 10260,
+  "bomb_shooter|2|5": 32400,
+  "sniper_monkey|1|3": 2270,
+  "dartling|1|1": 270,
+  "monkey_sub|1|1": 485,
+  "monkey_sub|1|2": 325,
+  "monkey_ace|2|5": 97200,
+  "glue_gunner|2|1": 300,
+  "spike_factory|0|4": 10260,
+  "boomerang|2|5": 54000,
+  "ninja_monkey|1|3": 1295,
+  "monkey_ace|2|4": 25270,
+  "engineer|2|3": 485,
+  "ice_monkey|1|3": 2970,
+  "sniper_monkey|1|5": 12960,
+  "glue_gunner|2|4": 4320,
+  "monkey_sub|2|2": 1080,
   "skywarden|1|2": 295,
+  "dartling|2|3": 3240,
+  "beast_handler|0|5": 48600,
+  "sniper_monkey|0|5": 34560,
+  "sniper_monkey|2|4": 4430,
+  "boomerang|1|5": 37800,
+  "engineer|0|2": 430,
+  "bomb_shooter|0|3": 1190,
+  "desperado|2|2": 300,
+  "sniper_monkey|2|5": 16090,
+  "ice_monkey|0|2": 380,
+  "monkey_sub|2|5": 27000,
+  "engineer|1|1": 270,
+  "mermonkey|1|5": 56160,
+  "mortar|0|1": 325,
+  "monkey_village|1|1": 270,
+  "ice_monkey|1|4": 4320,
+  "monkey_village|1|5": 43200,
+  "heli_pilot|1|2": 650,
+  "tack_shooter|2|5": 21600,
+  "heli_pilot|2|4": 9180,
+  "dartling|1|3": 4860,
+  "dart_monkey|2|1": 95,
+  "mortar|0|4": 7560,
+  "monkey_buccaneer|0|1": 295,
+  "glue_gunner|1|4": 4320,
+  "ninja_monkey|2|2": 485,
+  "heli_pilot|1|1": 325,
+  "super_monkey|1|4": 27000,
+  "banana_farm|0|3": 3240,
+  "druid|2|4": 2540,
+  "dartling|1|2": 1025,
+  "monkey_ace|2|1": 540,
+  "bloonscrapper|0|5": 46665,
+  "druid|0|4": 4860,
+  "ice_monkey|0|3": 1620,
+  "spike_factory|2|5": 32400,
+  "ninja_monkey|2|5": 43200,
+  "monkey_buccaneer|1|2": 540,
+  "alchemist|2|2": 485,
+  "super_monkey|2|3": 6050,
+  "ice_monkey|0|5": 30240,
+  "skywarden|0|1": 150,
+  "super_monkey|0|4": 108000,
+  "monkey_ace|0|3": 1080,
+  "banana_farm|2|5": 64800,
+  "ice_monkey|1|1": 215,
+  "banana_farm|0|4": 20520,
+  "monkey_village|0|2": 1620,
+  "boomerang|0|4": 2160,
+  "tack_shooter|2|3": 485,
+  "skywarden|0|5": 20520,
+  "alchemist|1|5": 48600,
+  "druid|0|3": 1835,
+  "desperado|2|1": 240,
+  "boomerang|0|3": 650,
+  "boomerang|0|2": 300,
+  "dart_monkey|0|2": 215,
+  "sniper_monkey|0|1": 380,
+  "mermonkey|2|1": 215,
+  "heli_pilot|1|5": 32400,
+  "heli_pilot|2|2": 380,
+  "tack_shooter|1|1": 110,
+  "monkey_village|2|3": 10800,
+  "wizard_monkey|1|2": 865,
+  "monkey_sub|2|3": 1190,
+  "alchemist|2|5": 43200,
+  "monkey_buccaneer|2|5": 24840,
+  "dart_monkey|1|4": 7775,
+  "mortar|2|4": 10260,
+  "monkey_sub|1|5": 31320,
+  "beast_handler|1|3": 2230,
+  "spike_factory|1|2": 865,
+  "mermonkey|0|4": 4535,
+  "monkey_village|0|1": 430,
+  "dart_monkey|0|4": 1945,
+  "banana_farm|1|5": 108000,
+  "desperado|2|5": 33480,
+  "heli_pilot|0|2": 540,
+  "druid|0|5": 64800,
+  "monkey_village|2|4": 3240,
+  "alchemist|0|1": 270,
+  "monkey_sub|2|4": 3240,
+  "alchemist|0|2": 380,
+  "bomb_shooter|0|4": 3025,
+  "super_monkey|1|3": 8100,
+  "monkey_buccaneer|1|3": 970,
+  "banana_farm|2|3": 3130,
+  "spike_factory|0|1": 865,
+  "heli_pilot|2|5": 37800,
+  "dartling|0|2": 970,
+  "mermonkey|2|3": 2160,
+  "glue_gunner|0|4": 5400,
+  "monkey_ace|0|4": 3565,
+  "bloonscrapper|1|2": 540,
+  "mortar|1|1": 430,
+  "spike_factory|1|5": 44280,
+  "dart_monkey|1|3": 485,
+  "beast_handler|0|3": 2170,
+  "monkey_ace|0|2": 595,
+  "alchemist|1|1": 270,
+  "super_monkey|0|1": 2160,
+  "monkey_buccaneer|1|1": 595,
+  "monkey_ace|0|5": 45900,
+  "spike_factory|0|2": 650,
+  "dartling|2|4": 12960,
+  "ninja_monkey|1|5": 23760,
+  "dartling|1|4": 5400,
+  "super_monkey|0|5": 540000,
+  "glue_gunner|0|1": 215,
+  "mermonkey|2|5": 27000,
+  "tack_shooter|1|5": 16200,
+  "engineer|0|4": 2700,
+  "dartling|0|1": 325,
+  "banana_farm|2|1": 270,
+  "super_monkey|1|2": 2050,
+  "sniper_monkey|0|2": 1405,
+  "mortar|2|3": 1190,
+  "monkey_buccaneer|2|4": 5940,
+  "skywarden|2|4": 96506,
+  "wizard_monkey|2|2": 325,
+  "dart_monkey|0|3": 345,
+  "bomb_shooter|2|1": 215,
+  "monkey_village|1|4": 21600,
+  "bloonscrapper|2|5": 51840,
+  "wizard_monkey|0|1": 190,
+  "tack_shooter|2|4": 3455,
+  "alchemist|1|4": 4535,
+  "tack_shooter|0|1": 160,
+  "wizard_monkey|2|1": 325,
+  "glue_gunner|1|2": 1050,
+  "dartling|2|5": 62640,
+  "banana_farm|1|4": 8100,
+  "wizard_monkey|0|3": 1565,
+  "beast_handler|0|4": 13500,
+  "ninja_monkey|1|2": 430,
+  "mortar|1|5": 41040,
+  "dart_monkey|1|5": 48600,
+  "monkey_sub|0|1": 140,
+  "alchemist|1|2": 515,
+  "spike_factory|2|1": 160,
+  "bomb_shooter|1|5": 28080,
+  "mortar|2|1": 215,
+  "dart_monkey|2|5": 23220,
+  "sniper_monkey|1|1": 270,
+  "tack_shooter|1|4": 2915,
+  "wizard_monkey|0|2": 485,
+  "bloonscrapper|2|4": 3240,
+  "tack_shooter|0|3": 650,
   "skywarden|0|2": 190,
+  "desperado|2|3": 2270,
+  "beast_handler|1|5": 64800,
+  "glue_gunner|1|1": 110,
+  "monkey_buccaneer|1|5": 31320,
+  "druid|1|2": 380,
+  "bomb_shooter|2|4": 2700,
+  "mermonkey|0|2": 270,
+  "banana_farm|2|4": 16200,
+  "boomerang|1|2": 270,
+  "boomerang|2|3": 1405,
+  "ice_monkey|2|3": 2050,
+  "super_monkey|1|5": 75600,
+  "engineer|2|1": 485,
+  "mermonkey|1|4": 8640,
+  "dart_monkey|1|1": 110,
+  "heli_pilot|2|1": 270,
+  "bomb_shooter|1|3": 1080,
+  "glue_gunner|2|2": 430,
+  "bloonscrapper|2|3": 1190,
+  "wizard_monkey|1|1": 325,
+  "tack_shooter|1|3": 595,
+  "sniper_monkey|1|2": 485,
+  "monkey_buccaneer|0|5": 28080,
+  "bomb_shooter|1|1": 270,
+  "bloonscrapper|1|1": 215,
+  "monkey_village|0|4": 2700,
+  "monkey_ace|1|3": 970,
+  "glue_gunner|0|3": 2160,
+  "super_monkey|1|1": 1620,
+  "skywarden|2|1": 160,
+  "skywarden|2|2": 270,
+  "monkey_ace|2|3": 2755,
+  "heli_pilot|2|3": 3670,
+  "alchemist|2|3": 1080,
+  "desperado|1|4": 6480,
+  "monkey_buccaneer|0|3": 3620,
+  "bomb_shooter|1|4": 3725,
+  "glue_gunner|2|5": 25920,
+  "monkey_buccaneer|2|1": 215,
+  "tack_shooter|0|2": 240,
+  "druid|2|1": 110,
+  "dart_monkey|0|5": 16200,
+  "desperado|1|5": 45360,
+  "banana_farm|0|5": 108000,
+  "sniper_monkey|0|4": 6805,
   "skywarden|2|3": 1620,
-  "skywarden|0|3": 1295
+  "ice_monkey|0|1": 160,
+  "tack_shooter|2|1": 160,
+  "dart_monkey|2|4": 2215,
+  "spike_factory|2|4": 3890,
+  "engineer|2|2": 235,
+  "ninja_monkey|1|1": 270,
+  "ice_monkey|1|5": 22680,
+  "spike_factory|1|1": 650,
+  "heli_pilot|0|3": 1565,
+  "engineer|1|2": 380,
+  "mermonkey|1|3": 2160,
+  "ninja_monkey|2|1": 325,
+  "desperado|0|4": 6265,
+  "desperado|1|3": 3240,
+  "heli_pilot|1|4": 10260,
+  "boomerang|2|4": 2915,
+  "ninja_monkey|0|3": 970,
+  "ninja_monkey|0|1": 380,
+  "engineer|1|4": 14580,
+  "mortar|1|2": 540,
+  "bloonscrapper|0|1": 380,
+  "banana_farm|1|2": 865,
+  "alchemist|0|5": 51840,
+  "bloonscrapper|2|1": 160,
+  "druid|1|1": 270,
+  "druid|2|5": 48600,
+  "druid|0|2": 920,
+  "engineer|1|5": 77760,
+  "alchemist|2|1": 700,
+  "engineer|1|3": 970,
+  "wizard_monkey|0|4": 10800,
+  "bomb_shooter|2|3": 755,
+  "glue_gunner|1|5": 17280,
+  "monkey_ace|1|2": 380,
+  "banana_farm|0|1": 540,
+  "heli_pilot|1|3": 3780,
+  "skywarden|0|3": 1295,
+  "beast_handler|1|2": 895,
+  "mermonkey|1|2": 245,
+  "sniper_monkey|2|3": 2915,
+  "boomerang|1|3": 1350,
+  "monkey_village|2|1": 540,
+  "ninja_monkey|0|2": 380,
+  "engineer|2|4": 3890,
+  "wizard_monkey|1|3": 3565
  },
  "upg_fail": {
-  "skywarden|1|3": [
-   3,
-   364
+  "desperado|0|1": [
+   1,
+   345
+  ],
+  "skywarden|2|5": [
+   1,
+   3976
+  ],
+  "beast_handler|2|1": [
+   1,
+   361
+  ],
+  "sniper_monkey|2|5": [
+   2,
+   29881
+  ],
+  "bomb_shooter|2|1": [
+   1,
+   218
+  ],
+  "tack_shooter|0|5": [
+   2,
+   70941
+  ],
+  "desperado|2|1": [
+   2,
+   825
+  ],
+  "mermonkey|2|1": [
+   2,
+   312
+  ],
+  "ice_monkey|0|5": [
+   2,
+   70941
+  ],
+  "dart_monkey|2|5": [
+   1,
+   29881
   ],
   "wizard_monkey|2|3": [
-   1,
-   397
+   3,
+   1088
+  ],
+  "skywarden|1|3": [
+   5,
+   10471
   ]
  },
  "slot_eff": {
-  "skywarden|19": [
-   116.633,
-   9
-  ],
-  "beast_handler|8": [
-   27.174,
+  "heli_pilot|26": [
+   53.121,
    1
   ],
-  "bomb_shooter|12": [
-   80.658,
-   1
-  ],
-  "dart_monkey|18": [
-   147.619,
-   1
-  ],
-  "sniper_monkey|20": [
-   62.576,
-   7
-  ],
-  "skywarden|1": [
-   36.391,
-   17
-  ],
-  "mermonkey|18": [
+  "mermonkey|2": [
    0.0,
    1
   ],
-  "ninja_monkey|8": [
-   14.815,
-   5
-  ],
-  "dart_monkey|16": [
-   51.681,
-   1
-  ],
-  "wizard_monkey|14": [
-   66.554,
-   3
-  ],
-  "mermonkey|4": [
-   57.934,
-   2
-  ],
-  "beast_handler|11": [
-   13.044,
-   3
-  ],
-  "skywarden|3": [
-   7.429,
-   8
-  ],
-  "boomerang|7": [
-   0.0,
-   1
-  ],
-  "skywarden|15": [
-   128.137,
-   4
-  ],
-  "mortar|28": [
-   42.256,
-   6
-  ],
-  "wizard_monkey|13": [
-   73.148,
-   2
-  ],
-  "ice_monkey|3": [
-   0.0,
-   1
-  ],
-  "skywarden|10": [
-   9.065,
-   15
-  ],
-  "wizard_monkey|4": [
-   35.677,
-   25
-  ],
-  "dart_monkey|13": [
-   101.295,
-   13
-  ],
-  "boomerang|1": [
-   26.912,
-   2
-  ],
-  "dart_monkey|15": [
-   32.981,
-   19
-  ],
-  "desperado|17": [
-   42.906,
-   6
-  ],
-  "dart_monkey|21": [
-   0.0,
-   1
-  ],
-  "mermonkey|7": [
-   0.0,
-   1
-  ],
-  "sniper_monkey|6": [
-   0.0,
-   1
-  ],
-  "sniper_monkey|7": [
-   83.566,
-   7
-  ],
-  "tack_shooter|16": [
-   0.0,
-   1
-  ],
-  "beast_handler|3": [
-   0.0,
-   1
-  ],
-  "monkey_sub|24": [
-   58.716,
-   3
-  ],
-  "skywarden|18": [
-   127.437,
-   10
-  ],
-  "wizard_monkey|15": [
-   206.667,
-   1
-  ],
-  "tack_shooter|3": [
-   0.0,
-   1
-  ],
-  "druid|17": [
-   100.322,
-   1
-  ],
-  "ice_monkey|22": [
-   5.372,
-   2
-  ],
-  "tack_shooter|5": [
-   0.0,
-   1
-  ],
-  "dart_monkey|12": [
-   70.08,
-   8
-  ],
-  "tack_shooter|9": [
-   10.969,
-   2
-  ],
-  "skywarden|11": [
+  "wizard_monkey|7": [
    0.0,
    1
   ],
@@ -627,335 +526,7 @@
    0.0,
    1
   ],
-  "alchemist|0": [
-   27.171,
-   1
-  ],
-  "beast_handler|19": [
-   0.0,
-   1
-  ],
-  "beast_handler|20": [
-   6.056,
-   2
-  ],
-  "monkey_ace|28": [
-   35.486,
-   3
-  ],
-  "dartling|5": [
-   20.899,
-   1
-  ],
-  "skywarden|0": [
-   60.709,
-   3
-  ],
-  "beast_handler|16": [
-   12.966,
-   2
-  ],
-  "desperado|11": [
-   49.492,
-   2
-  ],
-  "ninja_monkey|13": [
-   108.63,
-   2
-  ],
-  "monkey_buccaneer|23": [
-   25.485,
-   4
-  ],
-  "druid|2": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|18": [
-   86.658,
-   22
-  ],
-  "sniper_monkey|14": [
-   70.71,
-   13
-  ],
-  "skywarden|21": [
-   64.42,
-   13
-  ],
-  "beast_handler|13": [
-   66.087,
-   3
-  ],
-  "super_monkey|29": [
-   0.494,
-   1
-  ],
-  "boomerang|8": [
-   14.073,
-   12
-  ],
-  "engineer|0": [
-   8.502,
-   2
-  ],
-  "dart_monkey|17": [
-   93.027,
-   7
-  ],
-  "skywarden|5": [
-   0.0,
-   1
-  ],
-  "ice_monkey|24": [
-   6.252,
-   2
-  ],
-  "quincy|16": [
-   116.581,
-   1
-  ],
-  "heli_pilot|27": [
-   34.05,
-   1
-  ],
-  "skywarden|6": [
-   147.497,
-   6
-  ],
-  "wizard_monkey|16": [
-   121.147,
-   5
-  ],
-  "wizard_monkey|7": [
-   0.0,
-   1
-  ],
-  "quincy|19": [
-   153.739,
-   2
-  ],
-  "dart_monkey|19": [
-   38.731,
-   2
-  ],
-  "tack_shooter|6": [
-   0.0,
-   1
-  ],
-  "bomb_shooter|9": [
-   30.453,
-   2
-  ],
-  "desperado|15": [
-   38.08,
-   2
-  ],
-  "monkey_sub|25": [
-   39.198,
-   3
-  ],
-  "tack_shooter|15": [
-   0.0,
-   1
-  ],
-  "skywarden|7": [
-   0.0,
-   1
-  ],
-  "tack_shooter|11": [
-   0.0,
-   1
-  ],
-  "mermonkey|25": [
-   31.209,
-   1
-  ],
-  "tack_shooter|13": [
-   93.585,
-   5
-  ],
-  "dart_monkey|11": [
-   14.48,
-   16
-  ],
-  "monkey_buccaneer|25": [
-   72.665,
-   13
-  ],
-  "dartling|13": [
-   28.868,
-   1
-  ],
-  "quincy|10": [
-   22.965,
-   3
-  ],
-  "wizard_monkey|5": [
-   0.0,
-   1
-  ],
-  "alchemist|7": [
-   0.0,
-   1
-  ],
-  "dart_monkey|2": [
-   0.0,
-   1
-  ],
-  "bomb_shooter|10": [
-   10.614,
-   1
-  ],
-  "sniper_monkey|2": [
-   115.789,
-   1
-  ],
-  "dart_monkey|9": [
-   25.404,
-   8
-  ],
-  "monkey_sub|22": [
-   45.777,
-   10
-  ],
-  "engineer|10": [
-   4.03,
-   2
-  ],
-  "quincy|7": [
-   0.0,
-   1
-  ],
-  "mermonkey|14": [
-   16.847,
-   3
-  ],
-  "wizard_monkey|0": [
-   18.596,
-   2
-  ],
-  "druid|16": [
-   58.158,
-   3
-  ],
-  "skywarden|20": [
-   84.331,
-   3
-  ],
-  "mermonkey|12": [
-   0.741,
-   1
-  ],
-  "quincy|5": [
-   0.0,
-   1
-  ],
-  "skywarden|14": [
-   29.031,
-   3
-  ],
-  "dart_monkey|5": [
-   0.0,
-   1
-  ],
-  "tack_shooter|20": [
-   0.0,
-   1
-  ],
-  "super_monkey|9": [
-   0.0,
-   1
-  ],
-  "bomb_shooter|2": [
-   0.0,
-   1
-  ],
-  "monkey_buccaneer|24": [
-   54.434,
-   4
-  ],
-  "wizard_monkey|20": [
-   88.62,
-   2
-  ],
-  "tack_shooter|10": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|11": [
-   92.36,
-   2
-  ],
-  "skywarden|16": [
-   90.294,
-   10
-  ],
-  "boomerang|17": [
-   56.76,
-   1
-  ],
-  "dart_monkey|7": [
-   0.0,
-   1
-  ],
-  "heli_pilot|30": [
-   0.0,
-   1
-  ],
-  "skywarden|2": [
-   0.0,
-   1
-  ],
-  "spike_factory|6": [
-   32.986,
-   1
-  ],
-  "tack_shooter|7": [
-   0.0,
-   1
-  ],
-  "ice_monkey|2": [
-   0.0,
-   1
-  ],
-  "boomerang|21": [
-   27.683,
-   1
-  ],
-  "boomerang|3": [
-   2.677,
-   2
-  ],
-  "dart_monkey|4": [
-   21.702,
-   3
-  ],
-  "beast_handler|15": [
-   8.987,
-   2
-  ],
-  "ninja_monkey|20": [
-   22.093,
-   2
-  ],
-  "boomerang|0": [
-   18.512,
-   2
-  ],
-  "dartling|9": [
-   32.963,
-   1
-  ],
-  "mermonkey|3": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|2": [
-   0.0,
-   1
-  ],
-  "mermonkey|2": [
+  "boomerang|7": [
    0.0,
    1
   ],
@@ -963,43 +534,467 @@
    18.803,
    1
   ],
-  "dart_monkey|6": [
-   62.736,
-   5
+  "tack_shooter|18": [
+   0.0,
+   1
+  ],
+  "silas|11": [
+   2.174,
+   1
+  ],
+  "mermonkey|23": [
+   9.231,
+   1
+  ],
+  "bomb_shooter|2": [
+   0.0,
+   1
+  ],
+  "skywarden|11": [
+   0.0,
+   1
+  ],
+  "desperado|10": [
+   3.436,
+   2
+  ],
+  "mortar|27": [
+   60.94,
+   2
+  ],
+  "tack_shooter|14": [
+   59.718,
+   1
+  ],
+  "engineer|0": [
+   8.502,
+   2
+  ],
+  "boomerang|20": [
+   90.087,
+   1
+  ],
+  "skywarden|19": [
+   100.108,
+   15
+  ],
+  "skywarden|2": [
+   0.0,
+   1
+  ],
+  "mermonkey|7": [
+   0.0,
+   1
+  ],
+  "monkey_sub|23": [
+   62.914,
+   4
+  ],
+  "dart_monkey|9": [
+   28.816,
+   15
+  ],
+  "skywarden|6": [
+   127.18,
+   19
+  ],
+  "desperado|11": [
+   49.492,
+   2
+  ],
+  "boomerang|3": [
+   2.677,
+   2
   ],
   "alchemist|3": [
    2.472,
    2
   ],
-  "dart_monkey|0": [
-   32.965,
+  "mermonkey|9": [
+   34.412,
+   4
+  ],
+  "tack_shooter|21": [
+   0.0,
+   1
+  ],
+  "dart_monkey|14": [
+   62.253,
+   2
+  ],
+  "dart_monkey|2": [
+   0.0,
+   1
+  ],
+  "dart_monkey|19": [
+   68.968,
+   5
+  ],
+  "skywarden|15": [
+   76.565,
+   10
+  ],
+  "sniper_monkey|2": [
+   115.789,
+   1
+  ],
+  "wizard_monkey|18": [
+   86.151,
+   26
+  ],
+  "ice_monkey|22": [
+   5.372,
+   2
+  ],
+  "desperado|12": [
+   151.912,
+   2
+  ],
+  "sniper_monkey|7": [
+   83.566,
+   7
+  ],
+  "bomb_shooter|0": [
+   9.083,
+   1
+  ],
+  "heli_pilot|27": [
+   34.05,
+   1
+  ],
+  "skywarden|10": [
+   16.87,
+   17
+  ],
+  "boomerang|19": [
+   90.321,
+   2
+  ],
+  "quincy|16": [
+   116.581,
+   1
+  ],
+  "tack_shooter|5": [
+   0.0,
+   1
+  ],
+  "sniper_monkey|6": [
+   0.0,
+   1
+  ],
+  "boomerang|21": [
+   27.683,
+   1
+  ],
+  "dart_monkey|12": [
+   70.08,
+   8
+  ],
+  "quincy|7": [
+   0.0,
+   1
+  ],
+  "skywarden|0": [
+   38.342,
+   6
+  ],
+  "beast_handler|19": [
+   0.0,
+   1
+  ],
+  "monkey_sub|24": [
+   58.716,
    3
   ],
-  "monkey_sub|23": [
-   17.878,
-   2
+  "tack_shooter|9": [
+   7.313,
+   3
+  ],
+  "dart_monkey|7": [
+   0.0,
+   1
+  ],
+  "sniper_monkey|21": [
+   105.594,
+   1
+  ],
+  "skywarden|16": [
+   90.294,
+   10
+  ],
+  "bomb_shooter|12": [
+   80.658,
+   1
+  ],
+  "dartling|13": [
+   28.868,
+   1
+  ],
+  "bomb_shooter|18": [
+   89.885,
+   1
+  ],
+  "dart_monkey|15": [
+   12.182,
+   23
+  ],
+  "monkey_ace|28": [
+   35.486,
+   3
+  ],
+  "monkey_buccaneer|25": [
+   40.812,
+   15
+  ],
+  "dart_monkey|13": [
+   83.884,
+   15
+  ],
+  "beast_handler|13": [
+   74.912,
+   6
+  ],
+  "druid|17": [
+   100.322,
+   1
+  ],
+  "druid|2": [
+   0.0,
+   1
   ],
   "skywarden|8": [
-   25.0,
+   26.688,
+   5
+  ],
+  "alchemist|0": [
+   27.171,
+   1
+  ],
+  "desperado|17": [
+   42.906,
+   6
+  ],
+  "dart_monkey|5": [
+   0.0,
+   1
+  ],
+  "quincy|19": [
+   153.739,
    2
   ],
-  "dart_monkey|10": [
-   11.753,
+  "tack_shooter|20": [
+   0.0,
+   1
+  ],
+  "dartling|9": [
+   39.632,
    2
   ],
-  "mermonkey|24": [
-   47.153,
-   3
+  "bloonscrapper|0": [
+   0.579,
+   1
+  ],
+  "beast_handler|16": [
+   12.966,
+   2
+  ],
+  "sniper_monkey|8": [
+   134.733,
+   1
+  ],
+  "tack_shooter|10": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|20": [
+   88.62,
+   2
+  ],
+  "skywarden|7": [
+   0.0,
+   1
+  ],
+  "beast_handler|14": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|19": [
+   52.441,
+   1
+  ],
+  "skywarden|21": [
+   64.42,
+   13
+  ],
+  "beast_handler|8": [
+   13.587,
+   2
+  ],
+  "dart_monkey|17": [
+   93.027,
+   7
+  ],
+  "dartling|5": [
+   20.899,
+   1
+  ],
+  "bloonscrapper|2": [
+   0.556,
+   1
+  ],
+  "boomerang|17": [
+   56.76,
+   1
+  ],
+  "monkey_sub|25": [
+   24.735,
+   5
   ],
   "tack_shooter|1": [
    6.209,
    2
   ],
-  "skywarden|12": [
-   714.205,
+  "heli_pilot|30": [
+   0.0,
    1
   ],
-  "tack_shooter|18": [
+  "ice_monkey|24": [
+   6.252,
+   2
+  ],
+  "alchemist|7": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|8": [
+   31.73,
+   7
+  ],
+  "tack_shooter|6": [
+   0.0,
+   1
+  ],
+  "engineer|2": [
+   0.0,
+   1
+  ],
+  "tack_shooter|13": [
+   79.567,
+   9
+  ],
+  "desperado|14": [
+   32.721,
+   2
+  ],
+  "druid|16": [
+   45.568,
+   4
+  ],
+  "wizard_monkey|13": [
+   73.148,
+   2
+  ],
+  "bomb_shooter|10": [
+   10.614,
+   1
+  ],
+  "dart_monkey|21": [
+   0.0,
+   1
+  ],
+  "boomerang|8": [
+   14.073,
+   12
+  ],
+  "bomb_shooter|3": [
+   13.333,
+   1
+  ],
+  "tack_shooter|16": [
+   0.0,
+   1
+  ],
+  "beast_handler|11": [
+   13.044,
+   3
+  ],
+  "wizard_monkey|14": [
+   39.736,
+   6
+  ],
+  "desperado|19": [
+   50.692,
+   3
+  ],
+  "skywarden|5": [
+   0.0,
+   1
+  ],
+  "mermonkey|24": [
+   36.946,
+   8
+  ],
+  "spike_factory|6": [
+   32.986,
+   1
+  ],
+  "druid|11": [
+   323.58,
+   1
+  ],
+  "ice_monkey|9": [
+   103.127,
+   1
+  ],
+  "beast_handler|3": [
+   0.0,
+   1
+  ],
+  "sniper_monkey|14": [
+   44.434,
+   22
+  ],
+  "wizard_monkey|15": [
+   50.538,
+   4
+  ],
+  "monkey_ace|26": [
+   30.551,
+   1
+  ],
+  "mermonkey|18": [
+   0.0,
+   1
+  ],
+  "ice_monkey|7": [
+   0.0,
+   2
+  ],
+  "tack_shooter|15": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|4": [
+   45.992,
+   26
+  ],
+  "super_monkey|9": [
+   0.0,
+   1
+  ],
+  "beast_handler|10": [
+   1.557,
+   1
+  ],
+  "ninja_monkey|8": [
+   14.815,
+   5
+  ],
+  "mermonkey|25": [
+   31.209,
+   1
+  ],
+  "silas|2": [
    0.0,
    1
   ],
@@ -1007,1033 +1002,1557 @@
    23.527,
    1
   ],
-  "beast_handler|10": [
-   1.557,
+  "monkey_sub|22": [
+   51.752,
+   15
+  ],
+  "alchemist|4": [
+   16.532,
    1
   ],
-  "ninja_monkey|19": [
-   127.132,
+  "ninja_monkey|2": [
+   0.0,
    1
+  ],
+  "boomerang|1": [
+   26.912,
+   2
+  ],
+  "super_monkey|27": [
+   0.0,
+   2
+  ],
+  "dart_monkey|6": [
+   72.714,
+   11
+  ],
+  "engineer|14": [
+   14.835,
+   1
+  ],
+  "dart_monkey|16": [
+   25.84,
+   2
+  ],
+  "skywarden|3": [
+   7.429,
+   8
+  ],
+  "wizard_monkey|0": [
+   18.596,
+   2
+  ],
+  "skywarden|20": [
+   79.114,
+   4
+  ],
+  "monkey_buccaneer|24": [
+   38.539,
+   6
+  ],
+  "silas|3": [
+   143.152,
+   3
+  ],
+  "sniper_monkey|3": [
+   42.564,
+   1
+  ],
+  "super_monkey|29": [
+   0.494,
+   1
+  ],
+  "wizard_monkey|11": [
+   45.924,
+   4
+  ],
+  "ninja_monkey|20": [
+   22.093,
+   2
+  ],
+  "wizard_monkey|16": [
+   84.803,
+   6
+  ],
+  "dart_monkey|4": [
+   21.424,
+   4
+  ],
+  "skywarden|18": [
+   74.286,
+   15
+  ],
+  "beast_handler|7": [
+   0.0,
+   1
+  ],
+  "monkey_buccaneer|23": [
+   25.485,
+   4
   ],
   "quincy|12": [
    240.684,
    1
   ],
-  "wizard_monkey|8": [
-   14.815,
+  "ninja_monkey|13": [
+   108.63,
+   2
+  ],
+  "dart_monkey|11": [
+   16.369,
+   17
+  ],
+  "boomerang|0": [
+   16.059,
+   3
+  ],
+  "dart_monkey|18": [
+   150.445,
+   8
+  ],
+  "desperado|15": [
+   38.08,
+   2
+  ],
+  "spike_factory|0": [
+   19.091,
    1
   ],
-  "tack_shooter|21": [
+  "ice_monkey|2": [
+   0.0,
+   1
+  ],
+  "desperado|4": [
+   178.529,
+   1
+  ],
+  "skywarden|14": [
+   29.031,
+   3
+  ],
+  "wizard_monkey|5": [
+   0.0,
+   1
+  ],
+  "beast_handler|20": [
+   6.056,
+   2
+  ],
+  "engineer|10": [
+   11.812,
+   7
+  ],
+  "mermonkey|3": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|9": [
+   16.425,
+   1
+  ],
+  "quincy|5": [
+   0.0,
+   1
+  ],
+  "super_monkey|26": [
+   0.0,
+   1
+  ],
+  "skywarden|12": [
+   68.501,
+   16
+  ],
+  "tack_shooter|3": [
+   0.0,
+   1
+  ],
+  "mortar|30": [
+   203.695,
+   5
+  ],
+  "boomerang|6": [
+   70.885,
+   2
+  ],
+  "bomb_shooter|9": [
+   30.453,
+   2
+  ],
+  "dart_monkey|20": [
+   21.032,
+   3
+  ],
+  "ice_monkey|5": [
+   0.0,
+   1
+  ],
+  "druid|20": [
+   0.0,
+   1
+  ],
+  "mermonkey|5": [
+   0.0,
+   2
+  ],
+  "tack_shooter|11": [
+   0.0,
+   1
+  ],
+  "dart_monkey|8": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|21": [
+   0.0,
+   1
+  ],
+  "tack_shooter|4": [
+   24.944,
+   8
+  ],
+  "skywarden|1": [
+   36.391,
+   17
+  ],
+  "super_monkey|30": [
+   30.0,
+   1
+  ],
+  "mortar|28": [
+   46.249,
+   8
+  ],
+  "quincy|10": [
+   22.965,
+   3
+  ],
+  "mermonkey|14": [
+   25.429,
+   4
+  ],
+  "wizard_monkey|2": [
+   0.0,
+   1
+  ],
+  "sniper_monkey|20": [
+   62.576,
+   7
+  ],
+  "beast_handler|15": [
+   8.987,
+   2
+  ],
+  "tack_shooter|2": [
+   0.0,
+   1
+  ],
+  "dart_monkey|0": [
+   32.965,
+   3
+  ],
+  "ninja_monkey|19": [
+   127.132,
+   1
+  ],
+  "ice_monkey|3": [
+   0.0,
+   1
+  ],
+  "desperado|16": [
+   70.739,
+   2
+  ],
+  "dart_monkey|10": [
+   11.151,
+   10
+  ],
+  "tack_shooter|7": [
+   0.0,
+   1
+  ],
+  "desperado|13": [
+   69.296,
+   1
+  ],
+  "mermonkey|4": [
+   45.631,
+   7
+  ],
+  "ice_monkey|23": [
+   15.201,
+   3
+  ],
+  "mortar|29": [
    0.0,
    1
   ],
   "desperado|0": [
    45.089,
    1
+  ],
+  "mermonkey|12": [
+   0.741,
+   1
   ]
  },
  "type_eff": {
   "skywarden": [
-   122.692,
-   107
-  ],
-  "beast_handler": [
-   18.65,
-   16
-  ],
-  "bomb_shooter": [
-   25.351,
-   5
+   143.817,
+   161
   ],
   "dart_monkey": [
-   35.416,
-   90
-  ],
-  "sniper_monkey": [
-   55.384,
-   27
-  ],
-  "mermonkey": [
-   36.721,
-   13
-  ],
-  "ninja_monkey": [
-   78.563,
-   9
-  ],
-  "wizard_monkey": [
-   51.265,
-   66
-  ],
-  "boomerang": [
-   13.594,
-   20
-  ],
-  "mortar": [
-   42.256,
-   6
-  ],
-  "ice_monkey": [
-   3.067,
-   6
+   15.028,
+   135
   ],
   "desperado": [
-   44.423,
-   13
+   77.257,
+   26
   ],
-  "tack_shooter": [
-   19.452,
-   19
+  "bloonscrapper": [
+   0.567,
+   2
   ],
-  "monkey_sub": [
-   38.356,
-   18
-  ],
-  "druid": [
-   49.565,
-   5
-  ],
-  "alchemist": [
-   7.762,
-   4
-  ],
-  "monkey_ace": [
-   35.486,
-   3
-  ],
-  "dartling": [
-   27.577,
-   3
+  "mortar": [
+   169.553,
+   15
   ],
   "monkey_buccaneer": [
-   69.88,
-   21
+   23.204,
+   25
   ],
-  "super_monkey": [
-   0.494,
-   1
+  "monkey_sub": [
+   72.2,
+   25
   ],
-  "engineer": [
-   8.354,
-   3
+  "boomerang": [
+   73.713,
+   26
+  ],
+  "ice_monkey": [
+   33.236,
+   13
+  ],
+  "druid": [
+   116.455,
+   8
+  ],
+  "silas": [
+   109.851,
+   5
+  ],
+  "bomb_shooter": [
+   39.797,
+   8
   ],
   "quincy": [
    128.948,
    9
   ],
-  "heli_pilot": [
-   34.05,
-   1
+  "sniper_monkey": [
+   65.616,
+   39
+  ],
+  "wizard_monkey": [
+   48.355,
+   88
+  ],
+  "beast_handler": [
+   40.034,
+   22
+  ],
+  "dartling": [
+   33.194,
+   4
+  ],
+  "tack_shooter": [
+   33.749,
+   33
   ],
   "spike_factory": [
-   32.986,
-   1
+   26.038,
+   2
+  ],
+  "heli_pilot": [
+   43.585,
+   2
+  ],
+  "mermonkey": [
+   40.449,
+   29
+  ],
+  "ninja_monkey": [
+   54.994,
+   10
+  ],
+  "monkey_ace": [
+   34.006,
+   4
+  ],
+  "alchemist": [
+   10.393,
+   5
+  ],
+  "super_monkey": [
+   15.247,
+   2
+  ],
+  "engineer": [
+   8.983,
+   10
   ]
  },
  "path_eff": {
-  "beast_handler|1": [
-   25.656,
-   10
-  ],
-  "dart_monkey|1": [
-   24.499,
-   32
-  ],
-  "dart_monkey|2": [
-   56.872,
-   38
-  ],
-  "skywarden|2": [
-   77.38,
-   21
-  ],
-  "ninja_monkey|2": [
-   19.598,
-   2
-  ],
   "mermonkey|0": [
-   41.196,
-   9
+   38.432,
+   18
   ],
   "beast_handler|2": [
-   19.797,
-   8
-  ],
-  "boomerang|0": [
-   24.022,
-   11
-  ],
-  "boomerang|2": [
-   17.941,
-   12
-  ],
-  "ice_monkey|0": [
-   6.259,
-   4
-  ],
-  "ice_monkey|1": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|0": [
-   79.089,
-   25
-  ],
-  "wizard_monkey|2": [
-   40.731,
-   4
-  ],
-  "dart_monkey|0": [
-   22.598,
-   27
-  ],
-  "wizard_monkey|1": [
-   126.746,
-   5
-  ],
-  "skywarden|0": [
-   181.412,
-   22
-  ],
-  "tack_shooter|1": [
-   20.424,
-   12
-  ],
-  "desperado|1": [
-   31.488,
-   9
-  ],
-  "monkey_sub|0": [
-   32.976,
+   28.635,
    10
-  ],
-  "tack_shooter|2": [
-   0.0,
-   2
-  ],
-  "druid|2": [
-   60.154,
-   3
-  ],
-  "ice_monkey|2": [
-   7.75,
-   3
-  ],
-  "tack_shooter|0": [
-   20.816,
-   9
-  ],
-  "sniper_monkey|2": [
-   40.911,
-   3
-  ],
-  "skywarden|1": [
-   252.771,
-   14
-  ],
-  "desperado|0": [
-   31.415,
-   1
-  ],
-  "dartling|2": [
-   27.577,
-   3
-  ],
-  "sniper_monkey|1": [
-   50.921,
-   6
-  ],
-  "desperado|2": [
-   32.26,
-   5
-  ],
-  "ninja_monkey|0": [
-   50.98,
-   1
   ],
   "monkey_buccaneer|0": [
    28.566,
    5
   ],
-  "monkey_buccaneer|2": [
-   35.86,
-   12
-  ],
-  "sniper_monkey|0": [
-   31.024,
-   1
-  ],
-  "engineer|0": [
-   12.361,
-   2
-  ],
-  "engineer|1": [
-   8.673,
-   2
-  ],
-  "monkey_buccaneer|1": [
-   26.156,
-   7
-  ],
-  "boomerang|1": [
-   17.07,
-   9
-  ],
-  "heli_pilot|0": [
-   34.05,
-   1
-  ],
-  "ninja_monkey|1": [
-   5.475,
-   1
-  ],
   "mermonkey|2": [
-   17.626,
-   3
-  ],
-  "bomb_shooter|0": [
-   31.276,
-   1
+   15.414,
+   8
   ],
   "mortar|0": [
-   34.222,
+   189.915,
+   6
+  ],
+  "dartling|1": [
+   30.915,
+   2
+  ],
+  "sniper_monkey|1": [
+   60.706,
+   13
+  ],
+  "mortar|2": [
+   192.364,
+   6
+  ],
+  "desperado|1": [
+   37.058,
+   15
+  ],
+  "alchemist|1": [
+   6.113,
+   4
+  ],
+  "wizard_monkey|1": [
+   50.008,
+   13
+  ],
+  "boomerang|0": [
+   44.762,
+   14
+  ],
+  "mermonkey|1": [
+   38.343,
+   9
+  ],
+  "bomb_shooter|2": [
+   6.566,
+   3
+  ],
+  "heli_pilot|0": [
+   43.585,
+   2
+  ],
+  "spike_factory|0": [
+   19.091,
+   1
+  ],
+  "ice_monkey|2": [
+   38.014,
+   7
+  ],
+  "ninja_monkey|1": [
+   2.737,
    2
   ],
   "mortar|1": [
    35.466,
    2
   ],
-  "dartling|1": [
-   30.915,
-   2
+  "beast_handler|1": [
+   36.894,
+   11
   ],
-  "monkey_sub|2": [
-   27.039,
-   7
-  ],
-  "alchemist|1": [
-   1.648,
-   3
-  ],
-  "monkey_ace|0": [
-   44.558,
-   1
-  ],
-  "monkey_ace|1": [
-   44.558,
-   1
-  ],
-  "bomb_shooter|2": [
-   5.307,
-   2
-  ],
-  "mortar|2": [
-   42.934,
-   2
-  ],
-  "engineer|2": [
-   0.343,
-   1
-  ],
-  "mermonkey|1": [
-   35.072,
+  "engineer|0": [
+   5.787,
    5
   ],
-  "monkey_sub|1": [
-   14.705,
+  "monkey_ace|0": [
+   37.555,
    2
   ],
-  "druid|0": [
-   80.139,
-   1
+  "druid|2": [
+   139.182,
+   4
+  ],
+  "druid|1": [
+   169.885,
+   2
+  ],
+  "monkey_sub|0": [
+   49.823,
+   13
+  ],
+  "ice_monkey|0": [
+   34.23,
+   10
+  ],
+  "monkey_ace|1": [
+   37.555,
+   2
   ],
   "alchemist|0": [
    2.472,
    2
-  ]
- },
- "build_eff": {
-  "skywarden|0-0-0": [
-   110.186,
-   63
   ],
-  "beast_handler|0-1-0": [
-   18.772,
-   4
+  "bloonscrapper|1": [
+   0.579,
+   1
   ],
-  "bomb_shooter|0-0-0": [
-   55.144,
-   2
-  ],
-  "dart_monkey|0-1-1": [
-   71.066,
-   4
-  ],
-  "sniper_monkey|0-0-0": [
-   67.322,
-   19
-  ],
-  "skywarden|0-0-1": [
-   78.727,
-   8
-  ],
-  "mermonkey|0-0-0": [
+  "ice_monkey|1": [
    0.0,
-   3
-  ],
-  "ninja_monkey|0-0-1": [
-   33.721,
    1
   ],
-  "wizard_monkey|0-0-0": [
-   44.374,
-   39
+  "skywarden|2": [
+   43.767,
+   35
   ],
-  "mermonkey|1-0-0": [
-   78.007,
-   1
+  "dartling|2": [
+   33.194,
+   4
   ],
-  "beast_handler|0-1-1": [
-   33.499,
+  "sniper_monkey|0": [
+   79.545,
    5
   ],
-  "boomerang|1-0-1": [
-   21.972,
-   2
-  ],
-  "mortar|0-0-0": [
-   46.218,
-   2
-  ],
-  "ice_monkey|1-1-0": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|1-0-2": [
-   40.015,
-   2
-  ],
-  "dart_monkey|2-0-1": [
-   32.906,
-   4
-  ],
-  "boomerang|0-0-0": [
-   19.726,
-   3
-  ],
-  "dart_monkey|0-0-0": [
-   36.906,
-   30
-  ],
-  "desperado|0-0-0": [
-   75.099,
-   2
-  ],
-  "wizard_monkey|0-1-0": [
-   38.655,
-   1
-  ],
-  "skywarden|1-0-0": [
-   43.987,
-   7
-  ],
-  "beast_handler|0-0-0": [
-   0.0,
-   4
-  ],
-  "tack_shooter|0-1-0": [
-   0.0,
-   3
-  ],
-  "dart_monkey|2-1-0": [
-   21.951,
-   2
-  ],
-  "desperado|0-1-0": [
-   37.089,
-   5
-  ],
-  "monkey_sub|1-0-0": [
-   51.127,
-   5
-  ],
-  "tack_shooter|0-1-2": [
-   0.0,
-   1
-  ],
-  "druid|0-0-1": [
-   50.161,
-   2
-  ],
-  "dart_monkey|2-2-0": [
-   33.98,
-   2
-  ],
-  "dart_monkey|0-0-1": [
-   52.068,
-   4
-  ],
-  "wizard_monkey|2-0-1": [
-   12.244,
-   1
-  ],
-  "ice_monkey|1-0-1": [
-   10.745,
-   1
-  ],
-  "tack_shooter|1-1-0": [
-   26.478,
-   6
-  ],
-  "tack_shooter|0-0-0": [
-   29.438,
-   6
-  ],
-  "skywarden|1-0-1": [
-   155.927,
-   4
-  ],
-  "wizard_monkey|1-0-0": [
-   85.795,
-   17
-  ],
-  "dart_monkey|1-0-1": [
-   40.227,
-   3
-  ],
-  "dart_monkey|0-2-0": [
-   6.287,
-   4
-  ],
-  "sniper_monkey|0-0-1": [
-   39.383,
-   2
-  ],
-  "skywarden|0-2-0": [
-   33.941,
-   1
-  ],
-  "ice_monkey|1-0-0": [
-   0.0,
-   1
-  ],
-  "alchemist|0-0-0": [
-   27.171,
-   1
-  ],
-  "beast_handler|0-0-1": [
-   4.851,
-   2
-  ],
-  "dart_monkey|2-0-2": [
-   34.996,
-   5
-  ],
-  "wizard_monkey|1-1-0": [
-   268.971,
-   2
-  ],
-  "dart_monkey|0-1-0": [
-   42.415,
-   6
-  ],
-  "skywarden|1-0-2": [
-   4.812,
-   1
-  ],
-  "desperado|1-2-0": [
-   31.415,
-   1
-  ],
-  "monkey_ace|0-0-0": [
-   30.949,
-   2
-  ],
-  "skywarden|0-1-0": [
-   55.03,
-   5
-  ],
-  "skywarden|2-0-0": [
-   42.997,
-   6
-  ],
-  "dartling|0-0-1": [
-   20.899,
-   1
-  ],
-  "sniper_monkey|0-1-0": [
-   55.411,
-   4
-  ],
-  "skywarden|1-1-0": [
-   394.196,
-   2
-  ],
-  "desperado|0-2-1": [
-   29.636,
-   1
-  ],
-  "ninja_monkey|0-0-0": [
-   76.161,
-   6
-  ],
-  "dart_monkey|3-0-1": [
-   26.381,
-   1
-  ],
-  "desperado|0-0-2": [
-   27.907,
-   1
-  ],
-  "skywarden|0-1-1": [
-   28.755,
-   3
-  ],
-  "ninja_monkey|1-0-0": [
+  "ninja_monkey|0": [
    50.98,
    1
   ],
-  "dart_monkey|0-2-1": [
-   53.338,
-   3
-  ],
-  "monkey_buccaneer|1-0-2": [
-   26.515,
-   3
-  ],
-  "dart_monkey|1-0-0": [
-   41.887,
-   4
-  ],
-  "dart_monkey|1-1-0": [
-   74.593,
-   2
-  ],
-  "monkey_buccaneer|0-0-0": [
-   103.668,
+  "desperado|2": [
+   33.811,
    7
   ],
-  "super_monkey|0-0-0": [
-   0.494,
+  "monkey_buccaneer|2": [
+   26.428,
+   15
+  ],
+  "bomb_shooter|1": [
+   11.208,
+   2
+  ],
+  "spike_factory|2": [
+   19.091,
    1
   ],
-  "sniper_monkey|2-1-0": [
-   31.024,
+  "monkey_sub|1": [
+   40.936,
+   4
+  ],
+  "skywarden|1": [
+   6.216,
+   25
+  ],
+  "dart_monkey|1": [
+   29.137,
+   49
+  ],
+  "dartling|0": [
+   46.301,
    1
   ],
-  "boomerang|3-0-2": [
-   2.858,
-   1
+  "tack_shooter|0": [
+   41.741,
+   18
   ],
-  "dart_monkey|0-1-3": [
-   162.42,
+  "dart_monkey|2": [
+   5.922,
+   60
+  ],
+  "ninja_monkey|2": [
+   13.065,
    3
   ],
-  "engineer|3-2-0": [
-   17.004,
-   1
-  ],
-  "skywarden|0-1-2": [
-   17.989,
-   1
-  ],
-  "monkey_buccaneer|0-2-2": [
-   15.34,
-   1
-  ],
-  "ice_monkey|2-0-2": [
-   12.504,
-   1
-  ],
-  "quincy|0-0-0": [
-   128.948,
+  "monkey_buccaneer|1": [
+   22.921,
    9
   ],
-  "boomerang|0-1-0": [
-   25.585,
-   1
+  "boomerang|1": [
+   45.611,
+   11
   ],
-  "dart_monkey|0-1-2": [
-   49.64,
-   4
+  "wizard_monkey|2": [
+   40.477,
+   7
   ],
-  "heli_pilot|2-0-0": [
-   34.05,
-   1
+  "sniper_monkey|2": [
+   53.063,
+   7
   ],
-  "ninja_monkey|0-3-2": [
-   5.475,
-   1
+  "monkey_sub|2": [
+   51.656,
+   9
   ],
-  "skywarden|1-2-0": [
-   23.124,
-   1
+  "tack_shooter|2": [
+   19.286,
+   6
   ],
-  "wizard_monkey|2-0-0": [
-   52.808,
-   1
-  ],
-  "skywarden|0-0-3": [
-   51.368,
-   1
-  ],
-  "beast_handler|0-1-2": [
-   37.966,
-   1
-  ],
-  "monkey_buccaneer|0-3-2": [
-   23.382,
+  "bloonscrapper|2": [
+   0.567,
    2
   ],
-  "boomerang|2-2-0": [
-   33.356,
+  "bomb_shooter|0": [
+   60.581,
    2
   ],
-  "monkey_sub|0-0-0": [
-   58.907,
-   4
+  "wizard_monkey|0": [
+   49.397,
+   32
   ],
-  "ice_monkey|0-0-2": [
-   0.0,
-   1
+  "dart_monkey|0": [
+   25.609,
+   41
   ],
-  "tack_shooter|2-1-0": [
-   43.524,
+  "tack_shooter|1": [
+   34.605,
+   21
+  ],
+  "druid|0": [
+   48.165,
    2
   ],
-  "wizard_monkey|0-0-1": [
-   64.0,
-   1
-  ],
-  "boomerang|0-2-1": [
-   12.199,
-   3
-  ],
-  "mermonkey|2-0-1": [
-   31.209,
-   1
-  ],
-  "bomb_shooter|1-0-0": [
-   31.276,
-   1
-  ],
-  "dart_monkey|0-0-3": [
-   45.615,
+  "engineer|2": [
+   0.924,
    2
   ],
-  "sniper_monkey|0-1-1": [
-   43.968,
-   1
+  "boomerang|2": [
+   54.647,
+   16
   ],
-  "mortar|2-3-0": [
-   28.957,
-   1
+  "engineer|1": [
+   5.852,
+   5
   ],
-  "dartling|0-1-2": [
-   28.868,
-   1
-  ],
-  "monkey_sub|1-0-1": [
-   25.569,
-   3
-  ],
-  "alchemist|0-1-0": [
-   0.0,
-   1
-  ],
-  "monkey_buccaneer|1-1-0": [
-   39.157,
-   1
-  ],
-  "skywarden|0-2-1": [
-   72.163,
-   1
-  ],
-  "monkey_ace|1-1-0": [
-   44.558,
-   1
-  ],
-  "boomerang|1-3-0": [
-   8.316,
-   1
-  ],
-  "monkey_sub|0-0-1": [
-   93.014,
-   1
-  ],
-  "dart_monkey|1-0-2": [
-   18.632,
+  "desperado|0": [
+   56.733,
    2
   ],
-  "bomb_shooter|0-0-1": [
-   5.307,
-   2
-  ],
-  "monkey_buccaneer|0-2-1": [
-   37.469,
+  "skywarden|0": [
+   55.541,
+   41
+  ]
+ },
+ "build_eff": {
+  "boomerang|1-0-0": [
+   22.342,
    1
   ],
-  "mortar|0-1-0": [
-   41.975,
+  "tack_shooter|2-2-0": [
+   61.126,
    1
   ],
-  "boomerang|1-0-2": [
-   7.559,
-   1
-  ],
-  "monkey_buccaneer|0-3-1": [
-   20.31,
-   1
-  ],
-  "mortar|2-0-1": [
-   39.487,
-   1
-  ],
-  "engineer|0-2-2": [
-   0.343,
-   1
-  ],
-  "mermonkey|2-2-0": [
-   28.873,
-   3
-  ],
-  "monkey_sub|0-2-3": [
-   10.094,
+  "bomb_shooter|0-1-0": [
+   13.333,
    1
   ],
   "boomerang|0-3-1": [
    1.313,
    1
   ],
-  "druid|2-0-2": [
-   80.139,
+  "dart_monkey|0-2-4": [
+   405.645,
    1
   ],
-  "mermonkey|0-0-1": [
-   0.741,
+  "alchemist|0-1-0": [
+   8.266,
+   2
+  ],
+  "monkey_buccaneer|1-0-0": [
+   19.179,
    1
   ],
-  "monkey_buccaneer|0-0-2": [
-   41.062,
-   2
+  "quincy|0-0-0": [
+   128.948,
+   9
   ],
-  "dart_monkey|1-2-0": [
-   13.534,
-   2
+  "tack_shooter|0-1-2": [
+   0.0,
+   1
   ],
-  "dart_monkey|0-0-2": [
-   43.524,
+  "dart_monkey|3-1-0": [
+   56.126,
+   1
+  ],
+  "dart_monkey|1-0-0": [
+   43.019,
+   6
+  ],
+  "monkey_buccaneer|0-3-2": [
+   23.852,
    3
   ],
-  "druid|0-0-0": [
-   47.167,
+  "mermonkey|2-0-2": [
+   18.78,
    2
   ],
-  "boomerang|1-0-0": [
-   22.342,
+  "skywarden|0-0-4": [
+   5.416,
+   1
+  ],
+  "bloonscrapper|0-0-1": [
+   0.556,
+   1
+  ],
+  "boomerang|3-0-2": [
+   2.858,
+   1
+  ],
+  "bomb_shooter|0-3-1": [
+   9.083,
+   1
+  ],
+  "ice_monkey|4-0-2": [
+   33.746,
+   1
+  ],
+  "bloonscrapper|0-1-1": [
+   0.579,
+   1
+  ],
+  "skywarden|2-0-3": [
+   21.604,
+   1
+  ],
+  "monkey_buccaneer|0-1-1": [
+   24.613,
+   1
+  ],
+  "wizard_monkey|0-0-0": [
+   36.213,
+   50
+  ],
+  "dart_monkey|1-0-2": [
+   19.671,
+   4
+  ],
+  "dart_monkey|0-1-3": [
+   162.42,
+   3
+  ],
+  "monkey_sub|1-0-0": [
+   51.127,
+   5
+  ],
+  "dart_monkey|4-0-2": [
+   20.983,
+   1
+  ],
+  "mermonkey|1-0-2": [
+   17.3,
+   1
+  ],
+  "desperado|0-2-1": [
+   29.636,
+   1
+  ],
+  "monkey_buccaneer|0-3-1": [
+   20.31,
+   1
+  ],
+  "ice_monkey|2-0-4": [
+   103.127,
+   1
+  ],
+  "skywarden|0-1-0": [
+   55.575,
+   7
+  ],
+  "boomerang|2-0-1": [
+   21.569,
+   3
+  ],
+  "tack_shooter|1-1-0": [
+   36.716,
+   7
+  ],
+  "wizard_monkey|0-1-2": [
+   30.898,
+   2
+  ],
+  "mermonkey|0-0-0": [
+   39.753,
+   7
+  ],
+  "boomerang|0-1-0": [
+   25.585,
+   1
+  ],
+  "wizard_monkey|2-0-1": [
+   12.244,
    1
   ],
   "monkey_sub|2-0-0": [
    32.524,
    1
   ],
-  "monkey_buccaneer|0-0-1": [
-   50.419,
+  "mortar|0-1-0": [
+   41.975,
    1
   ],
-  "spike_factory|0-0-0": [
-   32.986,
+  "skywarden|0-2-1": [
+   72.163,
    1
   ],
-  "boomerang|0-1-1": [
+  "dart_monkey|0-1-2": [
+   44.716,
+   6
+  ],
+  "monkey_sub|0-2-3": [
+   10.094,
+   1
+  ],
+  "mermonkey|0-1-2": [
+   10.222,
+   1
+  ],
+  "desperado|0-2-4": [
+   59.427,
+   1
+  ],
+  "engineer|5-0-2": [
+   1.504,
+   1
+  ],
+  "skywarden|0-0-1": [
+   83.344,
+   12
+  ],
+  "dart_monkey|0-1-1": [
+   24.566,
+   8
+  ],
+  "sniper_monkey|2-1-0": [
+   31.024,
+   1
+  ],
+  "skywarden|2-1-0": [
+   53.644,
+   1
+  ],
+  "mermonkey|0-0-1": [
+   18.117,
+   2
+  ],
+  "ice_monkey|0-0-0": [
    0.0,
+   2
+  ],
+  "tack_shooter|1-0-1": [
+   16.545,
+   1
+  ],
+  "boomerang|1-0-3": [
+   93.098,
+   1
+  ],
+  "sniper_monkey|0-0-1": [
+   39.383,
+   2
+  ],
+  "dart_monkey|2-0-1": [
+   32.906,
+   4
+  ],
+  "druid|0-0-0": [
+   31.445,
+   3
+  ],
+  "dartling|1-0-1": [
+   46.301,
+   1
+  ],
+  "silas|0-0-0": [
+   109.851,
+   5
+  ],
+  "mermonkey|2-2-0": [
+   38.239,
+   5
+  ],
+  "monkey_buccaneer|0-0-0": [
+   72.568,
+   8
+  ],
+  "dart_monkey|3-0-2": [
+   21.521,
+   2
+  ],
+  "skywarden|0-1-1": [
+   41.425,
+   4
+  ],
+  "ice_monkey|2-0-2": [
+   6.252,
+   2
+  ],
+  "skywarden|0-2-0": [
+   48.996,
+   3
+  ],
+  "alchemist|3-2-0": [
+   0.922,
+   1
+  ],
+  "tack_shooter|0-0-0": [
+   27.174,
+   9
+  ],
+  "dart_monkey|0-4-0": [
+   0.568,
+   1
+  ],
+  "boomerang|1-3-0": [
+   8.316,
+   1
+  ],
+  "tack_shooter|2-1-0": [
+   30.944,
+   4
+  ],
+  "druid|2-1-0": [
+   16.19,
+   1
+  ],
+  "skywarden|0-1-2": [
+   37.158,
+   2
+  ],
+  "skywarden|1-0-0": [
+   70.39,
+   10
+  ],
+  "sniper_monkey|0-1-0": [
+   50.783,
+   6
+  ],
+  "boomerang|0-0-3": [
+   57.113,
+   1
+  ],
+  "desperado|0-0-2": [
+   27.907,
+   1
+  ],
+  "desperado|0-0-0": [
+   98.861,
+   8
+  ],
+  "wizard_monkey|1-2-0": [
+   79.008,
+   1
+  ],
+  "sniper_monkey|2-0-4": [
+   134.733,
+   1
+  ],
+  "engineer|1-0-0": [
+   7.906,
+   2
+  ],
+  "skywarden|1-0-1": [
+   125.768,
+   5
+  ],
+  "monkey_ace|0-0-0": [
+   30.949,
+   2
+  ],
+  "skywarden|1-1-0": [
+   394.196,
+   2
+  ],
+  "sniper_monkey|0-0-0": [
+   60.514,
+   22
+  ],
+  "ice_monkey|0-0-2": [
+   0.0,
+   1
+  ],
+  "dart_monkey|0-2-2": [
+   35.239,
+   3
+  ],
+  "boomerang|0-2-1": [
+   12.199,
+   3
+  ],
+  "monkey_sub|1-3-0": [
+   19.315,
+   1
+  ],
+  "desperado|1-0-0": [
+   82.051,
+   1
+  ],
+  "engineer|0-2-2": [
+   0.343,
+   1
+  ],
+  "tack_shooter|0-1-3": [
+   1.051,
    1
   ],
   "tack_shooter|2-0-1": [
    0.0,
    1
   ],
-  "mermonkey|1-2-0": [
-   40.318,
-   2
-  ],
-  "ice_monkey|0-0-0": [
+  "ice_monkey|1-0-0": [
    0.0,
-   1
-  ],
-  "boomerang|2-0-1": [
-   21.569,
    3
   ],
-  "monkey_buccaneer|0-1-1": [
-   24.613,
+  "wizard_monkey|1-1-0": [
+   105.766,
+   5
+  ],
+  "dart_monkey|0-0-2": [
+   37.942,
+   5
+  ],
+  "alchemist|0-0-0": [
+   27.171,
    1
   ],
-  "monkey_buccaneer|1-0-0": [
-   19.179,
+  "druid|0-4-2": [
+   323.58,
    1
   ],
-  "dartling|0-1-1": [
-   32.963,
+  "sniper_monkey|1-2-0": [
+   31.683,
    1
   ],
-  "wizard_monkey|1-2-0": [
-   79.008,
-   1
+  "ninja_monkey|0-0-0": [
+   76.161,
+   6
   ],
-  "monkey_sub|1-3-0": [
-   19.315,
+  "ninja_monkey|0-3-2": [
+   2.737,
+   2
+  ],
+  "beast_handler|0-1-0": [
+   18.772,
+   4
+  ],
+  "dart_monkey|0-1-0": [
+   52.795,
+   8
+  ],
+  "engineer|2-1-0": [
+   0.37,
    1
   ],
   "skywarden|0-0-2": [
-   61.837,
-   2
+   53.534,
+   5
   ],
-  "mermonkey|2-0-2": [
-   20.927,
+  "mortar|2-3-0": [
+   28.957,
    1
   ],
-  "desperado|0-2-2": [
-   25.216,
+  "monkey_sub|0-0-1": [
+   92.914,
    2
   ],
-  "monkey_sub|0-0-2": [
-   25.391,
+  "ice_monkey|1-1-0": [
+   0.0,
+   1
+  ],
+  "mortar|4-0-2": [
+   357.898,
    2
+  ],
+  "heli_pilot|2-0-0": [
+   43.585,
+   2
+  ],
+  "engineer|3-2-0": [
+   17.004,
+   1
+  ],
+  "skywarden|2-0-0": [
+   64.802,
+   13
+  ],
+  "skywarden|0-0-0": [
+   169.262,
+   84
+  ],
+  "dart_monkey|0-2-0": [
+   6.287,
+   4
+  ],
+  "skywarden|1-2-0": [
+   23.124,
+   1
+  ],
+  "mermonkey|4-0-2": [
+   5.752,
+   1
+  ],
+  "boomerang|0-0-0": [
+   50.867,
+   4
+  ],
+  "sniper_monkey|4-2-0": [
+   105.594,
+   1
+  ],
+  "sniper_monkey|2-5-0": [
+   86.568,
+   1
+  ],
+  "ninja_monkey|1-0-0": [
+   50.98,
+   1
+  ],
+  "boomerang|0-2-4": [
+   90.087,
+   1
+  ],
+  "druid|2-0-2": [
+   80.139,
+   1
+  ],
+  "engineer|0-0-0": [
+   16.579,
+   2
+  ],
+  "sniper_monkey|0-2-2": [
+   17.815,
+   1
   ],
   "wizard_monkey|2-1-0": [
    53.257,
    1
   ],
-  "skywarden|3-0-0": [
-   8.364,
+  "monkey_sub|4-2-0": [
+   15.093,
    1
   ],
-  "alchemist|3-2-0": [
-   0.922,
+  "monkey_buccaneer|1-0-2": [
+   26.515,
+   3
+  ],
+  "wizard_monkey|0-4-2": [
+   52.441,
+   1
+  ],
+  "monkey_sub|1-0-1": [
+   25.569,
+   3
+  ],
+  "dart_monkey|2-2-0": [
+   33.98,
+   2
+  ],
+  "desperado|1-2-0": [
+   31.415,
+   1
+  ],
+  "beast_handler|0-1-2": [
+   37.966,
+   1
+  ],
+  "ice_monkey|2-0-1": [
+   11.856,
+   1
+  ],
+  "monkey_sub|2-4-0": [
+   126.626,
+   1
+  ],
+  "dart_monkey|3-0-1": [
+   26.381,
+   1
+  ],
+  "dart_monkey|1-2-0": [
+   13.534,
+   2
+  ],
+  "spike_factory|0-0-0": [
+   32.986,
    1
   ],
   "mermonkey|2-0-0": [
    41.678,
    1
   ],
+  "dartling|0-1-1": [
+   32.963,
+   1
+  ],
+  "skywarden|5-2-0": [
+   41.056,
+   1
+  ],
+  "desperado|0-1-0": [
+   36.401,
+   9
+  ],
+  "monkey_buccaneer|0-0-1": [
+   39.69,
+   2
+  ],
+  "monkey_buccaneer|0-2-2": [
+   15.34,
+   1
+  ],
+  "boomerang|0-1-1": [
+   0.0,
+   1
+  ],
+  "boomerang|1-0-1": [
+   18.366,
+   3
+  ],
+  "desperado|0-2-2": [
+   17.089,
+   3
+  ],
+  "dart_monkey|4-2-0": [
+   138.275,
+   1
+  ],
+  "mermonkey|1-0-0": [
+   58.727,
+   5
+  ],
+  "monkey_buccaneer|0-0-2": [
+   41.062,
+   2
+  ],
   "alchemist|2-2-0": [
    4.023,
    1
   ],
-  "mortar|0-0-2": [
-   46.38,
+  "monkey_sub|0-0-2": [
+   25.391,
+   2
+  ],
+  "wizard_monkey|0-1-0": [
+   21.261,
+   2
+  ],
+  "mortar|1-0-0": [
+   84.444,
    1
   ],
-  "engineer|1-0-0": [
-   7.717,
+  "dart_monkey|1-0-1": [
+   33.917,
+   5
+  ],
+  "mermonkey|1-2-0": [
+   40.318,
+   2
+  ],
+  "wizard_monkey|4-2-0": [
+   71.673,
+   1
+  ],
+  "ice_monkey|1-0-1": [
+   10.745,
+   1
+  ],
+  "wizard_monkey|1-0-2": [
+   40.015,
+   2
+  ],
+  "tack_shooter|4-2-0": [
+   40.22,
+   2
+  ],
+  "monkey_sub|2-0-3": [
+   50.294,
+   1
+  ],
+  "skywarden|1-0-2": [
+   4.812,
+   1
+  ],
+  "dartling|0-0-1": [
+   20.899,
+   1
+  ],
+  "dart_monkey|0-0-1": [
+   48.061,
+   5
+  ],
+  "mortar|3-0-1": [
+   20.121,
    1
   ],
   "desperado|0-0-1": [
    45.089,
    1
+  ],
+  "skywarden|2-0-4": [
+   5.293,
+   1
+  ],
+  "monkey_sub|0-0-0": [
+   59.11,
+   7
+  ],
+  "dart_monkey|0-0-4": [
+   10.335,
+   1
+  ],
+  "mortar|2-0-1": [
+   39.487,
+   1
+  ],
+  "dart_monkey|0-2-1": [
+   53.338,
+   3
+  ],
+  "sniper_monkey|0-1-1": [
+   43.229,
+   2
+  ],
+  "druid|0-0-1": [
+   50.161,
+   2
+  ],
+  "tack_shooter|0-1-0": [
+   0.0,
+   3
+  ],
+  "monkey_buccaneer|1-1-0": [
+   39.157,
+   1
+  ],
+  "beast_handler|0-0-0": [
+   34.494,
+   8
+  ],
+  "skywarden|4-2-0": [
+   73.064,
+   3
+  ],
+  "mermonkey|0-2-0": [
+   45.455,
+   1
+  ],
+  "skywarden|2-0-2": [
+   34.764,
+   1
+  ],
+  "wizard_monkey|0-0-1": [
+   64.0,
+   1
+  ],
+  "boomerang|2-2-0": [
+   33.356,
+   2
+  ],
+  "dart_monkey|2-0-2": [
+   36.659,
+   6
+  ],
+  "bomb_shooter|0-0-1": [
+   5.307,
+   2
+  ],
+  "dart_monkey|2-1-0": [
+   21.951,
+   2
+  ],
+  "bomb_shooter|0-0-0": [
+   55.144,
+   2
+  ],
+  "tack_shooter|3-2-0": [
+   70.442,
+   1
+  ],
+  "boomerang|2-1-0": [
+   48.671,
+   1
+  ],
+  "dart_monkey|0-0-0": [
+   26.847,
+   44
+  ],
+  "mortar|0-0-1": [
+   88.439,
+   1
+  ],
+  "skywarden|3-0-0": [
+   8.364,
+   1
+  ],
+  "ninja_monkey|0-0-1": [
+   33.721,
+   1
+  ],
+  "wizard_monkey|2-0-0": [
+   30.279,
+   2
+  ],
+  "skywarden|0-0-3": [
+   51.368,
+   1
+  ],
+  "bomb_shooter|1-0-0": [
+   60.581,
+   2
+  ],
+  "monkey_buccaneer|0-2-1": [
+   37.469,
+   1
+  ],
+  "dart_monkey|0-0-3": [
+   45.615,
+   2
+  ],
+  "mortar|0-0-2": [
+   46.38,
+   1
+  ],
+  "tack_shooter|0-2-4": [
+   14.504,
+   1
+  ],
+  "beast_handler|0-1-1": [
+   42.384,
+   6
+  ],
+  "wizard_monkey|1-0-0": [
+   65.189,
+   19
+  ],
+  "mortar|0-0-0": [
+   47.125,
+   6
+  ],
+  "tack_shooter|3-0-2": [
+   98.88,
+   1
+  ],
+  "spike_factory|2-0-3": [
+   19.091,
+   1
+  ],
+  "sniper_monkey|0-0-2": [
+   35.579,
+   1
+  ],
+  "monkey_ace|1-1-0": [
+   37.555,
+   2
+  ],
+  "dartling|0-1-2": [
+   28.868,
+   1
+  ],
+  "beast_handler|0-0-1": [
+   3.234,
+   3
+  ],
+  "super_monkey|0-0-0": [
+   15.247,
+   2
+  ],
+  "mermonkey|2-0-1": [
+   31.209,
+   1
+  ],
+  "engineer|0-1-0": [
+   8.571,
+   2
+  ],
+  "boomerang|1-0-2": [
+   7.559,
+   1
+  ],
+  "dart_monkey|1-1-0": [
+   77.269,
+   4
+  ],
+  "monkey_buccaneer|0-2-4": [
+   16.328,
+   1
   ]
  },
  "type_last_game": {
-  "glue_gunner": 47,
-  "skywarden": 47,
-  "beast_handler": 46,
-  "bomb_shooter": 33,
-  "dart_monkey": 48,
-  "sniper_monkey": 46,
-  "mermonkey": 46,
-  "ninja_monkey": 46,
-  "wizard_monkey": 47,
-  "boomerang": 42,
-  "mortar": 46,
-  "ice_monkey": 39,
-  "desperado": 47,
-  "tack_shooter": 47,
-  "monkey_sub": 47,
-  "druid": 47,
-  "alchemist": 44,
-  "monkey_ace": 44,
-  "dartling": 41,
-  "monkey_village": 45,
-  "bloonscrapper": 28,
-  "monkey_buccaneer": 48,
-  "super_monkey": 32,
-  "engineer": 47,
+  "skywarden": 73,
+  "dart_monkey": 74,
+  "desperado": 73,
+  "bloonscrapper": 68,
+  "mortar": 71,
+  "monkey_buccaneer": 74,
+  "glue_gunner": 72,
+  "monkey_sub": 68,
+  "boomerang": 71,
+  "ice_monkey": 71,
+  "druid": 71,
+  "silas": 71,
+  "bomb_shooter": 67,
   "quincy": 46,
-  "heli_pilot": 37,
-  "spike_factory": 38
+  "sniper_monkey": 71,
+  "wizard_monkey": 71,
+  "beast_handler": 69,
+  "dartling": 62,
+  "tack_shooter": 72,
+  "spike_factory": 57,
+  "monkey_village": 65,
+  "heli_pilot": 55,
+  "mermonkey": 67,
+  "ninja_monkey": 57,
+  "monkey_ace": 63,
+  "alchemist": 64,
+  "super_monkey": 72,
+  "engineer": 67
  },
  "games": {
   "seeded": 2,
-  "n": 48
+  "n": 74
  },
- "click_dy": {},
+ "click_dy": {
+  "desperado|4": -42,
+  "skywarden|12": -22
+ },
  "slot_dead": {
-  "9": 1,
-  "25": 2,
-  "0": 1,
-  "16": 1,
-  "17": 3,
   "5": 1,
   "3": 1,
   "21": 1,
   "19": 1,
+  "17": 3,
   "20": 1,
+  "16": 1,
+  "0": 3,
+  "25": 2,
   "24": 1,
+  "22": 1,
   "11": 1,
-  "22": 1
+  "9": 2
  },
  "space_off": {},
  "open_rec": {
-  "glue_gunner|0": [
-   3,
-   3
-  ],
-  "glue_gunner|19": [
-   3,
-   4
-  ],
-  "beast_handler|8": [
-   1,
-   1
-  ],
   "beast_handler|8+glue_gunner|19": [
    1,
    1
   ],
-  "bomb_shooter|12": [
-   1,
-   1
-  ],
-  "bomb_shooter|12+glue_gunner|19": [
-   1,
-   1
-  ],
-  "glue_gunner|0+glue_gunner|19": [
-   1,
-   1
-  ],
-  "sniper_monkey|20": [
-   2,
-   2
-  ],
-  "skywarden|1": [
-   8,
-   8
-  ],
-  "skywarden|1+sniper_monkey|20": [
-   1,
-   1
-  ],
-  "ice_monkey|3": [
-   1,
-   1
-  ],
-  "skywarden|19": [
-   1,
-   1
-  ],
-  "ice_monkey|3+skywarden|19": [
+  "dart_monkey|8+monkey_buccaneer|24": [
    1,
    1
   ],
@@ -2041,27 +2560,71 @@
    1,
    1
   ],
-  "glue_gunner|0+wizard_monkey|14": [
+  "dart_monkey|11+monkey_buccaneer|25": [
+   5,
+   5
+  ],
+  "dart_monkey|15+wizard_monkey|4": [
    1,
    1
+  ],
+  "dart_monkey|10+dart_monkey|9": [
+   2,
+   2
+  ],
+  "dart_monkey|11+ninja_monkey|8": [
+   1,
+   1
+  ],
+  "dart_monkey|9+ice_monkey|7": [
+   1,
+   1
+  ],
+  "sniper_monkey|14+wizard_monkey|18": [
+   2,
+   2
+  ],
+  "bomb_shooter|2": [
+   1,
+   1
+  ],
+  "mermonkey|24": [
+   3,
+   3
+  ],
+  "wizard_monkey|11+wizard_monkey|20": [
+   1,
+   1
+  ],
+  "dart_monkey|18+skywarden|12": [
+   2,
+   2
+  ],
+  "sniper_monkey|14": [
+   2,
+   2
   ],
   "wizard_monkey|15": [
    1,
    1
   ],
-  "glue_gunner|12": [
+  "skywarden|19": [
    1,
    1
   ],
-  "glue_gunner|12+wizard_monkey|15": [
+  "ice_monkey|7": [
    1,
    1
   ],
-  "druid|17": [
+  "dart_monkey|18+dart_monkey|9": [
+   2,
+   2
+  ],
+  "tack_shooter|15": [
    1,
    1
   ],
-  "druid|17+skywarden|1": [
+  "glue_gunner|0+wizard_monkey|14": [
    1,
    1
   ],
@@ -2069,211 +2632,15 @@
    4,
    4
   ],
-  "skywarden|1+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "dart_monkey|15": [
-   1,
-   1
-  ],
-  "dart_monkey|15+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "dart_monkey|12": [
-   1,
-   1
-  ],
-  "glue_gunner|7": [
-   1,
-   1
-  ],
-  "dart_monkey|12+glue_gunner|7": [
-   1,
-   1
-  ],
-  "sniper_monkey|7": [
-   1,
-   1
-  ],
-  "sniper_monkey|7+wizard_monkey|4": [
-   1,
-   1
-  ],
   "ninja_monkey|8": [
    3,
    3
   ],
-  "ninja_monkey|8+skywarden|1": [
+  "glue_gunner|7": [
    2,
    2
   ],
-  "skywarden|0": [
-   1,
-   1
-  ],
-  "skywarden|0+skywarden|1": [
-   1,
-   1
-  ],
-  "druid|2": [
-   1,
-   1
-  ],
-  "sniper_monkey|20+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "wizard_monkey|18": [
-   3,
-   3
-  ],
-  "sniper_monkey|14": [
-   2,
-   2
-  ],
-  "sniper_monkey|14+wizard_monkey|18": [
-   2,
-   2
-  ],
-  "boomerang|8": [
-   1,
-   1
-  ],
-  "skywarden|21": [
-   1,
-   1
-  ],
-  "boomerang|8+skywarden|21": [
-   1,
-   1
-  ],
-  "tack_shooter|15": [
-   1,
-   1
-  ],
-  "tack_shooter|15+wizard_monkey|18": [
-   1,
-   1
-  ],
-  "dart_monkey|11": [
-   11,
-   11
-  ],
-  "dart_monkey|11+ninja_monkey|8": [
-   1,
-   1
-  ],
-  "monkey_sub|25": [
-   1,
-   1
-  ],
-  "monkey_buccaneer|25": [
-   5,
-   5
-  ],
-  "dart_monkey|11+monkey_buccaneer|25": [
-   5,
-   5
-  ],
-  "bomb_shooter|10": [
-   1,
-   1
-  ],
-  "bomb_shooter|10+dart_monkey|11": [
-   1,
-   1
-  ],
-  "mermonkey|14": [
-   1,
-   1
-  ],
-  "mermonkey|14+skywarden|1": [
-   1,
-   1
-  ],
-  "glue_gunner|21": [
-   1,
-   1
-  ],
-  "skywarden|14": [
-   1,
-   1
-  ],
-  "glue_gunner|21+skywarden|14": [
-   1,
-   1
-  ],
-  "quincy|10": [
-   1,
-   1
-  ],
-  "bomb_shooter|2": [
-   1,
-   1
-  ],
-  "monkey_buccaneer|24": [
-   4,
-   4
-  ],
-  "dart_monkey|11+monkey_buccaneer|24": [
-   3,
-   3
-  ],
-  "wizard_monkey|11": [
-   1,
-   1
-  ],
-  "wizard_monkey|20": [
-   1,
-   1
-  ],
-  "wizard_monkey|11+wizard_monkey|20": [
-   1,
-   1
-  ],
-  "skywarden|16": [
-   1,
-   1
-  ],
-  "boomerang|17": [
-   1,
-   1
-  ],
-  "boomerang|17+skywarden|16": [
-   1,
-   1
-  ],
-  "tack_shooter|7": [
-   1,
-   1
-  ],
-  "skywarden|1+tack_shooter|7": [
-   1,
-   1
-  ],
-  "beast_handler|15": [
-   1,
-   1
-  ],
-  "dart_monkey|4": [
-   1,
-   1
-  ],
-  "beast_handler|15+dart_monkey|4": [
-   1,
-   1
-  ],
-  "boomerang|0": [
-   1,
-   1
-  ],
-  "boomerang|0+dart_monkey|11": [
-   1,
-   1
-  ],
-  "dart_monkey|6": [
+  "desperado|21": [
    1,
    1
   ],
@@ -2281,169 +2648,15 @@
    1,
    1
   ],
-  "dart_monkey|6+monkey_sub|23": [
-   1,
-   1
-  ],
-  "mermonkey|24": [
-   2,
-   2
-  ],
-  "dart_monkey|10": [
-   1,
-   1
-  ],
-  "dart_monkey|10+mermonkey|24": [
-   1,
-   1
-  ],
-  "desperado|21": [
-   1,
-   1
-  ],
-  "desperado|21+mermonkey|24": [
-   1,
-   1
-  ],
-  "dart_monkey|8": [
-   1,
-   1
-  ],
-  "dart_monkey|8+monkey_buccaneer|24": [
-   1,
-   1
-  ]
- },
- "open_exact": {
-  "glue_gunner|0": [
-   1,
-   1
-  ],
-  "beast_handler|8+glue_gunner|19": [
-   1,
-   1
-  ],
-  "bomb_shooter|12+glue_gunner|19": [
-   1,
-   1
-  ],
-  "glue_gunner|0+glue_gunner|19": [
-   1,
-   1
-  ],
-  "glue_gunner|19": [
-   0,
-   1
-  ],
-  "skywarden|1+sniper_monkey|20": [
-   1,
-   1
-  ],
-  "ice_monkey|3+skywarden|19": [
-   1,
-   1
-  ],
-  "glue_gunner|0+wizard_monkey|14": [
-   1,
-   1
-  ],
-  "glue_gunner|12+wizard_monkey|15": [
-   1,
-   1
-  ],
-  "druid|17+skywarden|1": [
-   1,
-   1
-  ],
-  "skywarden|1+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "dart_monkey|15+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "dart_monkey|12+glue_gunner|7": [
-   1,
-   1
-  ],
-  "sniper_monkey|7+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "ninja_monkey|8+skywarden|1": [
-   2,
-   2
-  ],
-  "skywarden|0+skywarden|1": [
-   1,
-   1
-  ],
-  "druid|2": [
-   1,
-   1
-  ],
-  "sniper_monkey|20+wizard_monkey|4": [
-   1,
-   1
-  ],
-  "sniper_monkey|14+wizard_monkey|18": [
-   2,
-   2
-  ],
-  "boomerang|8+skywarden|21": [
-   1,
-   1
-  ],
-  "tack_shooter|15+wizard_monkey|18": [
-   1,
-   1
-  ],
-  "dart_monkey|11+ninja_monkey|8": [
-   1,
-   1
-  ],
-  "monkey_sub|25": [
-   1,
-   1
-  ],
-  "dart_monkey|11+monkey_buccaneer|25": [
+  "dart_monkey|9": [
    5,
    5
   ],
-  "bomb_shooter|10+dart_monkey|11": [
-   1,
-   1
+  "skywarden|6": [
+   2,
+   2
   ],
-  "mermonkey|14+skywarden|1": [
-   1,
-   1
-  ],
-  "glue_gunner|21+skywarden|14": [
-   1,
-   1
-  ],
-  "quincy|10": [
-   1,
-   1
-  ],
-  "bomb_shooter|2": [
-   1,
-   1
-  ],
-  "dart_monkey|11+monkey_buccaneer|24": [
-   3,
-   3
-  ],
-  "wizard_monkey|11+wizard_monkey|20": [
-   1,
-   1
-  ],
-  "boomerang|17+skywarden|16": [
-   1,
-   1
-  ],
-  "skywarden|1+tack_shooter|7": [
+  "mermonkey|24+skywarden|12": [
    1,
    1
   ],
@@ -2451,15 +2664,139 @@
    1,
    1
   ],
-  "boomerang|0+dart_monkey|11": [
+  "mermonkey|9": [
+   2,
+   2
+  ],
+  "dart_monkey|14+dart_monkey|20": [
    1,
    1
+  ],
+  "dart_monkey|14": [
+   1,
+   1
+  ],
+  "dart_monkey|9+skywarden|6": [
+   2,
+   2
+  ],
+  "monkey_buccaneer|24+skywarden|15": [
+   1,
+   1
+  ],
+  "skywarden|15": [
+   2,
+   2
+  ],
+  "dart_monkey|6": [
+   2,
+   2
+  ],
+  "wizard_monkey|18": [
+   3,
+   3
+  ],
+  "dart_monkey|9+skywarden|12": [
+   2,
+   2
+  ],
+  "sniper_monkey|7": [
+   1,
+   1
+  ],
+  "desperado|14+skywarden|18": [
+   2,
+   2
+  ],
+  "sniper_monkey|7+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "bomb_shooter|12+glue_gunner|19": [
+   1,
+   1
+  ],
+  "monkey_buccaneer|24": [
+   6,
+   6
+  ],
+  "mermonkey|14+mermonkey|5": [
+   1,
+   1
+  ],
+  "mermonkey|9+skywarden|12": [
+   2,
+   2
+  ],
+  "dart_monkey|12": [
+   1,
+   1
+  ],
+  "tack_shooter|15+wizard_monkey|18": [
+   1,
+   1
+  ],
+  "dart_monkey|6+skywarden|12": [
+   1,
+   1
+  ],
+  "wizard_monkey|11": [
+   1,
+   1
+  ],
+  "skywarden|0": [
+   3,
+   3
   ],
   "dart_monkey|6+monkey_sub|23": [
    1,
    1
   ],
-  "dart_monkey|10+mermonkey|24": [
+  "dart_monkey|4": [
+   1,
+   1
+  ],
+  "skywarden|18": [
+   3,
+   4
+  ],
+  "skywarden|1+tack_shooter|7": [
+   1,
+   1
+  ],
+  "dart_monkey|20+desperado|13": [
+   1,
+   1
+  ],
+  "dart_monkey|11": [
+   11,
+   11
+  ],
+  "skywarden|16": [
+   1,
+   1
+  ],
+  "bomb_shooter|12": [
+   1,
+   1
+  ],
+  "glue_gunner|0": [
+   3,
+   3
+  ],
+  "boomerang|0": [
+   1,
+   1
+  ],
+  "dart_monkey|18": [
+   2,
+   2
+  ],
+  "dart_monkey|15": [
+   1,
+   1
+  ],
+  "sniper_monkey|20+wizard_monkey|4": [
    1,
    1
   ],
@@ -2467,191 +2804,846 @@
    1,
    1
   ],
+  "skywarden|14": [
+   1,
+   1
+  ],
+  "monkey_buccaneer|25": [
+   5,
+   5
+  ],
+  "mermonkey|14+skywarden|1": [
+   1,
+   1
+  ],
+  "glue_gunner|12": [
+   1,
+   1
+  ],
+  "glue_gunner|0+glue_gunner|19": [
+   1,
+   1
+  ],
+  "dart_monkey|20+skywarden|15": [
+   1,
+   1
+  ],
+  "beast_handler|13": [
+   1,
+   1
+  ],
+  "druid|17": [
+   1,
+   1
+  ],
+  "ninja_monkey|8+skywarden|1": [
+   2,
+   2
+  ],
+  "druid|2": [
+   1,
+   1
+  ],
+  "glue_gunner|12+wizard_monkey|15": [
+   1,
+   1
+  ],
+  "dart_monkey|10+skywarden|6": [
+   2,
+   2
+  ],
+  "skywarden|12": [
+   10,
+   10
+  ],
+  "monkey_buccaneer|24+skywarden|18": [
+   1,
+   1
+  ],
+  "skywarden|1+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "wizard_monkey|20": [
+   1,
+   1
+  ],
+  "dart_monkey|20": [
+   2,
+   2
+  ],
+  "mermonkey|5": [
+   1,
+   1
+  ],
+  "dart_monkey|8": [
+   1,
+   1
+  ],
+  "druid|17+skywarden|1": [
+   1,
+   1
+  ],
+  "dart_monkey|11+monkey_buccaneer|24": [
+   3,
+   3
+  ],
+  "skywarden|1": [
+   8,
+   8
+  ],
+  "boomerang|0+dart_monkey|11": [
+   1,
+   1
+  ],
+  "skywarden|0+skywarden|12": [
+   2,
+   2
+  ],
+  "mortar|28": [
+   1,
+   1
+  ],
+  "skywarden|21": [
+   1,
+   1
+  ],
+  "skywarden|12+tack_shooter|13": [
+   1,
+   1
+  ],
+  "mermonkey|14": [
+   2,
+   2
+  ],
+  "quincy|10": [
+   1,
+   1
+  ],
+  "dart_monkey|10+glue_gunner|7": [
+   1,
+   1
+  ],
+  "beast_handler|8": [
+   1,
+   1
+  ],
+  "sniper_monkey|20": [
+   2,
+   2
+  ],
+  "beast_handler|15": [
+   1,
+   1
+  ],
+  "dart_monkey|12+glue_gunner|7": [
+   1,
+   1
+  ],
+  "boomerang|17": [
+   1,
+   1
+  ],
+  "ice_monkey|3+skywarden|19": [
+   1,
+   1
+  ],
+  "monkey_sub|25": [
+   1,
+   1
+  ],
+  "ice_monkey|3": [
+   1,
+   1
+  ],
+  "beast_handler|13+skywarden|12": [
+   1,
+   1
+  ],
+  "dart_monkey|10": [
+   4,
+   4
+  ],
+  "tack_shooter|7": [
+   1,
+   1
+  ],
+  "desperado|13": [
+   1,
+   1
+  ],
+  "glue_gunner|21": [
+   1,
+   1
+  ],
+  "boomerang|17+skywarden|16": [
+   1,
+   1
+  ],
+  "boomerang|8+skywarden|21": [
+   1,
+   1
+  ],
+  "bomb_shooter|10+dart_monkey|11": [
+   1,
+   1
+  ],
+  "tack_shooter|13": [
+   1,
+   1
+  ],
+  "skywarden|0+skywarden|1": [
+   1,
+   1
+  ],
+  "desperado|14": [
+   2,
+   2
+  ],
+  "dart_monkey|14+skywarden|15": [
+   1,
+   1
+  ],
+  "skywarden|1+sniper_monkey|20": [
+   1,
+   1
+  ],
+  "bomb_shooter|10": [
+   1,
+   1
+  ],
+  "dart_monkey|10+mermonkey|24": [
+   1,
+   1
+  ],
+  "glue_gunner|21+skywarden|14": [
+   1,
+   1
+  ],
+  "glue_gunner|19": [
+   3,
+   4
+  ],
+  "boomerang|8": [
+   1,
+   1
+  ],
+  "desperado|19": [
+   0,
+   1
+  ],
+  "desperado|19+skywarden|18": [
+   0,
+   1
+  ]
+ },
+ "open_exact": {
+  "dart_monkey|6+monkey_sub|23": [
+   1,
+   1
+  ],
+  "beast_handler|8+glue_gunner|19": [
+   1,
+   1
+  ],
+  "skywarden|1+tack_shooter|7": [
+   1,
+   1
+  ],
+  "dart_monkey|20+desperado|13": [
+   1,
+   1
+  ],
   "dart_monkey|8+monkey_buccaneer|24": [
    1,
+   1
+  ],
+  "dart_monkey|11+monkey_buccaneer|25": [
+   5,
+   5
+  ],
+  "dart_monkey|15+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "glue_gunner|0": [
+   1,
+   1
+  ],
+  "dart_monkey|11+ninja_monkey|8": [
+   1,
+   1
+  ],
+  "dart_monkey|9+ice_monkey|7": [
+   1,
+   1
+  ],
+  "sniper_monkey|14+wizard_monkey|18": [
+   2,
+   2
+  ],
+  "bomb_shooter|2": [
+   1,
+   1
+  ],
+  "wizard_monkey|11+wizard_monkey|20": [
+   1,
+   1
+  ],
+  "sniper_monkey|20+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "desperado|21+mermonkey|24": [
+   1,
+   1
+  ],
+  "mermonkey|14+skywarden|1": [
+   1,
+   1
+  ],
+  "glue_gunner|0+glue_gunner|19": [
+   1,
+   1
+  ],
+  "druid|2": [
+   1,
+   1
+  ],
+  "ninja_monkey|8+skywarden|1": [
+   2,
+   2
+  ],
+  "dart_monkey|10+dart_monkey|9+skywarden|6": [
+   2,
+   2
+  ],
+  "glue_gunner|12+wizard_monkey|15": [
+   1,
+   1
+  ],
+  "glue_gunner|0+wizard_monkey|14": [
+   1,
+   1
+  ],
+  "monkey_buccaneer|24+skywarden|18": [
+   1,
+   1
+  ],
+  "skywarden|1+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "druid|17+skywarden|1": [
+   1,
+   1
+  ],
+  "mermonkey|24+skywarden|12": [
+   1,
+   1
+  ],
+  "beast_handler|15+dart_monkey|4": [
+   1,
+   1
+  ],
+  "dart_monkey|11+monkey_buccaneer|24": [
+   3,
+   3
+  ],
+  "dart_monkey|14+dart_monkey|20+skywarden|15": [
+   1,
+   1
+  ],
+  "boomerang|0+dart_monkey|11": [
+   1,
+   1
+  ],
+  "skywarden|0+skywarden|12": [
+   2,
+   2
+  ],
+  "mortar|28": [
+   1,
+   1
+  ],
+  "skywarden|12+tack_shooter|13": [
+   1,
+   1
+  ],
+  "monkey_buccaneer|24+skywarden|15": [
+   1,
+   1
+  ],
+  "quincy|10": [
+   1,
+   1
+  ],
+  "dart_monkey|10+glue_gunner|7": [
+   1,
+   1
+  ],
+  "dart_monkey|12+glue_gunner|7": [
+   1,
+   1
+  ],
+  "ice_monkey|3+skywarden|19": [
+   1,
+   1
+  ],
+  "monkey_sub|25": [
+   1,
+   1
+  ],
+  "beast_handler|13+skywarden|12": [
+   1,
+   1
+  ],
+  "desperado|14+skywarden|18": [
+   2,
+   2
+  ],
+  "boomerang|17+skywarden|16": [
+   1,
+   1
+  ],
+  "sniper_monkey|7+wizard_monkey|4": [
+   1,
+   1
+  ],
+  "boomerang|8+skywarden|21": [
+   1,
+   1
+  ],
+  "bomb_shooter|10+dart_monkey|11": [
+   1,
+   1
+  ],
+  "bomb_shooter|12+glue_gunner|19": [
+   1,
+   1
+  ],
+  "skywarden|0+skywarden|1": [
+   1,
+   1
+  ],
+  "mermonkey|14+mermonkey|5": [
+   1,
+   1
+  ],
+  "mermonkey|9+skywarden|12": [
+   2,
+   2
+  ],
+  "skywarden|1+sniper_monkey|20": [
+   1,
+   1
+  ],
+  "tack_shooter|15+wizard_monkey|18": [
+   1,
+   1
+  ],
+  "dart_monkey|18+dart_monkey|9+skywarden|12": [
+   2,
+   2
+  ],
+  "dart_monkey|10+mermonkey|24": [
+   1,
+   1
+  ],
+  "dart_monkey|6+skywarden|12": [
+   1,
+   1
+  ],
+  "glue_gunner|21+skywarden|14": [
+   1,
+   1
+  ],
+  "glue_gunner|19": [
+   0,
+   1
+  ],
+  "desperado|19+skywarden|18": [
+   0,
    1
   ]
  },
  "path_closed": {
-  "beast_handler|8|0": 1,
   "beast_handler|15|0": 1,
+  "beast_handler|8|0": 1,
+  "beast_handler|13|0": 1,
   "beast_handler|10|0": 1
  },
  "hero_eff": {},
  "combo_eff": {
-  "skywarden|19|-": [
-   134.022,
-   6
+  "quincy|19|-": [
+   153.739,
+   2
   ],
-  "beast_handler|8|1": [
-   27.174,
+  "mermonkey|9|2": [
+   17.3,
    1
   ],
-  "bomb_shooter|12|-": [
-   80.658,
+  "ninja_monkey|13|-": [
+   166.279,
    1
   ],
-  "dart_monkey|18|1": [
-   147.619,
+  "wizard_monkey|0|-": [
+   37.191,
    1
   ],
-  "sniper_monkey|20|-": [
-   80.421,
-   4
-  ],
-  "skywarden|1|2": [
-   46.216,
-   3
-  ],
-  "mermonkey|18|-": [
+  "tack_shooter|2|-": [
    0.0,
    1
   ],
-  "ninja_monkey|8|2": [
-   33.721,
-   1
-  ],
-  "dart_monkey|16|1": [
-   51.681,
-   1
-  ],
-  "wizard_monkey|14|-": [
-   80.503,
+  "monkey_sub|22|2": [
+   30.194,
    2
   ],
-  "mermonkey|4|0": [
-   57.934,
+  "skywarden|3|2": [
+   4.812,
+   1
+  ],
+  "monkey_sub|25|0": [
+   21.495,
    2
+  ],
+  "skywarden|18|1": [
+   84.628,
+   2
+  ],
+  "dart_monkey|16|-": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|5|-": [
+   0.0,
+   1
+  ],
+  "bomb_shooter|9|0": [
+   31.276,
+   1
+  ],
+  "dart_monkey|7|2": [
+   0.0,
+   1
+  ],
+  "beast_handler|16|1": [
+   25.932,
+   1
+  ],
+  "boomerang|8|1": [
+   7.689,
+   7
+  ],
+  "boomerang|0|0": [
+   16.059,
+   3
+  ],
+  "monkey_sub|24|2": [
+   93.014,
+   1
+  ],
+  "wizard_monkey|4|0": [
+   47.966,
+   9
+  ],
+  "mermonkey|24|0": [
+   50.657,
+   5
+  ],
+  "mortar|28|-": [
+   54.498,
+   3
   ],
   "beast_handler|11|1": [
    19.566,
    2
   ],
-  "skywarden|3|-": [
-   6.724,
-   6
+  "boomerang|1|-": [
+   53.824,
+   1
   ],
-  "boomerang|7|0": [
+  "ninja_monkey|8|-": [
+   12.534,
+   3
+  ],
+  "beast_handler|14|-": [
    0.0,
    1
   ],
-  "skywarden|15|-": [
-   128.137,
-   4
+  "mermonkey|18|-": [
+   0.0,
+   1
   ],
-  "mortar|28|-": [
-   46.218,
+  "wizard_monkey|15|0": [
+   4.962,
    2
   ],
-  "wizard_monkey|13|-": [
-   73.148,
+  "monkey_buccaneer|24|-": [
+   80.111,
    2
+  ],
+  "ninja_monkey|8|1": [
+   5.475,
+   1
+  ],
+  "quincy|12|-": [
+   240.684,
+   1
+  ],
+  "dart_monkey|4|-": [
+   19.522,
+   3
+  ],
+  "dart_monkey|19|-": [
+   132.021,
+   1
+  ],
+  "ninja_monkey|19|-": [
+   127.132,
+   1
+  ],
+  "beast_handler|11|-": [
+   0.0,
+   1
   ],
   "ice_monkey|3|0": [
    0.0,
    1
   ],
-  "skywarden|10|-": [
-   17.044,
-   10
+  "skywarden|8|-": [
+   26.688,
+   5
   ],
-  "wizard_monkey|4|2": [
-   40.015,
-   2
-  ],
-  "dart_monkey|13|0": [
-   50.046,
-   4
-  ],
-  "boomerang|1|-": [
-   53.824,
-   1
-  ],
-  "dart_monkey|15|-": [
-   14.504,
-   4
-  ],
-  "desperado|17|-": [
-   79.121,
-   1
-  ],
-  "dart_monkey|21|-": [
+  "wizard_monkey|21|-": [
    0.0,
    1
   ],
-  "wizard_monkey|14|1": [
-   38.655,
+  "beast_handler|3|-": [
+   0.0,
+   1
+  ],
+  "skywarden|1|1": [
+   24.106,
+   2
+  ],
+  "desperado|10|1": [
+   3.436,
+   2
+  ],
+  "dart_monkey|11|-": [
+   11.26,
+   2
+  ],
+  "monkey_sub|23|-": [
+   109.714,
+   1
+  ],
+  "monkey_buccaneer|25|-": [
+   76.975,
+   5
+  ],
+  "tack_shooter|10|1": [
+   0.0,
+   1
+  ],
+  "skywarden|0|-": [
+   72.186,
+   2
+  ],
+  "mermonkey|14|0": [
+   17.636,
+   2
+  ],
+  "mermonkey|23|-": [
+   9.231,
+   1
+  ],
+  "wizard_monkey|18|1": [
+   79.008,
+   1
+  ],
+  "bloonscrapper|2|2": [
+   0.556,
+   1
+  ],
+  "sniper_monkey|14|2": [
+   38.715,
+   2
+  ],
+  "dart_monkey|13|0": [
+   47.194,
+   5
+  ],
+  "monkey_sub|23|2": [
+   53.022,
+   2
+  ],
+  "dart_monkey|0|1": [
+   9.538,
+   1
+  ],
+  "mortar|28|2": [
+   46.38,
+   1
+  ],
+  "sniper_monkey|14|1": [
+   44.853,
+   6
+  ],
+  "monkey_sub|23|0": [
+   22.527,
+   1
+  ],
+  "dart_monkey|11|2": [
+   25.218,
+   7
+  ],
+  "mermonkey|24|1": [
+   65.368,
+   1
+  ],
+  "skywarden|15|-": [
+   103.701,
+   6
+  ],
+  "dart_monkey|0|-": [
+   44.678,
+   2
+  ],
+  "engineer|10|1": [
+   1.325,
+   2
+  ],
+  "wizard_monkey|7|-": [
+   0.0,
+   1
+  ],
+  "tack_shooter|5|0": [
+   0.0,
+   1
+  ],
+  "dart_monkey|15|-": [
+   10.574,
+   6
+  ],
+  "bomb_shooter|2|2": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|19|1": [
+   52.441,
+   1
+  ],
+  "druid|2|2": [
+   0.0,
+   1
+  ],
+  "desperado|15|1": [
+   38.08,
+   2
+  ],
+  "desperado|5|1": [
+   0.0,
+   1
+  ],
+  "mortar|30|-": [
+   43.654,
+   2
+  ],
+  "desperado|0|2": [
+   45.089,
+   1
+  ],
+  "beast_handler|13|1": [
+   74.47,
+   3
+  ],
+  "sniper_monkey|21|0": [
+   105.594,
+   1
+  ],
+  "beast_handler|16|-": [
+   0.0,
+   1
+  ],
+  "tack_shooter|4|2": [
+   7.778,
+   2
+  ],
+  "monkey_buccaneer|24|1": [
+   24.613,
+   1
+  ],
+  "wizard_monkey|8|1": [
+   3.868,
+   1
+  ],
+  "wizard_monkey|20|-": [
+   88.62,
+   2
+  ],
+  "monkey_sub|22|1": [
+   72.97,
+   2
+  ],
+  "tack_shooter|15|0": [
+   0.0,
+   1
+  ],
+  "mermonkey|24|2": [
+   35.494,
+   1
+  ],
+  "skywarden|21|2": [
+   49.128,
+   3
+  ],
+  "beast_handler|8|2": [
+   0.0,
+   1
+  ],
+  "beast_handler|20|-": [
+   0.0,
+   1
+  ],
+  "skywarden|10|-": [
+   23.424,
+   11
+  ],
+  "desperado|17|-": [
+   79.121,
    1
   ],
   "skywarden|19|0": [
    72.103,
    2
   ],
-  "beast_handler|11|-": [
+  "ice_monkey|9|2": [
+   103.127,
+   1
+  ],
+  "desperado|13|1": [
+   69.296,
+   1
+  ],
+  "dart_monkey|11|0": [
+   18.158,
+   4
+  ],
+  "bomb_shooter|0|1": [
+   9.083,
+   1
+  ],
+  "super_monkey|30|-": [
+   30.0,
+   1
+  ],
+  "beast_handler|7|-": [
    0.0,
    1
   ],
-  "sniper_monkey|7|-": [
-   110.711,
-   5
-  ],
-  "tack_shooter|16|1": [
-   0.0,
-   1
-  ],
-  "dart_monkey|15|0": [
-   44.265,
-   7
-  ],
-  "wizard_monkey|4|-": [
-   42.492,
-   14
-  ],
-  "beast_handler|3|-": [
-   0.0,
-   1
-  ],
-  "skywarden|1|-": [
-   57.41,
-   6
-  ],
-  "desperado|17|1": [
-   38.137,
-   5
-  ],
-  "monkey_sub|24|0": [
-   41.567,
-   2
-  ],
-  "skywarden|18|-": [
-   144.458,
-   7
-  ],
-  "wizard_monkey|15|-": [
-   206.667,
-   1
-  ],
-  "tack_shooter|3|2": [
-   0.0,
-   1
-  ],
-  "druid|17|2": [
-   100.322,
-   1
-  ],
-  "dart_monkey|15|2": [
-   161.931,
-   3
-  ],
-  "wizard_monkey|4|0": [
-   47.966,
-   9
-  ],
-  "ice_monkey|22|0": [
-   5.372,
-   2
-  ],
-  "tack_shooter|5|0": [
+  "skywarden|7|-": [
    0.0,
    1
   ],
@@ -2659,11 +3651,139 @@
    106.726,
    5
   ],
-  "tack_shooter|9|-": [
-   7.653,
+  "monkey_buccaneer|23|2": [
+   14.167,
    1
   ],
-  "skywarden|11|-": [
+  "engineer|0|0": [
+   17.004,
+   1
+  ],
+  "monkey_buccaneer|23|-": [
+   30.465,
+   1
+  ],
+  "skywarden|12|0": [
+   83.496,
+   9
+  ],
+  "ninja_monkey|13|0": [
+   50.98,
+   1
+  ],
+  "skywarden|19|1": [
+   83.537,
+   1
+  ],
+  "desperado|16|2": [
+   59.427,
+   1
+  ],
+  "tack_shooter|11|-": [
+   0.0,
+   1
+  ],
+  "mermonkey|4|0": [
+   51.742,
+   4
+  ],
+  "engineer|10|-": [
+   33.158,
+   1
+  ],
+  "mortar|30|0": [
+   357.898,
+   2
+  ],
+  "dart_monkey|17|2": [
+   63.677,
+   1
+  ],
+  "wizard_monkey|8|0": [
+   26.39,
+   3
+  ],
+  "skywarden|0|0": [
+   23.826,
+   2
+  ],
+  "skywarden|1|2": [
+   46.216,
+   3
+  ],
+  "wizard_monkey|14|2": [
+   30.898,
+   2
+  ],
+  "wizard_monkey|11|0": [
+   182.174,
+   1
+  ],
+  "desperado|17|1": [
+   38.137,
+   5
+  ],
+  "tack_shooter|13|0": [
+   80.969,
+   7
+  ],
+  "monkey_sub|25|-": [
+   28.452,
+   2
+  ],
+  "tack_shooter|21|0": [
+   0.0,
+   1
+  ],
+  "mermonkey|9|0": [
+   32.741,
+   2
+  ],
+  "mermonkey|2|-": [
+   0.0,
+   1
+  ],
+  "desperado|16|0": [
+   82.051,
+   1
+  ],
+  "skywarden|1|-": [
+   57.41,
+   6
+  ],
+  "sniper_monkey|20|1": [
+   53.266,
+   3
+  ],
+  "ice_monkey|24|0": [
+   12.504,
+   1
+  ],
+  "tack_shooter|20|-": [
+   0.0,
+   1
+  ],
+  "wizard_monkey|15|-": [
+   103.334,
+   2
+  ],
+  "dart_monkey|17|-": [
+   94.704,
+   3
+  ],
+  "alchemist|7|1": [
+   0.0,
+   1
+  ],
+  "beast_handler|15|2": [
+   9.703,
+   1
+  ],
+  "dart_monkey|5|-": [
+   0.0,
+   1
+  ],
+  "dart_monkey|20|-": [
    0.0,
    1
   ],
@@ -2671,231 +3791,719 @@
    35.99,
    6
   ],
-  "desperado|5|1": [
+  "tack_shooter|13|-": [
+   82.242,
+   2
+  ],
+  "dart_monkey|2|1": [
    0.0,
    1
   ],
-  "dart_monkey|15|1": [
-   15.098,
+  "boomerang|6|2": [
+   93.098,
+   1
+  ],
+  "monkey_ace|28|0": [
+   44.558,
+   1
+  ],
+  "dart_monkey|10|1": [
+   4.189,
+   3
+  ],
+  "monkey_sub|22|0": [
+   47.155,
    5
   ],
-  "sniper_monkey|7|2": [
-   36.917,
+  "bomb_shooter|18|0": [
+   89.885,
    1
   ],
-  "skywarden|3|1": [
-   33.941,
-   1
-  ],
-  "alchemist|0|-": [
-   27.171,
-   1
-  ],
-  "beast_handler|19|2": [
+  "ice_monkey|7|0": [
    0.0,
    1
   ],
-  "dart_monkey|13|1": [
-   76.905,
-   3
+  "tack_shooter|1|0": [
+   6.209,
+   2
   ],
-  "skywarden|3|2": [
-   4.812,
+  "tack_shooter|14|0": [
+   59.718,
    1
   ],
-  "beast_handler|20|1": [
-   12.112,
+  "skywarden|11|-": [
+   0.0,
    1
   ],
-  "monkey_ace|28|-": [
-   30.949,
-   2
+  "engineer|2|-": [
+   0.0,
+   1
   ],
-  "skywarden|1|1": [
-   24.106,
-   2
-  ],
-  "dart_monkey|12|0": [
-   61.406,
-   2
-  ],
-  "dart_monkey|13|-": [
-   127.772,
+  "wizard_monkey|14|-": [
+   57.108,
    3
   ],
-  "dartling|5|2": [
-   20.899,
+  "desperado|11|2": [
+   27.907,
+   1
+  ],
+  "monkey_buccaneer|23|1": [
+   26.822,
+   2
+  ],
+  "dart_monkey|18|0": [
+   70.694,
+   2
+  ],
+  "tack_shooter|4|-": [
+   33.482,
+   2
+  ],
+  "wizard_monkey|13|-": [
+   73.148,
+   2
+  ],
+  "ice_monkey|22|0": [
+   5.372,
+   2
+  ],
+  "desperado|14|1": [
+   32.721,
+   2
+  ],
+  "mermonkey|14|1": [
+   30.361,
+   2
+  ],
+  "skywarden|21|0": [
+   53.854,
+   1
+  ],
+  "tack_shooter|9|-": [
+   7.653,
+   1
+  ],
+  "mortar|30|2": [
+   88.439,
    1
   ],
   "sniper_monkey|7|1": [
    56.677,
    1
   ],
-  "skywarden|18|0": [
-   70.98,
-   2
-  ],
-  "beast_handler|20|-": [
+  "tack_shooter|18|-": [
    0.0,
    1
   ],
-  "ninja_monkey|8|-": [
-   12.534,
-   3
-  ],
-  "skywarden|0|-": [
-   72.186,
-   2
-  ],
-  "skywarden|19|1": [
-   83.537,
+  "skywarden|16|1": [
+   43.86,
    1
   ],
-  "beast_handler|16|1": [
-   25.932,
+  "skywarden|18|2": [
+   5.293,
    1
   ],
-  "desperado|11|2": [
-   27.907,
+  "dartling|13|2": [
+   28.868,
    1
   ],
   "skywarden|0|1": [
-   37.754,
-   1
-  ],
-  "ninja_monkey|13|0": [
-   50.98,
-   1
-  ],
-  "monkey_buccaneer|23|2": [
-   14.167,
-   1
-  ],
-  "beast_handler|16|-": [
-   0.0,
-   1
-  ],
-  "druid|2|2": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|18|-": [
-   136.465,
-   8
-  ],
-  "monkey_buccaneer|23|-": [
-   30.465,
-   1
-  ],
-  "sniper_monkey|14|-": [
-   79.364,
-   9
-  ],
-  "skywarden|21|-": [
-   71.607,
-   7
-  ],
-  "beast_handler|13|1": [
-   80.147,
+   38.474,
    2
+  ],
+  "monkey_buccaneer|25|2": [
+   40.058,
+   4
+  ],
+  "dart_monkey|6|0": [
+   53.229,
+   4
+  ],
+  "druid|17|2": [
+   100.322,
+   1
+  ],
+  "skywarden|10|1": [
+   6.67,
+   3
+  ],
+  "mermonkey|5|0": [
+   0.0,
+   1
+  ],
+  "tack_shooter|3|2": [
+   0.0,
+   1
+  ],
+  "dart_monkey|21|-": [
+   0.0,
+   1
+  ],
+  "dart_monkey|17|1": [
+   102.359,
+   1
+  ],
+  "skywarden|16|0": [
+   66.514,
+   2
+  ],
+  "skywarden|10|0": [
+   1.944,
+   2
+  ],
+  "monkey_sub|22|-": [
+   50.045,
+   4
+  ],
+  "skywarden|12|2": [
+   55.759,
+   3
+  ],
+  "dart_monkey|11|1": [
+   7.955,
+   4
+  ],
+  "boomerang|8|2": [
+   7.559,
+   1
+  ],
+  "dart_monkey|10|-": [
+   7.342,
+   2
+  ],
+  "dart_monkey|20|2": [
+   28.894,
+   1
+  ],
+  "beast_handler|13|-": [
+   90.987,
+   2
+  ],
+  "dart_monkey|10|2": [
+   19.035,
+   2
+  ],
+  "wizard_monkey|18|0": [
+   80.822,
+   14
+  ],
+  "desperado|4|-": [
+   178.529,
+   1
+  ],
+  "heli_pilot|27|0": [
+   34.05,
+   1
+  ],
+  "druid|16|0": [
+   48.165,
+   2
+  ],
+  "tack_shooter|16|1": [
+   0.0,
+   1
+  ],
+  "skywarden|3|1": [
+   33.941,
+   1
+  ],
+  "quincy|7|-": [
+   0.0,
+   1
+  ],
+  "monkey_buccaneer|24|2": [
+   27.658,
+   3
+  ],
+  "desperado|19|-": [
+   50.692,
+   3
+  ],
+  "dart_monkey|9|0": [
+   32.814,
+   4
+  ],
+  "skywarden|16|-": [
+   133.034,
+   3
+  ],
+  "dart_monkey|13|-": [
+   115.176,
+   4
+  ],
+  "skywarden|12|1": [
+   72.422,
+   2
+  ],
+  "boomerang|7|0": [
+   0.0,
+   1
+  ],
+  "monkey_sub|25|2": [
+   37.554,
+   1
+  ],
+  "dart_monkey|15|2": [
+   161.931,
+   3
+  ],
+  "dart_monkey|13|1": [
+   76.905,
+   3
+  ],
+  "engineer|10|0": [
+   4.152,
+   4
+  ],
+  "wizard_monkey|4|-": [
+   50.763,
+   15
+  ],
+  "silas|2|-": [
+   0.0,
+   1
+  ],
+  "alchemist|0|-": [
+   27.171,
+   1
   ],
   "super_monkey|29|-": [
    0.494,
    1
   ],
-  "wizard_monkey|18|0": [
-   86.875,
-   12
+  "dart_monkey|9|-": [
+   25.353,
+   8
   ],
-  "sniper_monkey|14|0": [
-   31.024,
+  "dart_monkey|15|0": [
+   32.681,
+   8
+  ],
+  "mortar|28|1": [
+   35.466,
+   2
+  ],
+  "wizard_monkey|14|1": [
+   38.655,
+   1
+  ],
+  "skywarden|21|1": [
+   65.286,
+   2
+  ],
+  "dart_monkey|18|2": [
+   222.178,
+   2
+  ],
+  "dart_monkey|13|2": [
+   71.643,
+   3
+  ],
+  "tack_shooter|7|0": [
+   0.0,
+   1
+  ],
+  "ice_monkey|7|-": [
+   0.0,
+   1
+  ],
+  "dart_monkey|14|-": [
+   93.59,
+   1
+  ],
+  "dart_monkey|15|1": [
+   10.739,
+   6
+  ],
+  "desperado|12|-": [
+   151.912,
+   2
+  ],
+  "dart_monkey|4|0": [
+   27.316,
+   1
+  ],
+  "dart_monkey|17|0": [
+   76.884,
+   1
+  ],
+  "skywarden|16|2": [
+   81.407,
+   4
+  ],
+  "skywarden|6|2": [
+   52.339,
+   7
+  ],
+  "mermonkey|25|0": [
+   31.209,
+   1
+  ],
+  "monkey_buccaneer|25|0": [
+   29.168,
+   2
+  ],
+  "dart_monkey|9|2": [
+   21.777,
+   2
+  ],
+  "skywarden|18|-": [
+   120.996,
+   8
+  ],
+  "sniper_monkey|20|-": [
+   80.421,
+   4
+  ],
+  "dart_monkey|14|2": [
+   30.916,
+   1
+  ],
+  "spike_factory|0|2": [
+   19.091,
+   1
+  ],
+  "ice_monkey|24|2": [
+   0.0,
+   1
+  ],
+  "monkey_ace|28|-": [
+   30.949,
+   2
+  ],
+  "boomerang|21|0": [
+   27.683,
+   1
+  ],
+  "engineer|14|1": [
+   14.835,
    1
   ],
   "boomerang|8|0": [
    19.945,
    4
   ],
-  "engineer|0|0": [
-   17.004,
+  "skywarden|18|0": [
+   73.786,
+   4
+  ],
+  "beast_handler|8|1": [
+   27.174,
    1
   ],
-  "skywarden|21|2": [
-   49.128,
+  "bomb_shooter|3|1": [
+   13.333,
+   1
+  ],
+  "wizard_monkey|18|2": [
+   64.0,
+   1
+  ],
+  "silas|11|-": [
+   2.174,
+   1
+  ],
+  "skywarden|14|-": [
+   18.182,
+   1
+  ],
+  "dart_monkey|6|1": [
+   118.08,
+   1
+  ],
+  "dart_monkey|6|2": [
+   64.559,
    3
   ],
-  "monkey_buccaneer|23|1": [
-   26.822,
+  "skywarden|6|0": [
+   121.421,
+   5
+  ],
+  "boomerang|6|0": [
+   48.671,
+   1
+  ],
+  "skywarden|3|-": [
+   6.724,
+   6
+  ],
+  "mermonkey|4|2": [
+   10.222,
+   1
+  ],
+  "desperado|21|1": [
+   23.527,
+   1
+  ],
+  "druid|11|1": [
+   323.58,
+   1
+  ],
+  "heli_pilot|26|0": [
+   53.121,
+   1
+  ],
+  "sniper_monkey|7|2": [
+   36.917,
+   1
+  ],
+  "skywarden|6|-": [
+   175.995,
+   7
+  ],
+  "sniper_monkey|14|0": [
+   31.024,
+   1
+  ],
+  "beast_handler|15|1": [
+   8.271,
+   1
+  ],
+  "skywarden|15|2": [
+   82.527,
    2
-  ],
-  "dart_monkey|17|-": [
-   94.704,
-   3
   ],
   "skywarden|5|-": [
    0.0,
    1
   ],
-  "ice_monkey|24|0": [
-   12.504,
-   1
+  "tack_shooter|4|0": [
+   19.328,
+   4
   ],
-  "quincy|16|-": [
-   116.581,
-   1
-  ],
-  "boomerang|8|1": [
-   7.689,
-   7
-  ],
-  "dart_monkey|17|2": [
-   63.677,
-   1
-  ],
-  "skywarden|10|1": [
-   6.274,
+  "alchemist|3|0": [
+   2.472,
    2
   ],
-  "heli_pilot|27|0": [
-   34.05,
+  "dart_monkey|19|2": [
+   37.73,
    1
   ],
-  "ninja_monkey|8|1": [
-   5.475,
+  "beast_handler|10|1": [
+   1.557,
    1
   ],
-  "sniper_monkey|14|1": [
-   51.624,
+  "mermonkey|9|-": [
+   47.635,
    1
   ],
-  "skywarden|6|2": [
-   67.351,
+  "alchemist|4|1": [
+   16.532,
+   1
+  ],
+  "beast_handler|20|1": [
+   12.112,
+   1
+  ],
+  "mortar|27|0": [
+   84.444,
+   1
+  ],
+  "dart_monkey|19|1": [
+   29.39,
    2
+  ],
+  "wizard_monkey|9|-": [
+   16.425,
+   1
+  ],
+  "mermonkey|12|2": [
+   0.741,
+   1
+  ],
+  "monkey_ace|26|0": [
+   30.551,
+   1
+  ],
+  "desperado|11|-": [
+   71.077,
+   1
+  ],
+  "sniper_monkey|8|2": [
+   134.733,
+   1
+  ],
+  "ninja_monkey|8|2": [
+   33.721,
+   1
+  ],
+  "druid|16|-": [
+   47.167,
+   2
+  ],
+  "sniper_monkey|14|-": [
+   64.275,
+   12
+  ],
+  "bomb_shooter|12|-": [
+   80.658,
+   1
+  ],
+  "wizard_monkey|4|2": [
+   40.015,
+   2
+  ],
+  "dartling|5|2": [
+   20.899,
+   1
+  ],
+  "spike_factory|6|-": [
+   32.986,
+   1
+  ],
+  "skywarden|15|0": [
+   55.541,
+   2
+  ],
+  "skywarden|12|-": [
+   149.048,
+   2
+  ],
+  "ice_monkey|23|0": [
+   15.201,
+   3
+  ],
+  "sniper_monkey|7|-": [
+   110.711,
+   5
+  ],
+  "quincy|9|-": [
+   18.803,
+   1
+  ],
+  "wizard_monkey|8|-": [
+   19.88,
+   3
   ],
   "beast_handler|13|2": [
    37.966,
    1
   ],
+  "skywarden|19|-": [
+   101.494,
+   12
+  ],
+  "mermonkey|3|-": [
+   0.0,
+   1
+  ],
+  "dartling|9|0": [
+   46.301,
+   1
+  ],
+  "skywarden|20|-": [
+   79.114,
+   4
+  ],
+  "tack_shooter|6|1": [
+   0.0,
+   1
+  ],
+  "bomb_shooter|10|2": [
+   10.614,
+   1
+  ],
+  "mortar|28|0": [
+   29.804,
+   2
+  ],
+  "boomerang|3|-": [
+   2.677,
+   2
+  ],
+  "mortar|27|-": [
+   37.436,
+   1
+  ],
+  "druid|20|-": [
+   0.0,
+   1
+  ],
+  "skywarden|21|-": [
+   71.607,
+   7
+  ],
+  "ice_monkey|2|-": [
+   0.0,
+   1
+  ],
+  "dart_monkey|20|1": [
+   34.201,
+   1
+  ],
+  "ninja_monkey|2|1": [
+   0.0,
+   1
+  ],
+  "quincy|10|-": [
+   29.32,
+   2
+  ],
+  "mermonkey|4|-": [
+   53.183,
+   2
+  ],
+  "dart_monkey|6|-": [
+   85.685,
+   3
+  ],
+  "wizard_monkey|11|-": [
+   4.881,
+   3
+  ],
+  "boomerang|17|0": [
+   56.76,
+   1
+  ],
+  "bloonscrapper|0|1": [
+   0.579,
+   1
+  ],
+  "skywarden|2|-": [
+   0.0,
+   1
+  ],
+  "sniper_monkey|2|-": [
+   115.789,
+   1
+  ],
+  "skywarden|14|0": [
+   34.456,
+   2
+  ],
+  "dart_monkey|18|1": [
+   86.223,
+   4
+  ],
   "wizard_monkey|16|-": [
    121.147,
    5
   ],
-  "dart_monkey|17|1": [
-   102.359,
+  "quincy|16|-": [
+   116.581,
    1
   ],
-  "wizard_monkey|7|-": [
-   0.0,
+  "sniper_monkey|3|1": [
+   42.564,
    1
   ],
-  "quincy|19|-": [
-   153.739,
+  "monkey_sub|24|0": [
+   41.567,
    2
   ],
-  "dart_monkey|19|1": [
-   39.733,
+  "ninja_monkey|20|-": [
+   44.186,
    1
   ],
-  "tack_shooter|6|1": [
+  "dart_monkey|19|0": [
+   138.275,
+   1
+  ],
+  "monkey_buccaneer|25|1": [
+   22.894,
+   4
+  ],
+  "quincy|5|-": [
    0.0,
    1
   ],
@@ -2903,620 +4511,196 @@
    29.63,
    1
   ],
-  "desperado|15|1": [
-   38.08,
-   2
-  ],
-  "monkey_sub|25|-": [
-   52.143,
-   1
-  ],
-  "ice_monkey|24|2": [
+  "ice_monkey|5|0": [
    0.0,
    1
   ],
-  "tack_shooter|15|0": [
-   0.0,
+  "boomerang|19|-": [
+   123.529,
    1
   ],
-  "wizard_monkey|18|2": [
-   64.0,
+  "boomerang|20|2": [
+   90.087,
    1
   ],
-  "dart_monkey|19|2": [
-   37.73,
-   1
-  ],
-  "skywarden|7|-": [
-   0.0,
-   1
-  ],
-  "tack_shooter|11|-": [
-   0.0,
-   1
-  ],
-  "mermonkey|25|0": [
-   31.209,
-   1
-  ],
-  "skywarden|6|-": [
-   188.258,
-   2
-  ],
-  "bomb_shooter|9|0": [
-   31.276,
-   1
-  ],
-  "tack_shooter|13|-": [
-   82.242,
-   2
-  ],
-  "dart_monkey|11|2": [
-   25.218,
-   7
-  ],
-  "sniper_monkey|20|1": [
-   53.266,
+  "dart_monkey|10|0": [
+   18.74,
    3
   ],
-  "monkey_buccaneer|25|1": [
-   22.08,
+  "dart_monkey|16|1": [
+   51.681,
+   1
+  ],
+  "silas|3|-": [
+   143.152,
    3
   ],
-  "mortar|28|1": [
-   35.466,
-   2
-  ],
-  "dartling|13|2": [
-   28.868,
+  "dart_monkey|9|1": [
+   36.131,
    1
-  ],
-  "skywarden|6|0": [
-   270.376,
-   2
-  ],
-  "quincy|10|-": [
-   29.32,
-   2
-  ],
-  "monkey_sub|25|0": [
-   27.897,
-   1
-  ],
-  "dart_monkey|11|0": [
-   18.158,
-   4
-  ],
-  "wizard_monkey|5|-": [
-   0.0,
-   1
-  ],
-  "alchemist|7|1": [
-   0.0,
-   1
-  ],
-  "monkey_buccaneer|25|0": [
-   29.168,
-   2
-  ],
-  "dart_monkey|2|1": [
-   0.0,
-   1
-  ],
-  "skywarden|21|1": [
-   65.286,
-   2
-  ],
-  "monkey_ace|28|0": [
-   44.558,
-   1
-  ],
-  "monkey_sub|24|2": [
-   93.014,
-   1
-  ],
-  "bomb_shooter|10|2": [
-   10.614,
-   1
-  ],
-  "ninja_monkey|13|-": [
-   166.279,
-   1
-  ],
-  "sniper_monkey|2|-": [
-   115.789,
-   1
-  ],
-  "boomerang|8|2": [
-   7.559,
-   1
-  ],
-  "dart_monkey|9|-": [
-   25.455,
-   7
-  ],
-  "monkey_sub|22|0": [
-   47.155,
-   5
-  ],
-  "mortar|28|0": [
-   39.487,
-   1
-  ],
-  "dart_monkey|11|-": [
-   1.744,
-   1
-  ],
-  "tack_shooter|13|0": [
-   99.427,
-   3
-  ],
-  "engineer|10|1": [
-   0.343,
-   1
-  ],
-  "quincy|7|-": [
-   0.0,
-   1
-  ],
-  "mermonkey|14|0": [
-   17.636,
-   2
-  ],
-  "monkey_sub|22|2": [
-   10.094,
-   1
-  ],
-  "monkey_buccaneer|25|2": [
-   40.058,
-   4
-  ],
-  "wizard_monkey|0|-": [
-   37.191,
-   1
-  ],
-  "druid|16|0": [
-   80.139,
-   1
-  ],
-  "skywarden|20|-": [
-   84.331,
-   3
-  ],
-  "dart_monkey|17|0": [
-   76.884,
-   1
-  ],
-  "mermonkey|12|2": [
-   0.741,
-   1
-  ],
-  "quincy|5|-": [
-   0.0,
-   1
-  ],
-  "skywarden|14|0": [
-   34.456,
-   2
-  ],
-  "monkey_sub|22|-": [
-   60.695,
-   3
-  ],
-  "dart_monkey|11|1": [
-   7.955,
-   4
-  ],
-  "dart_monkey|13|2": [
-   71.643,
-   3
-  ],
-  "dart_monkey|5|-": [
-   0.0,
-   1
-  ],
-  "druid|16|-": [
-   47.167,
-   2
-  ],
-  "tack_shooter|20|-": [
-   0.0,
-   1
-  ],
-  "bomb_shooter|2|2": [
-   0.0,
-   1
-  ],
-  "monkey_buccaneer|25|-": [
-   109.964,
-   4
-  ],
-  "monkey_buccaneer|24|-": [
-   80.111,
-   2
-  ],
-  "wizard_monkey|20|-": [
-   88.62,
-   2
-  ],
-  "tack_shooter|10|1": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|11|0": [
-   182.174,
-   1
-  ],
-  "skywarden|10|0": [
-   1.944,
-   2
-  ],
-  "skywarden|16|-": [
-   133.034,
-   3
-  ],
-  "skywarden|16|1": [
-   43.86,
-   1
-  ],
-  "boomerang|17|0": [
-   56.76,
-   1
-  ],
-  "dart_monkey|7|2": [
-   0.0,
-   1
-  ],
-  "skywarden|14|-": [
-   18.182,
-   1
-  ],
-  "skywarden|16|0": [
-   66.514,
-   2
-  ],
-  "dart_monkey|9|0": [
-   13.545,
-   1
-  ],
-  "skywarden|2|-": [
-   0.0,
-   1
-  ],
-  "spike_factory|6|-": [
-   32.986,
-   1
-  ],
-  "tack_shooter|7|0": [
-   0.0,
-   1
-  ],
-  "wizard_monkey|11|-": [
-   2.546,
-   1
-  ],
-  "mermonkey|14|1": [
-   15.268,
-   1
-  ],
-  "ice_monkey|2|-": [
-   0.0,
-   1
-  ],
-  "boomerang|21|0": [
-   27.683,
-   1
-  ],
-  "boomerang|3|-": [
-   2.677,
-   2
-  ],
-  "monkey_buccaneer|24|1": [
-   24.613,
-   1
-  ],
-  "dart_monkey|4|-": [
-   18.895,
-   2
-  ],
-  "beast_handler|15|1": [
-   8.271,
-   1
-  ],
-  "ninja_monkey|20|-": [
-   44.186,
-   1
-  ],
-  "beast_handler|15|2": [
-   9.703,
-   1
-  ],
-  "dart_monkey|4|0": [
-   27.316,
-   1
-  ],
-  "skywarden|16|2": [
-   81.407,
-   4
-  ],
-  "boomerang|0|0": [
-   18.512,
-   2
   ],
   "dartling|9|1": [
    32.963,
    1
   ],
-  "mermonkey|3|-": [
+  "boomerang|19|2": [
+   57.113,
+   1
+  ],
+  "wizard_monkey|18|-": [
+   112.768,
+   10
+  ],
+  "dart_monkey|12|0": [
+   61.406,
+   2
+  ],
+  "beast_handler|19|2": [
    0.0,
-   1
-  ],
-  "wizard_monkey|18|1": [
-   79.008,
-   1
-  ],
-  "monkey_sub|22|1": [
-   19.315,
-   1
-  ],
-  "monkey_sub|25|2": [
-   37.554,
-   1
-  ],
-  "mermonkey|2|-": [
-   0.0,
-   1
-  ],
-  "quincy|9|-": [
-   18.803,
-   1
-  ],
-  "monkey_buccaneer|24|2": [
-   37.684,
-   1
-  ],
-  "dart_monkey|6|0": [
-   32.361,
-   2
-  ],
-  "alchemist|3|0": [
-   2.472,
-   2
-  ],
-  "dart_monkey|0|-": [
-   44.678,
-   2
-  ],
-  "dart_monkey|6|1": [
-   118.08,
-   1
-  ],
-  "monkey_sub|23|0": [
-   22.527,
-   1
-  ],
-  "skywarden|21|0": [
-   53.854,
-   1
-  ],
-  "skywarden|8|-": [
-   25.0,
-   2
-  ],
-  "dart_monkey|10|-": [
-   4.845,
-   1
-  ],
-  "skywarden|18|1": [
-   79.109,
-   1
-  ],
-  "mermonkey|24|0": [
-   38.046,
-   2
-  ],
-  "tack_shooter|1|0": [
-   6.209,
-   2
-  ],
-  "mermonkey|24|1": [
-   65.368,
-   1
-  ],
-  "dart_monkey|10|0": [
-   18.66,
-   1
-  ],
-  "dart_monkey|6|2": [
-   71.494,
-   2
-  ],
-  "skywarden|12|0": [
-   714.205,
-   1
-  ],
-  "tack_shooter|18|-": [
-   0.0,
-   1
-  ],
-  "desperado|21|1": [
-   23.527,
-   1
-  ],
-  "beast_handler|10|1": [
-   1.557,
-   1
-  ],
-  "sniper_monkey|14|2": [
-   41.85,
-   1
-  ],
-  "mortar|28|2": [
-   46.38,
-   1
-  ],
-  "monkey_sub|23|2": [
-   13.229,
-   1
-  ],
-  "dart_monkey|0|1": [
-   9.538,
-   1
-  ],
-  "desperado|11|-": [
-   71.077,
-   1
-  ],
-  "ninja_monkey|19|-": [
-   127.132,
-   1
-  ],
-  "quincy|12|-": [
-   240.684,
-   1
-  ],
-  "wizard_monkey|8|-": [
-   14.815,
-   1
-  ],
-  "tack_shooter|21|0": [
-   0.0,
-   1
-  ],
-  "engineer|10|0": [
-   7.717,
-   1
-  ],
-  "desperado|0|2": [
-   45.089,
    1
   ]
  },
  "action_visits": {
   "n": 1038,
   "counts": {
-   "0": 1071,
-   "29": 43,
-   "30": 43,
-   "31": 62,
-   "32": 18,
-   "33": 18,
-   "34": 14,
-   "35": 1,
-   "37": 2,
-   "38": 14,
-   "39": 13,
-   "40": 3,
-   "41": 5,
+   "0": 1763,
+   "29": 67,
+   "30": 69,
+   "31": 108,
+   "32": 22,
+   "33": 21,
+   "34": 25,
+   "35": 2,
+   "36": 4,
+   "37": 4,
+   "38": 39,
+   "39": 27,
+   "40": 13,
+   "41": 23,
    "42": 1,
-   "43": 5,
-   "44": 2,
-   "45": 6,
-   "46": 3,
-   "47": 28,
-   "48": 6,
-   "49": 7,
-   "53": 9,
-   "54": 31,
-   "55": 9,
-   "56": 3,
-   "57": 14,
-   "58": 8,
-   "59": 12,
-   "60": 5,
-   "61": 11,
+   "43": 14,
+   "44": 11,
+   "45": 21,
+   "46": 14,
+   "47": 40,
+   "48": 23,
+   "49": 18,
+   "53": 19,
+   "54": 37,
+   "55": 12,
+   "56": 5,
+   "57": 24,
+   "58": 20,
+   "59": 20,
+   "60": 11,
+   "61": 15,
    "62": 5,
-   "63": 15,
-   "64": 20,
-   "65": 1,
-   "66": 1,
+   "63": 20,
+   "64": 27,
+   "65": 2,
+   "66": 2,
    "74": 1,
-   "75": 3,
-   "76": 3,
+   "75": 6,
+   "76": 5,
    "77": 5,
-   "78": 5,
-   "80": 2,
-   "82": 4,
-   "83": 15,
-   "84": 10,
-   "85": 5,
-   "86": 33,
-   "87": 22,
-   "88": 31,
-   "95": 4,
-   "96": 4,
-   "97": 2,
-   "100": 1,
-   "101": 3,
-   "102": 10,
-   "103": 9,
-   "104": 4,
+   "78": 6,
+   "80": 4,
+   "81": 5,
+   "82": 6,
+   "83": 30,
+   "84": 20,
+   "85": 17,
+   "86": 83,
+   "87": 47,
+   "88": 65,
+   "89": 2,
+   "91": 3,
+   "95": 13,
+   "96": 7,
+   "97": 4,
+   "99": 1,
+   "100": 3,
+   "101": 4,
+   "102": 11,
+   "103": 12,
+   "104": 16,
    "105": 4,
-   "106": 3,
+   "106": 9,
+   "107": 1,
    "108": 2,
-   "109": 4,
-   "114": 109,
-   "115": 38,
-   "116": 11,
-   "117": 28,
-   "118": 29,
-   "119": 59,
-   "120": 144,
-   "122": 157,
-   "123": 76,
-   "124": 71,
-   "125": 137,
-   "126": 16,
-   "128": 2,
-   "129": 27,
-   "130": 19,
-   "131": 18,
-   "132": 59,
-   "133": 217,
-   "134": 3,
-   "136": 28,
-   "137": 11,
-   "141": 43,
+   "109": 5,
+   "114": 194,
+   "115": 145,
+   "116": 20,
+   "117": 64,
+   "118": 60,
+   "119": 90,
+   "120": 237,
+   "122": 199,
+   "123": 110,
+   "124": 121,
+   "125": 184,
+   "126": 24,
+   "128": 6,
+   "129": 30,
+   "130": 27,
+   "131": 24,
+   "132": 132,
+   "133": 339,
+   "134": 6,
+   "136": 66,
+   "137": 28,
+   "141": 133,
    "142": 3,
    "144": 1,
-   "146": 3,
+   "146": 4,
    "147": 1,
-   "148": 5,
+   "148": 12,
    "149": 1,
-   "150": 1,
-   "151": 8,
-   "152": 2,
-   "153": 16,
+   "150": 2,
+   "151": 15,
+   "152": 9,
+   "153": 18,
    "154": 8,
-   "155": 13,
-   "157": 19,
-   "158": 1,
+   "155": 15,
+   "156": 2,
+   "157": 23,
+   "158": 2,
    "159": 8,
-   "160": 1,
-   "161": 2,
+   "160": 10,
+   "161": 6,
+   "162": 3,
    "163": 1,
-   "174": 3,
+   "174": 5,
    "175": 2,
    "177": 3,
+   "180": 2,
    "181": 1,
    "182": 13,
    "183": 1,
    "191": 2,
-   "194": 3,
+   "193": 2,
+   "194": 4,
    "195": 2,
+   "206": 1,
    "208": 1,
+   "209": 1,
    "215": 2,
    "216": 1,
    "218": 1,
+   "224": 1,
    "239": 2,
+   "240": 1,
    "241": 1,
+   "242": 9,
    "243": 1,
    "244": 1,
    "245": 1,
-   "247": 2,
+   "247": 3,
    "248": 1,
    "249": 1,
-   "251": 6,
+   "251": 10,
+   "252": 1,
    "253": 1,
    "254": 1,
    "256": 1,
@@ -3524,131 +4708,177 @@
    "259": 1,
    "272": 1,
    "273": 1,
-   "275": 1,
+   "275": 2,
+   "277": 2,
+   "279": 2,
    "292": 2,
+   "293": 3,
    "294": 2,
    "304": 1,
+   "305": 1,
    "308": 1,
    "309": 7,
-   "316": 13,
+   "310": 1,
+   "316": 22,
    "322": 8,
+   "323": 1,
    "334": 2,
    "336": 1,
-   "338": 25,
+   "338": 26,
    "339": 1,
    "341": 1,
-   "342": 1,
-   "345": 3,
+   "342": 8,
+   "343": 1,
+   "345": 5,
    "347": 2,
-   "348": 3,
-   "349": 1,
-   "350": 7,
-   "352": 24,
+   "348": 7,
+   "349": 4,
+   "350": 8,
+   "352": 28,
+   "353": 1,
    "354": 3,
-   "355": 1,
-   "398": 6,
+   "355": 2,
+   "398": 9,
    "402": 3,
+   "403": 4,
    "404": 6,
-   "405": 6,
-   "410": 1,
-   "412": 11,
-   "414": 2,
+   "405": 9,
+   "409": 1,
+   "410": 3,
+   "412": 12,
+   "414": 5,
    "417": 4,
-   "419": 8,
+   "418": 1,
+   "419": 10,
    "430": 1,
+   "434": 1,
    "435": 1,
+   "440": 2,
    "441": 4,
+   "442": 2,
+   "443": 1,
+   "444": 1,
    "445": 3,
+   "446": 2,
    "447": 10,
+   "449": 2,
    "451": 1,
-   "484": 16,
-   "485": 3,
+   "484": 22,
+   "485": 5,
    "486": 5,
-   "487": 8,
+   "487": 10,
    "516": 2,
    "517": 5,
-   "518": 7,
-   "519": 13,
+   "518": 10,
+   "519": 15,
+   "552": 1,
    "554": 3,
    "557": 2,
+   "584": 1,
    "585": 1,
    "588": 1,
    "599": 1,
+   "616": 1,
+   "617": 1,
    "619": 1,
+   "620": 1,
+   "624": 1,
    "630": 5,
    "635": 2,
    "641": 2,
    "642": 2,
    "654": 1,
+   "656": 1,
    "657": 2,
+   "658": 1,
    "661": 1,
    "688": 2,
-   "702": 3,
+   "697": 1,
+   "702": 4,
    "703": 3,
+   "706": 1,
    "718": 5,
    "720": 1,
    "721": 6,
-   "722": 3,
+   "722": 9,
+   "723": 2,
    "725": 1,
-   "727": 3,
+   "727": 8,
    "730": 2,
-   "732": 3,
+   "732": 4,
+   "733": 1,
    "734": 1,
    "736": 1,
-   "742": 4,
-   "743": 3,
-   "750": 3,
-   "751": 18,
+   "740": 2,
+   "741": 2,
+   "742": 9,
+   "743": 4,
+   "750": 9,
+   "751": 19,
    "752": 1,
    "753": 9,
    "755": 1,
-   "756": 6,
+   "756": 20,
    "757": 1,
-   "758": 2,
-   "760": 15,
+   "758": 6,
+   "760": 18,
    "761": 1,
-   "762": 1,
+   "762": 17,
    "764": 3,
-   "765": 4,
+   "765": 11,
    "766": 11,
-   "768": 10,
-   "769": 10,
-   "770": 4,
+   "768": 14,
+   "769": 17,
+   "770": 6,
    "771": 15,
-   "782": 1,
+   "782": 2,
    "785": 1,
    "788": 1,
    "799": 2,
-   "840": 1,
+   "840": 2,
    "845": 3,
    "846": 2,
-   "856": 2,
-   "879": 1,
+   "848": 1,
+   "856": 7,
+   "860": 1,
+   "878": 1,
+   "879": 2,
+   "880": 1,
    "883": 2,
+   "885": 1,
    "889": 2,
    "895": 1,
    "910": 1,
    "913": 1,
-   "918": 1,
+   "917": 1,
+   "918": 2,
    "920": 1,
    "921": 3,
-   "923": 4,
+   "923": 7,
+   "924": 1,
    "925": 2,
    "926": 2,
    "927": 2,
    "929": 1,
    "930": 4,
-   "970": 6,
+   "931": 1,
+   "968": 2,
+   "969": 2,
+   "970": 8,
+   "971": 2,
+   "972": 5,
    "973": 1,
    "979": 2,
-   "983": 2,
+   "983": 3,
    "987": 1,
-   "1009": 1,
+   "1008": 1,
+   "1009": 4,
    "1011": 1,
    "1012": 1,
    "1013": 1,
    "1015": 1,
    "1016": 3,
+   "1017": 1,
    "1018": 1,
    "1022": 1,
    "1025": 4,
@@ -3658,105 +4888,156 @@
  },
  "glue_rec": {},
  "glue_base": {},
- "hero_trained": "quincy",
+ "hero_trained": "silas",
  "placement_bans": {
-  "mermonkey|18": {
+  "tack_shooter|16": {
    "n": 1
   },
-  "boomerang|7": {
-   "n": 1
-  },
-  "ice_monkey|3": {
-   "n": 1
-  },
-  "dart_monkey|21": {
-   "n": 1
-  },
-  "mermonkey|7": {
-   "n": 1
-  },
-  "sniper_monkey|6": {
+  "mermonkey|2": {
    "n": 1
   },
   "beast_handler|11": {
    "n": 1
   },
-  "tack_shooter|16": {
-   "n": 1
-  },
-  "beast_handler|3": {
-   "n": 1
-  },
-  "tack_shooter|3": {
-   "n": 1
-  },
-  "tack_shooter|5": {
-   "n": 1
-  },
-  "skywarden|11": {
+  "wizard_monkey|7": {
    "n": 1
   },
   "desperado|5": {
    "n": 1
   },
-  "ice_monkey|22": {
+  "boomerang|7": {
    "n": 1
   },
-  "beast_handler|19": {
-   "n": 1
-  },
-  "beast_handler|20": {
-   "n": 1
-  },
-  "beast_handler|16": {
-   "n": 1
-  },
-  "druid|2": {
-   "n": 1
-  },
-  "skywarden|3": {
-   "n": 1
-  },
-  "boomerang|1": {
+  "tack_shooter|18": {
    "n": 1
   },
   "skywarden|5": {
    "n": 1
   },
+  "bomb_shooter|2": {
+   "n": 1
+  },
+  "mermonkey|24": {
+   "n": 1
+  },
+  "skywarden|11": {
+   "n": 1
+  },
+  "beast_handler|3": {
+   "n": 1
+  },
   "engineer|0": {
    "n": 1
   },
-  "wizard_monkey|7": {
+  "wizard_monkey|15": {
    "n": 1
   },
-  "tack_shooter|6": {
+  "mermonkey|18": {
    "n": 1
   },
-  "ice_monkey|24": {
+  "ice_monkey|7": {
    "n": 1
   },
   "tack_shooter|15": {
    "n": 1
   },
-  "skywarden|7": {
+  "skywarden|2": {
    "n": 1
   },
-  "tack_shooter|11": {
+  "mermonkey|7": {
    "n": 1
   },
-  "wizard_monkey|5": {
+  "super_monkey|9": {
    "n": 1
   },
-  "alchemist|7": {
+  "silas|2": {
+   "n": 1
+  },
+  "monkey_sub|22": {
+   "n": 1
+  },
+  "tack_shooter|21": {
    "n": 1
   },
   "dart_monkey|2": {
    "n": 1
   },
+  "ninja_monkey|2": {
+   "n": 1
+  },
+  "boomerang|1": {
+   "n": 1
+  },
+  "super_monkey|27": {
+   "n": 1
+  },
+  "ice_monkey|22": {
+   "n": 1
+  },
+  "skywarden|3": {
+   "n": 1
+  },
+  "dart_monkey|16": {
+   "n": 1
+  },
+  "wizard_monkey|0": {
+   "n": 1
+  },
+  "tack_shooter|5": {
+   "n": 1
+  },
+  "sniper_monkey|6": {
+   "n": 1
+  },
+  "dart_monkey|12": {
+   "n": 1
+  },
   "quincy|7": {
    "n": 1
   },
+  "wizard_monkey|11": {
+   "n": 1
+  },
+  "ninja_monkey|20": {
+   "n": 1
+  },
+  "wizard_monkey|16": {
+   "n": 1
+  },
+  "beast_handler|7": {
+   "n": 1
+  },
+  "beast_handler|19": {
+   "n": 1
+  },
+  "tack_shooter|9": {
+   "n": 1
+  },
+  "dart_monkey|7": {
+   "n": 1
+  },
+  "ice_monkey|2": {
+   "n": 1
+  },
+  "monkey_buccaneer|25": {
+   "n": 1
+  },
+  "wizard_monkey|5": {
+   "n": 1
+  },
+  "druid|2": {
+   "n": 1
+  },
+  "beast_handler|20": {
+   "n": 1
+  },
+  "mermonkey|3": {
+   "n": 1
+  },
   "quincy|5": {
+   "n": 1
+  },
+  "super_monkey|26": {
    "n": 1
   },
   "dart_monkey|5": {
@@ -3765,431 +5046,318 @@
   "tack_shooter|20": {
    "n": 1
   },
-  "super_monkey|9": {
+  "tack_shooter|3": {
    "n": 1
   },
-  "bomb_shooter|2": {
+  "beast_handler|16": {
    "n": 1
   },
   "tack_shooter|10": {
    "n": 1
   },
-  "dart_monkey|7": {
+  "skywarden|7": {
    "n": 1
   },
-  "heli_pilot|30": {
+  "dart_monkey|20": {
    "n": 1
   },
-  "wizard_monkey|0": {
+  "ice_monkey|5": {
    "n": 1
   },
-  "skywarden|2": {
+  "druid|20": {
    "n": 1
   },
-  "boomerang|8": {
+  "mermonkey|5": {
+   "n": 2
+  },
+  "tack_shooter|11": {
    "n": 1
   },
-  "tack_shooter|7": {
+  "dart_monkey|8": {
    "n": 1
   },
-  "ice_monkey|2": {
+  "beast_handler|14": {
    "n": 1
   },
-  "dart_monkey|12": {
-   "n": 1
-  },
-  "mermonkey|3": {
-   "n": 1
-  },
-  "ninja_monkey|20": {
+  "wizard_monkey|21": {
    "n": 1
   },
   "wizard_monkey|2": {
    "n": 1
   },
-  "mermonkey|2": {
+  "beast_handler|8": {
    "n": 1
   },
-  "tack_shooter|18": {
+  "tack_shooter|2": {
    "n": 1
   },
-  "tack_shooter|21": {
+  "heli_pilot|30": {
+   "n": 1
+  },
+  "ice_monkey|24": {
+   "n": 1
+  },
+  "alchemist|7": {
+   "n": 1
+  },
+  "ice_monkey|3": {
+   "n": 1
+  },
+  "tack_shooter|7": {
+   "n": 1
+  },
+  "tack_shooter|6": {
+   "n": 1
+  },
+  "engineer|2": {
+   "n": 1
+  },
+  "ice_monkey|23": {
+   "n": 1
+  },
+  "mortar|29": {
+   "n": 1
+  },
+  "dart_monkey|21": {
+   "n": 1
+  },
+  "boomerang|8": {
    "n": 1
   }
  },
  "open_dud": {
-  "glue_gunner|0": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
   "beast_handler|8+glue_gunner|19": {
    "n": 1,
    "start": 200,
    "after": 143
-  },
-  "bomb_shooter|12+glue_gunner|19": {
-   "n": 1,
-   "start": 200,
-   "after": 171
-  },
-  "glue_gunner|0+glue_gunner|19": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
-  "glue_gunner|19": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
-  "ice_monkey|3+skywarden|19": {
-   "n": 1,
-   "start": 200,
-   "after": 172
-  },
-  "glue_gunner|0+wizard_monkey|14": {
-   "n": 1,
-   "start": 200,
-   "after": 178
-  },
-  "glue_gunner|12+wizard_monkey|15": {
-   "n": 1,
-   "start": 200,
-   "after": 183
-  },
-  "druid|17+skywarden|1": {
-   "n": 1,
-   "start": 200,
-   "after": 199
-  },
-  "dart_monkey|15+wizard_monkey|4": {
-   "n": 1,
-   "start": 200,
-   "after": 195
-  },
-  "dart_monkey|12+glue_gunner|7": {
-   "n": 1,
-   "start": 200,
-   "after": 180
-  },
-  "sniper_monkey|7+wizard_monkey|4": {
-   "n": 1,
-   "start": 200,
-   "after": 197
-  },
-  "druid|2": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
-  "sniper_monkey|20+wizard_monkey|4": {
-   "n": 1,
-   "start": 200,
-   "after": 199
-  },
-  "boomerang|8+skywarden|21": {
-   "n": 1,
-   "start": 200,
-   "after": 194
-  },
-  "tack_shooter|15+wizard_monkey|18": {
-   "n": 1,
-   "start": 200,
-   "after": 178
-  },
-  "dart_monkey|11+ninja_monkey|8": {
-   "n": 1,
-   "start": 200,
-   "after": 198
-  },
-  "monkey_sub|25": {
-   "n": 1,
-   "start": 200,
-   "after": 177
-  },
-  "bomb_shooter|10+dart_monkey|11": {
-   "n": 1,
-   "start": 200,
-   "after": 189
-  },
-  "none": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
-  "mermonkey|14+skywarden|1": {
-   "n": 1,
-   "start": 200,
-   "after": 198
-  },
-  "glue_gunner|21+skywarden|14": {
-   "n": 1,
-   "start": 200,
-   "after": 182
-  },
-  "quincy|10": {
-   "n": 1,
-   "start": 200,
-   "after": 188
-  },
-  "bomb_shooter|2": {
-   "n": 1,
-   "start": 200,
-   "after": 143
-  },
-  "wizard_monkey|11+wizard_monkey|20": {
-   "n": 1,
-   "start": 200,
-   "after": 195
-  },
-  "boomerang|17+skywarden|16": {
-   "n": 1,
-   "start": 200,
-   "after": 199
   },
   "skywarden|1+tack_shooter|7": {
    "n": 1,
    "start": 200,
    "after": 180
   },
-  "beast_handler|15+dart_monkey|4": {
+  "dart_monkey|20+desperado|13": {
    "n": 1,
    "start": 200,
-   "after": 181
+   "after": 179
   },
-  "boomerang|0+dart_monkey|11": {
+  "none": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "dart_monkey|11+monkey_buccaneer|25": {
    "n": 1,
    "start": 200,
    "after": 196
   },
-  "dart_monkey|10+mermonkey|24": {
+  "dart_monkey|15+wizard_monkey|4": {
    "n": 1,
    "start": 200,
-   "after": 194
+   "after": 195
+  },
+  "glue_gunner|0": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "dart_monkey|11+ninja_monkey|8": {
+   "n": 1,
+   "start": 200,
+   "after": 198
+  },
+  "dart_monkey|9+ice_monkey|7": {
+   "n": 1,
+   "start": 200,
+   "after": 174
+  },
+  "bomb_shooter|2": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "skywarden|0+skywarden|6": {
+   "n": 1,
+   "start": 200,
+   "after": 197
+  },
+  "wizard_monkey|11+wizard_monkey|20": {
+   "n": 1,
+   "start": 200,
+   "after": 195
+  },
+  "sniper_monkey|20+wizard_monkey|4": {
+   "n": 1,
+   "start": 200,
+   "after": 199
   },
   "desperado|21+mermonkey|24": {
    "n": 1,
    "start": 200,
    "after": 190
   },
-  "dart_monkey|11+monkey_buccaneer|25": {
+  "mermonkey|14+skywarden|1": {
+   "n": 1,
+   "start": 200,
+   "after": 198
+  },
+  "glue_gunner|0+glue_gunner|19": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "druid|2": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "glue_gunner|12+wizard_monkey|15": {
+   "n": 1,
+   "start": 200,
+   "after": 183
+  },
+  "glue_gunner|0+wizard_monkey|14": {
+   "n": 1,
+   "start": 200,
+   "after": 178
+  },
+  "druid|17+skywarden|1": {
+   "n": 1,
+   "start": 200,
+   "after": 199
+  },
+  "beast_handler|15+dart_monkey|4": {
+   "n": 1,
+   "start": 200,
+   "after": 181
+  },
+  "dart_monkey|14+dart_monkey|20+skywarden|15": {
+   "n": 1,
+   "start": 200,
+   "after": 199
+  },
+  "boomerang|0+dart_monkey|11": {
    "n": 1,
    "start": 200,
    "after": 196
+  },
+  "mortar|28": {
+   "n": 1,
+   "start": 200,
+   "after": 178
+  },
+  "skywarden|12+tack_shooter|13": {
+   "n": 1,
+   "start": 200,
+   "after": 198
+  },
+  "monkey_buccaneer|24+skywarden|15": {
+   "n": 1,
+   "start": 200,
+   "after": 199
+  },
+  "quincy|10": {
+   "n": 1,
+   "start": 200,
+   "after": 188
+  },
+  "dart_monkey|10+glue_gunner|7": {
+   "n": 1,
+   "start": 200,
+   "after": 165
+  },
+  "dart_monkey|12+glue_gunner|7": {
+   "n": 1,
+   "start": 200,
+   "after": 180
+  },
+  "ice_monkey|3+skywarden|19": {
+   "n": 1,
+   "start": 200,
+   "after": 172
+  },
+  "monkey_sub|25": {
+   "n": 1,
+   "start": 200,
+   "after": 177
+  },
+  "beast_handler|13+skywarden|12": {
+   "n": 1,
+   "start": 200,
+   "after": 197
+  },
+  "glue_gunner|11+wizard_monkey|8": {
+   "n": 1,
+   "start": 200,
+   "after": 178
+  },
+  "boomerang|17+skywarden|16": {
+   "n": 1,
+   "start": 200,
+   "after": 199
+  },
+  "sniper_monkey|7+wizard_monkey|4": {
+   "n": 1,
+   "start": 200,
+   "after": 197
+  },
+  "boomerang|8+skywarden|21": {
+   "n": 1,
+   "start": 200,
+   "after": 194
+  },
+  "bomb_shooter|10+dart_monkey|11": {
+   "n": 1,
+   "start": 200,
+   "after": 189
+  },
+  "bomb_shooter|12+glue_gunner|19": {
+   "n": 1,
+   "start": 200,
+   "after": 171
+  },
+  "mermonkey|14+mermonkey|5": {
+   "n": 1,
+   "start": 200,
+   "after": 172
+  },
+  "mermonkey|9+skywarden|12": {
+   "n": 1,
+   "start": 200,
+   "after": 198
+  },
+  "tack_shooter|15+wizard_monkey|18": {
+   "n": 1,
+   "start": 200,
+   "after": 178
+  },
+  "dart_monkey|10+mermonkey|24": {
+   "n": 1,
+   "start": 200,
+   "after": 194
+  },
+  "dart_monkey|6+skywarden|12": {
+   "n": 1,
+   "start": 200,
+   "after": 197
+  },
+  "glue_gunner|21+skywarden|14": {
+   "n": 1,
+   "start": 200,
+   "after": 182
+  },
+  "glue_gunner|19": {
+   "n": 1,
+   "start": 200,
+   "after": 143
+  },
+  "desperado|19+skywarden|18": {
+   "n": 1,
+   "start": 200,
+   "after": 0
   }
  },
  "score_log": [
-  {
-   "rounds": 25,
-   "perfect": 14,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -13.6,
-   "text": "loss  25 rounds (14 perfect)  lives -200 +0  total -13.6"
-  },
-  {
-   "rounds": 4,
-   "perfect": 0,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -36.0,
-   "text": "loss  4 rounds (0 perfect)  lives -200 +0  total -36"
-  },
-  {
-   "rounds": 24,
-   "perfect": 15,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.5,
-   "text": "loss  24 rounds (15 perfect)  lives -200 +0  total -14.5"
-  },
-  {
-   "rounds": 22,
-   "perfect": 13,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -16.7,
-   "text": "loss  22 rounds (13 perfect)  lives -200 +0  total -16.7"
-  },
-  {
-   "rounds": 24,
-   "perfect": 15,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.5,
-   "text": "loss  24 rounds (15 perfect)  lives -200 +0  total -14.5"
-  },
-  {
-   "rounds": 22,
-   "perfect": 15,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -16.5,
-   "text": "loss  22 rounds (15 perfect)  lives -200 +0  total -16.5"
-  },
-  {
-   "rounds": 24,
-   "perfect": 18,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.2,
-   "text": "loss  24 rounds (18 perfect)  lives -200 +0  total -14.2"
-  },
-  {
-   "rounds": 24,
-   "perfect": 19,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.1,
-   "text": "loss  24 rounds (19 perfect)  lives -200 +0  total -14.1"
-  },
-  {
-   "rounds": 24,
-   "perfect": 19,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.1,
-   "text": "loss  24 rounds (19 perfect)  lives -200 +0  total -14.1"
-  },
-  {
-   "rounds": 4,
-   "perfect": 0,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -36.0,
-   "text": "loss  4 rounds (0 perfect)  lives -200 +0  total -36"
-  },
-  {
-   "rounds": 24,
-   "perfect": 19,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.1,
-   "text": "loss  24 rounds (19 perfect)  lives -200 +0  total -14.1"
-  },
-  {
-   "rounds": 34,
-   "perfect": 31,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -2.9,
-   "text": "loss  34 rounds (31 perfect)  lives -200 +0  total -2.9"
-  },
-  {
-   "rounds": 24,
-   "perfect": 15,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.5,
-   "text": "loss  24 rounds (15 perfect)  lives -200 +0  total -14.5"
-  },
-  {
-   "rounds": 34,
-   "perfect": 27,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -3.3,
-   "text": "loss  34 rounds (27 perfect)  lives -200 +0  total -3.3"
-  },
-  {
-   "rounds": 24,
-   "perfect": 19,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.1,
-   "text": "loss  24 rounds (19 perfect)  lives -200 +0  total -14.1"
-  },
-  {
-   "rounds": 24,
-   "perfect": 11,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -14.9,
-   "text": "loss  24 rounds (11 perfect)  lives -200 +0  total -14.9"
-  },
-  {
-   "rounds": 34,
-   "perfect": 27,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -3.3,
-   "text": "loss  34 rounds (27 perfect)  lives -200 +0  total -3.3"
-  },
-  {
-   "rounds": 24,
-   "perfect": 21,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -13.9,
-   "text": "loss  24 rounds (21 perfect)  lives -200 +0  total -13.9"
-  },
-  {
-   "rounds": 31,
-   "perfect": 20,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -7.0,
-   "text": "loss  31 rounds (20 perfect)  lives -200 +0  total -7"
-  },
-  {
-   "rounds": 30,
-   "perfect": 13,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -8.7,
-   "text": "loss  30 rounds (13 perfect)  lives -200 +0  total -8.7"
-  },
-  {
-   "rounds": 31,
-   "perfect": 22,
-   "lives_lost": 200,
-   "lives_gained": 0,
-   "won": false,
-   "lost": true,
-   "total": -6.8,
-   "text": "loss  31 rounds (22 perfect)  lives -200 +0  total -6.8"
-  },
   {
    "rounds": 34,
    "perfect": 28,
@@ -4379,6 +5547,216 @@
    "lost": true,
    "total": -14.4,
    "text": "loss  24 rounds (16 perfect)  lives -200 +0  total -14.4"
+  },
+  {
+   "rounds": 21,
+   "perfect": 9,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -18.1,
+   "text": "loss  21 rounds (9 perfect)  lives -200 +0  total -18.1"
+  },
+  {
+   "rounds": 24,
+   "perfect": 20,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -14.0,
+   "text": "loss  24 rounds (20 perfect)  lives -200 +0  total -14"
+  },
+  {
+   "rounds": 24,
+   "perfect": 17,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -14.3,
+   "text": "loss  24 rounds (17 perfect)  lives -200 +0  total -14.3"
+  },
+  {
+   "rounds": 22,
+   "perfect": 10,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -17.0,
+   "text": "loss  22 rounds (10 perfect)  lives -200 +0  total -17"
+  },
+  {
+   "rounds": 34,
+   "perfect": 18,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -4.2,
+   "text": "loss  34 rounds (18 perfect)  lives -200 +0  total -4.2"
+  },
+  {
+   "rounds": 27,
+   "perfect": 15,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -11.5,
+   "text": "loss  27 rounds (15 perfect)  lives -200 +0  total -11.5"
+  },
+  {
+   "rounds": 24,
+   "perfect": 23,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -13.7,
+   "text": "loss  24 rounds (23 perfect)  lives -200 +0  total -13.7"
+  },
+  {
+   "rounds": 43,
+   "perfect": 39,
+   "lives_lost": 528,
+   "lives_gained": 328,
+   "won": false,
+   "lost": true,
+   "total": 6.9,
+   "text": "loss  43 rounds (39 perfect)  lives -528 +328  total 6.9"
+  },
+  {
+   "rounds": 87,
+   "perfect": 82,
+   "lives_lost": 500,
+   "lives_gained": 300,
+   "won": false,
+   "lost": true,
+   "total": 55.2,
+   "text": "loss  87 rounds (82 perfect)  lives -500 +300  total 55.2"
+  },
+  {
+   "rounds": 34,
+   "perfect": 29,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -3.1,
+   "text": "loss  34 rounds (29 perfect)  lives -200 +0  total -3.1"
+  },
+  {
+   "rounds": 31,
+   "perfect": 20,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -7.0,
+   "text": "loss  31 rounds (20 perfect)  lives -200 +0  total -7"
+  },
+  {
+   "rounds": 25,
+   "perfect": 11,
+   "lives_lost": 211,
+   "lives_gained": 11,
+   "won": false,
+   "lost": true,
+   "total": -13.9,
+   "text": "loss  25 rounds (11 perfect)  lives -211 +11  total -13.9"
+  },
+  {
+   "rounds": 22,
+   "perfect": 11,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -16.9,
+   "text": "loss  22 rounds (11 perfect)  lives -200 +0  total -16.9"
+  },
+  {
+   "rounds": 4,
+   "perfect": 0,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -36.0,
+   "text": "loss  4 rounds (0 perfect)  lives -200 +0  total -36"
+  },
+  {
+   "rounds": 34,
+   "perfect": 25,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -3.5,
+   "text": "loss  34 rounds (25 perfect)  lives -200 +0  total -3.5"
+  },
+  {
+   "rounds": 25,
+   "perfect": 18,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -13.2,
+   "text": "loss  25 rounds (18 perfect)  lives -200 +0  total -13.2"
+  },
+  {
+   "rounds": 19,
+   "perfect": 9,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -20.1,
+   "text": "loss  19 rounds (9 perfect)  lives -200 +0  total -20.1"
+  },
+  {
+   "rounds": 13,
+   "perfect": 2,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -26.8,
+   "text": "loss  13 rounds (2 perfect)  lives -200 +0  total -26.8"
+  },
+  {
+   "rounds": 89,
+   "perfect": 85,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": 57.5,
+   "text": "loss  89 rounds (85 perfect)  lives -200 +0  total 57.5"
+  },
+  {
+   "rounds": 22,
+   "perfect": 19,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -16.1,
+   "text": "loss  22 rounds (19 perfect)  lives -200 +0  total -16.1"
+  },
+  {
+   "rounds": 9,
+   "perfect": 0,
+   "lives_lost": 200,
+   "lives_gained": 0,
+   "won": false,
+   "lost": true,
+   "total": -31.0,
+   "text": "loss  9 rounds (0 perfect)  lives -200 +0  total -31"
   }
  ]
 }
