@@ -1,5 +1,8 @@
 {
   "run_name": "skull_tweak__test",
+  "distributed": {
+    "base_url": "http://100.116.78.100:8765"
+  },
   "game": {
     "max_round": 95,
     "start_lives": 200,

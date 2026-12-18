@@ -86,6 +86,10 @@ class BaseEnv:
         self.ledger = Ledger()
         self.score_text = ""
         self.target_mismatches = []
+        from .dist.trace import note
+        hero = self._hero_cfg() or {}
+        note("hero_reset", hero=hero.get("name") or "", as_tower=bool(hero.get("as_tower")),
+             tries=0, placed=False)
         self._hero_step()
         self.model.update_trial(self.rounds_done)
         return self.features()
@@ -336,6 +340,9 @@ class BaseEnv:
         lost_n = max(0, before - after)
         gained_n = max(0, after - before)
         points = self.ledger.add(n_rounds, lost_n, gained_n, won=won, lost=lost)
+        from .dist.trace import note
+        note("reward", rounds=int(n_rounds), lives_lost=int(lost_n), lives_gained=int(gained_n),
+             won=bool(won), lost=bool(lost), points=float(points))
         self._judge_startup(after)
         return points
 

@@ -9,10 +9,11 @@ window is open. Training runs on a background thread so the panel keeps drawing;
 network still gets the CPU. The window only reads a small status file. The saving-up note is in this window too;
 training does not open a second one.
 
-Five tabs:
+Six tabs:
   Main         what this map's brain is doing, and the knobs (map, mode, default brain, exploration)
   Map          a still of the map (land, water, obstacles) and a button to sweep it again
   Algorithm    a web of the network: darker circles and wires are the nodes firing on this decision
+  Server       the shared-brain link, this PC's device id, and the remote controls
   Terminal     the trainer's own log, with errors and warnings marked
   Discord bot  starts discord_bot.py and shows the prints from that process
 
@@ -229,7 +230,7 @@ def connection_state(worker_alive, presence_age, live_age, paused):
 
 
 # The layout was drawn for this window. Fonts and wrapping grow and shrink with the real window.
-DESIGN_W, DESIGN_H = 1040, 760
+DESIGN_W, DESIGN_H = 1280, 900
 
 
 def _parse_font(spec):
@@ -359,16 +360,19 @@ class Panel(tk.Tk):
         self.main = tk.Frame(self.nb, bg=BG)
         self.maptab = tk.Frame(self.nb, bg=BG)
         self.algo = tk.Frame(self.nb, bg=BG)
+        self.server = tk.Frame(self.nb, bg=BG)
         self.term = tk.Frame(self.nb, bg=BG)
         self.discord = tk.Frame(self.nb, bg=BG)
         self.nb.add(self.main, text="  Main  ")
         self.nb.add(self.maptab, text="  Map  ")
         self.nb.add(self.algo, text="  Algorithm  ")
+        self.nb.add(self.server, text="  Server  ")
         self.nb.add(self.term, text="  Terminal  ")
         self.nb.add(self.discord, text="  Discord bot  ")
         self._build_main()
         self._build_map()
         self._build_algo()
+        self._build_server()
         self._build_term()
         self._build_discord()
         self._bind_dark_dropdowns()
@@ -404,10 +408,10 @@ class Panel(tk.Tk):
 
         body = tk.Frame(self.main, bg=BG)
         body.pack(fill="both", expand=True, padx=12, pady=4)
+        menu = tk.Frame(body, bg=BG)
+        menu.pack(side="left", fill="y", padx=(0, 16))
         left = tk.Frame(body, bg=BG)
         left.pack(side="left", fill="both", expand=True)
-        right = tk.Frame(body, bg=BG)
-        right.pack(side="right", fill="y", padx=(12, 0))
 
         self._note_path = os.path.join(ROOT, "saving_for.txt")
         self._note_seen = None
@@ -418,30 +422,30 @@ class Panel(tk.Tk):
                                   justify="left", font=("Consolas", 14, "bold"))
         self.note_head.pack(fill="x", pady=(2, 0))
         self.note_body = tk.Label(note, text="", bg=PANEL, fg=TEXT, anchor="w", justify="left",
-                                  font=("Consolas", 10), wraplength=680)
+                                  font=("Consolas", 12), wraplength=820)
         self.note_body.pack(fill="x")
 
-        self.did = self._block(left, "What it just did")
-        self.want = self._block(left, "What the network wants", height=7)
+        self.did = self._block(left, "What it just did", height=5, expand=True)
+        self.want = self._block(left, "What the network wants", height=8)
         self.score_box = self._block(left, "Last game score", height=6)
-        self.recent = self._block(left, "Recent rounds (oldest to newest)", height=2)
-        self.board = self._block(left, "Towers on the board", height=3)
-        self.actions_box = self._block(left, "Actions", height=5)
+        self.recent = self._block(left, "Recent rounds (oldest to newest)", height=3)
+        self.board = self._block(left, "Towers on the board", height=4)
+        self.actions_box = self._block(left, "Actions", height=8, expand=True)
 
-        self._controls(right)
+        self._controls(menu)
         note = ("Each map keeps its own network. The default algorithm is another map's network, copied once "
                 "as a starting point. A round survived is +1, or +1.1 when no lives were lost that round. "
                 "Winning is +50. Losing is -20. Each life lost is -0.1 and each life gained is +0.1. "
                 "A tower that ends on 0 pops is banned from that slot. Glue Gunner, Monkey Village, and "
                 "Banana Farm are exempt. A startup whose first round moves the life total is not reused.")
-        tk.Label(self.main, text=note, bg=BG, fg=MUTED, font=("Segoe UI", 8), wraplength=980,
+        tk.Label(self.main, text=note, bg=BG, fg=MUTED, font=("Segoe UI", 9), wraplength=1220,
                  justify="left").pack(fill="x", padx=14, pady=(0, 8))
 
-    def _block(self, parent, title, height=3):
-        tk.Label(parent, text=title, bg=BG, fg=MUTED, font=("Segoe UI", 8)).pack(anchor="w", pady=(6, 0))
-        box = tk.Text(parent, height=height, bg=PANEL, fg=TEXT, font=("Consolas", 10),
-                      relief="flat", wrap="word", padx=8, pady=6, highlightthickness=0)
-        box.pack(fill="x")
+    def _block(self, parent, title, height=3, expand=False):
+        tk.Label(parent, text=title, bg=BG, fg=MUTED, font=("Segoe UI", 10)).pack(anchor="w", pady=(8, 0))
+        box = tk.Text(parent, height=height, bg=PANEL, fg=TEXT, font=("Consolas", 12),
+                      relief="flat", wrap="word", padx=10, pady=8, highlightthickness=0)
+        box.pack(fill="both" if expand else "x", expand=expand)
         box.configure(state="disabled")
         return box
 
@@ -485,23 +489,23 @@ class Panel(tk.Tk):
         self.actions_box.configure(state="disabled")
 
     def _controls(self, parent):
-        card = tk.Frame(parent, bg=PANEL, padx=12, pady=10)
+        card = tk.Frame(parent, bg=PANEL, padx=16, pady=14)
         card.pack(fill="y")
-        tk.Label(card, text="Default algorithm", bg=PANEL, fg=TEXT, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(card, text="Default algorithm", bg=PANEL, fg=TEXT, font=("Segoe UI", 12, "bold")).pack(anchor="w")
         tk.Label(card, text="Foundation for a map that does not have its own brain yet.",
-                 bg=PANEL, fg=MUTED, font=("Segoe UI", 8), wraplength=280, justify="left").pack(anchor="w")
-        self.default_box = ttk.Combobox(card, state="readonly", width=34)
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=420, justify="left").pack(anchor="w")
+        self.default_box = ttk.Combobox(card, state="readonly", width=42)
         self.default_box.pack(anchor="w", pady=(4, 2))
-        self.default_meta = tk.Label(card, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 8))
+        self.default_meta = tk.Label(card, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 10))
         self.default_meta.pack(anchor="w")
         self._button(card, "Set as default", self._set_default).pack(anchor="w", pady=(4, 8))
 
-        tk.Label(card, text="This map", bg=PANEL, fg=TEXT, font=("Segoe UI", 10, "bold")).pack(anchor="w")
-        self.map_box = ttk.Combobox(card, state="readonly", width=34)
+        tk.Label(card, text="This map", bg=PANEL, fg=TEXT, font=("Segoe UI", 12, "bold")).pack(anchor="w")
+        self.map_box = ttk.Combobox(card, state="readonly", width=42)
         self.map_box.pack(anchor="w", pady=(4, 2))
         self._button(card, "Replace this map with the default", self._reseed).pack(anchor="w", pady=(2, 10))
 
-        tk.Label(card, text="Exploration", bg=PANEL, fg=TEXT, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(card, text="Exploration", bg=PANEL, fg=TEXT, font=("Segoe UI", 12, "bold")).pack(anchor="w")
         row = tk.Frame(card, bg=PANEL)
         row.pack(anchor="w", pady=2)
         self.hold = self._spin(row, "Hold", 0, 5000, 120)
@@ -511,13 +515,13 @@ class Panel(tk.Tk):
         self.start = self._spin(row2, "Start %", 1, 100, 90)
         self.floor = self._spin(row2, "Floor %", 1, 90, 22)
         tk.Label(card, text="Hold that many games at the start rate, then ease down to the floor.",
-                 bg=PANEL, fg=MUTED, font=("Segoe UI", 8), wraplength=280, justify="left").pack(anchor="w")
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=420, justify="left").pack(anchor="w")
         self._button(card, "Apply exploration", self._apply_explore).pack(anchor="w", pady=(4, 2))
         self._button(card, "Restart exploration on this map", self._restart_explore).pack(anchor="w", pady=(0, 10))
 
-        tk.Label(card, text="Hero", bg=PANEL, fg=TEXT, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        tk.Label(card, text="Hero", bg=PANEL, fg=TEXT, font=("Segoe UI", 12, "bold")).pack(anchor="w")
         from btd6ai.heroes import HEROES
-        self.hero_box = ttk.Combobox(card, state="readonly", width=34, values=[h["label"] for h in HEROES])
+        self.hero_box = ttk.Combobox(card, state="readonly", width=42, values=[h["label"] for h in HEROES])
         self.hero_box.set("Silas")
         self.hero_box.pack(anchor="w", pady=(4, 2))
         self.hero_on = tk.BooleanVar(value=True)
@@ -525,9 +529,9 @@ class Panel(tk.Tk):
                        selectcolor="#2c3548", activebackground=PANEL, activeforeground=TEXT,
                        font=("Segoe UI", 9)).pack(anchor="w")
         tk.Label(card, text="One buy, like any other tower. The bot learns that hero's pops and can place only one. Equip the same hero in the game. Applies the next time training starts.",
-                 bg=PANEL, fg=MUTED, font=("Segoe UI", 8), wraplength=280, justify="left").pack(anchor="w")
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=420, justify="left").pack(anchor="w")
         self._button(card, "Apply hero", self._apply_hero).pack(anchor="w", pady=(4, 2))
-        self.hero_note = tk.Label(card, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 8), wraplength=280, justify="left")
+        self.hero_note = tk.Label(card, text="", bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=420, justify="left")
         self.hero_note.pack(anchor="w", pady=(0, 10))
 
         buttons = tk.Frame(card, bg=PANEL)
@@ -538,8 +542,225 @@ class Panel(tk.Tk):
         self.stop_btn.pack(side="left", padx=(0, 6))
         self.pause_btn = self._button(buttons, "Pause", self._toggle_pause)
         self.pause_btn.pack(side="left")
-        tk.Label(card, text="Start runs the trainer in this window. Stop saves the brain after the current action.",
-                 bg=PANEL, fg=MUTED, font=("Segoe UI", 8), wraplength=280, justify="left").pack(anchor="w", pady=(8, 0))
+        tk.Label(card, text="Start runs the trainer in this window. Stop saves the brain after the current action. The server link is on the Server tab.",
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=420, justify="left").pack(anchor="w", pady=(8, 0))
+
+    def _build_server(self):
+        """Connection details and the five remote controls. The trainer token is never shown."""
+        head = tk.Frame(self.server, bg=BG)
+        head.pack(fill="x", padx=12, pady=(12, 4))
+        tk.Label(head, text="Server", bg=BG, fg=TEXT, font=("Segoe UI", 16, "bold")).pack(side="left")
+        self._button(head, "Check link", self._check_server).pack(side="right")
+        self.server_check = tk.Label(self.server, text="", bg=BG, fg=MUTED, font=("Segoe UI", 10),
+                                      anchor="w", justify="left", wraplength=1200)
+        self.server_check.pack(fill="x", padx=14)
+        body = tk.Frame(self.server, bg=BG)
+        body.pack(fill="both", expand=True, padx=12, pady=8)
+        self.server_box = tk.Text(body, bg=PANEL, fg=TEXT, font=("Consolas", 12),
+                                  relief="flat", wrap="word", padx=12, pady=10, highlightthickness=0)
+        self.server_box.pack(side="left", fill="both", expand=True)
+        self.server_box.insert("1.0", self._server_preface({}))
+        self.server_box.configure(state="disabled")
+        card = tk.Frame(body, bg=PANEL, padx=16, pady=14)
+        card.pack(side="right", fill="y", padx=(16, 0))
+        self.dist_on = tk.BooleanVar(value=self._launch_distributed())
+        tk.Checkbutton(card, text="Distributed — server owns the brain", variable=self.dist_on,
+                       command=self._save_launch_mode, bg=PANEL, fg=TEXT, selectcolor="#2c3548",
+                       activebackground=PANEL, activeforeground=TEXT, font=("Segoe UI", 11)).pack(anchor="w")
+        tk.Label(card, text="Applies the next time Start is pressed on Main. Standalone keeps training on this PC.",
+                 bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=360, justify="left").pack(anchor="w", pady=(2, 10))
+        row = tk.Frame(card, bg=PANEL)
+        row.pack(anchor="w", pady=4)
+        self.remote_run = self._button(row, "Stop", self._dist_stop_resume)
+        self.remote_run.pack(side="left", padx=(0, 6))
+        skip_btn = self._button(row, "Skip round", lambda: self._dist_cmd("skip_round"))
+        skip_btn.pack(side="left", padx=(0, 6))
+        kill_btn = self._button(row, "Kill", lambda: self._dist_cmd("kill"))
+        kill_btn.pack(side="left")
+        row2 = tk.Frame(card, bg=PANEL)
+        row2.pack(anchor="w", pady=4)
+        self._button(row2, "Sync", lambda: self._dist_cmd("sync")).pack(side="left", padx=(0, 6))
+        self._button(row2, "Clear kill (this PC)", self._dist_clear_kill).pack(side="left")
+        exp = tk.Frame(card, bg=PANEL)
+        exp.pack(anchor="w", pady=(12, 0))
+        tk.Label(exp, text="Explore %", bg=PANEL, fg=MUTED, font=("Segoe UI", 11)).pack(side="left")
+        self.explore_pct = tk.Entry(exp, width=6, bg=BG, fg=TEXT, insertbackground=TEXT, relief="flat",
+                                    font=("Segoe UI", 12))
+        self.explore_pct.pack(side="left", padx=6)
+        explore_btn = self._button(exp, "Set", self._dist_explore)
+        explore_btn.pack(side="left")
+        self._feed_buttons = [self.remote_run, skip_btn, kill_btn, explore_btn]
+        for btn in self._feed_buttons:
+            btn.configure(state="disabled")
+        self.server_limit = tk.Label(
+            card, text="A remote kill cannot reach this PC while it is offline.",
+            bg=PANEL, fg=MUTED, font=("Segoe UI", 10), wraplength=360, justify="left")
+        self.server_limit.pack(anchor="w", pady=(16, 0))
+
+    def _server_url(self):
+        try:
+            with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as fh:
+                cfg = json.load(fh)
+            url = str((cfg.get("distributed") or {}).get("base_url") or "").strip()
+        except (OSError, ValueError):
+            url = ""
+        return url or "http://127.0.0.1:8765"
+
+    def _server_identity(self):
+        path = os.path.join(self.runs, "_distributed", "identity.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            return {"device_id": "—", "display_name": "—"}
+        if not isinstance(data, dict):
+            return {"device_id": "—", "display_name": "—"}
+        return {
+            "device_id": str(data.get("device_id") or "—"),
+            "display_name": str(data.get("display_name") or "—"),
+        }
+
+    def _server_preface(self, data):
+        who = self._server_identity()
+        lines = [
+            "Address   %s" % self._server_url(),
+            "Name      %s" % (data.get("trainer_name") or who["display_name"]),
+            "Device    %s" % (data.get("device_id") or who["device_id"]),
+            "The trainer key stays in runs/_distributed/identity.json and is not shown here.",
+            "",
+        ]
+        return "\n".join(lines)
+
+    def _check_server(self):
+        """Ask the server health route. No token is sent."""
+        url = self._server_url().rstrip("/") + "/api/v1/health"
+        self.server_check.configure(text="Checking %s …" % url, fg=MUTED)
+
+        def work():
+            import urllib.error
+            import urllib.request
+            try:
+                req = urllib.request.Request(url, method="GET")
+                with urllib.request.urlopen(req, timeout=5) as resp:
+                    body = resp.read(300).decode("utf-8", "replace").strip()
+                    text = "Health replied HTTP %s. %s" % (resp.status, body)
+                    color = GOOD
+            except Exception as exc:
+                text = "No reply from %s (%s)." % (url, exc)
+                color = BAD
+            self.after(0, lambda: self.server_check.configure(text=text, fg=color))
+
+        threading.Thread(target=work, daemon=True).start()
+
+    def _launch_distributed(self):
+        path = os.path.join(self.runs, "_ui", "launch_mode.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            return bool(data.get("distributed"))
+        except (OSError, ValueError):
+            return False
+
+    def _save_launch_mode(self):
+        folder = os.path.join(self.runs, "_ui")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, "launch_mode.json")
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump({"distributed": bool(self.dist_on.get())}, fh)
+        os.replace(tmp, path)
+
+    def _dist_queue(self, payload):
+        folder = os.path.join(self.runs, "_ui", "dist_inbox")
+        os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, "%d.json" % time.time_ns())
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh)
+        os.replace(tmp, path)
+
+    def _dist_cmd(self, action, params=None):
+        import uuid
+        self._dist_queue({
+            "source": "local",
+            "command": {"id": uuid.uuid4().hex, "action": action, "params": params or {}},
+        })
+
+    def _dist_stop_resume(self):
+        action = "resume" if self.remote_run.cget("text") == "Resume" else "stop"
+        self._dist_cmd(action)
+
+    def _dist_clear_kill(self):
+        import uuid
+        self._dist_queue({"op": "clear_kill", "source": "local", "id": uuid.uuid4().hex})
+
+    def _dist_explore(self):
+        text = self.explore_pct.get().strip()
+        try:
+            value = float(text)
+        except ValueError:
+            self.server_limit.configure(text="Exploration must be a number from 0 to 100.", fg=WARN)
+            return
+        if value < 0 or value > 100:
+            self.server_limit.configure(text="Exploration must be from 0 to 100.", fg=WARN)
+            return
+        self._dist_cmd("exploration", {"percent": value})
+
+    def _read_dist(self):
+        path = os.path.join(self.runs, "_ui", "dist_status.json")
+        try:
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+        except (OSError, ValueError):
+            return
+        if not isinstance(data, dict) or not hasattr(self, "server_box"):
+            return
+        paused = bool(data.get("paused") or data.get("kill_latched"))
+        self.remote_run.configure(text="Resume" if paused else "Stop")
+        connected = bool(data.get("controls_enabled"))
+        for btn in getattr(self, "_feed_buttons", []):
+            btn.configure(state="normal" if connected else "disabled")
+        lines = [
+            self._server_preface(data).rstrip("\n"),
+            "link %s" % (data.get("connection_label") or data.get("connection") or "down"),
+            "%s  %s  hero %s" % (data.get("map_id") or "—", data.get("mode") or "—", data.get("hero") or "—"),
+            "round %s   lives %s   $%s" % (data.get("round"), data.get("lives"), data.get("money")),
+            "task %s" % (data.get("task") or "—"),
+            "game time %ss" % (data.get("game_time_s") or 0),
+            "explore %s%%" % ("—" if data.get("exploration_percent") is None else data.get("exploration_percent")),
+            "model %s v%s" % (data.get("active_model_id") or "—", data.get("active_model_version") if data.get("active_model_version") is not None else "—"),
+            "pending %s v%s" % (data.get("pending_model_id") or "—", data.get("pending_model_version") if data.get("pending_model_version") is not None else "—"),
+            "last sync %s" % (data.get("last_sync") or "never"),
+            "last heartbeat %s" % (data.get("last_heartbeat") or "none"),
+            "uploads waiting %s" % (data.get("outstanding_uploads") or 0),
+            "games stored %s" % (data.get("stored_games") or 0),
+            "held historical imports %s" % (data.get("held_imports") or 0),
+        ]
+        if data.get("archive_note"):
+            lines.append(str(data["archive_note"]))
+        review = data.get("review") or {}
+        if review:
+            lines.append("review %s  training %s" % (
+                review.get("review_state") or review.get("result") or "",
+                review.get("training") or ""))
+        last = data.get("last_command") or {}
+        if last:
+            lines.append("%s %s — %s" % (last.get("action") or "", last.get("result") or "", last.get("reason") or ""))
+        if data.get("last_error"):
+            lines.append(str(data["last_error"]))
+        for problem in data.get("legacy_problems") or []:
+            lines.append(str(problem))
+        if data.get("block_reason"):
+            lines.append(str(data["block_reason"]))
+        lines.append(data.get("limitation") or "")
+        if not connected:
+            lines.append("Remote controls wait for a current heartbeat.")
+        text = "\n".join(lines)
+        if text == getattr(self, "_dist_shown", None):
+            return
+        self._dist_shown = text
+        self._set_text(self.server_box, text)
+        self.server_limit.configure(text=data.get("limitation") or "", fg=MUTED if connected else WARN)
 
     def _map_controls(self, parent):
         from btd6ai import mapswitch
@@ -571,9 +792,9 @@ class Panel(tk.Tk):
         self.switch_note.pack(fill="x", padx=14, pady=(2, 0))
 
     def _spin(self, parent, label, lo, hi, value):
-        tk.Label(parent, text=label, bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).pack(side="left", padx=(0, 2))
-        box = tk.Spinbox(parent, from_=lo, to=hi, width=6, bg=BG, fg=TEXT, buttonbackground=PANEL,
-                         relief="flat", justify="right", font=("Segoe UI", 9))
+        tk.Label(parent, text=label, bg=PANEL, fg=MUTED, font=("Segoe UI", 10)).pack(side="left", padx=(0, 2))
+        box = tk.Spinbox(parent, from_=lo, to=hi, width=7, bg=BG, fg=TEXT, buttonbackground=PANEL,
+                         relief="flat", justify="right", font=("Segoe UI", 11))
         box.delete(0, "end")
         box.insert(0, str(value))
         box.pack(side="left", padx=(0, 8))
@@ -582,7 +803,7 @@ class Panel(tk.Tk):
     def _button(self, parent, text, command):
         return tk.Button(parent, text=text, command=command, bg="#2a3344", fg=TEXT,
                          activebackground="#3a465c", activeforeground=TEXT, relief="flat",
-                         font=("Segoe UI", 9), padx=8, pady=3, cursor="hand2")
+                         font=("Segoe UI", 11), padx=12, pady=6, cursor="hand2")
 
     def _build_map(self):
         from btd6ai.slotscan import default_spacing
@@ -704,7 +925,7 @@ class Panel(tk.Tk):
         from btd6ai import winutil
         area = winutil.panel_area()
         if not area:
-            self.minsize(860, 560)
+            self.minsize(1100, 760)
             self.geometry("%dx%d" % (DESIGN_W, DESIGN_H))
             return
         left, top = area["left"], area["top"]
@@ -816,6 +1037,7 @@ class Panel(tk.Tk):
             self._read_switch()
             self._read_remote()
             self._read_live()
+            self._read_dist()
             self._read_note()
             self._show_actions()
             self._read_log()

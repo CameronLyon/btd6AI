@@ -59,6 +59,33 @@ class Notes:
 MAX_ERRORS_IN_A_ROW = 6
 
 
+def _distributed_requested(args, cfg):
+    """Standalone is the default. --distributed, the panel's launch file, or config can turn the server brain on."""
+    if getattr(args, "standalone", False):
+        return False
+    if getattr(args, "distributed", False):
+        return True
+    path = os.path.join(getattr(args, "runs", "runs"), "_ui", "launch_mode.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        if isinstance(data, dict) and "distributed" in data:
+            return bool(data["distributed"])
+    except (OSError, ValueError):
+        pass
+    return bool((cfg.get("distributed") or {}).get("enabled"))
+
+
+def _write_launch_mode(runs, distributed):
+    folder = os.path.join(runs, "_ui")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "launch_mode.json")
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"distributed": bool(distributed)}, fh)
+    os.replace(tmp, path)
+
+
 def build_env(args, cfg, knowledge, rng, stop):
     if args.sim:
         from btd6ai.sim_env import SimEnv
@@ -118,7 +145,7 @@ def pop_lessons(env, agent, cfg, ended=True):
     return 0.0, report
 
 
-def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
+def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False, session=None):
     savingnote.NOTE.say("New game starting.", "   (nothing to save for yet)")
     if getattr(agent, "visits", None) is not None:
         env.visits = agent.visits
@@ -149,6 +176,15 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
                 poll()
             if stop.is_set():
                 raise UserStop()
+        if session is not None:
+            session.poll(env, agent)
+            if session.automation_held():
+                if feed is not None:
+                    feed.note_status(env, agent, "killed" if session.killed else "paused")
+                time.sleep(0.25)
+                continue
+            if session.take_skip():
+                force_start = True
         if feed is not None and feed.paused():
             feed.note_status(env, agent, "paused")
             time.sleep(0.25)
@@ -201,6 +237,8 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
                 "failsafe: action %s %s - given up; dropping what is on the cursor and starting the round",
                 a, "skipped from the Discord panel" if skipped else "ran past %.0f s" % wd.limit_s)
             failsafe.recover(env)
+            if session is not None and session.recorder is not None:
+                session.recorder.watchdog_fires += 1
             force_start = True
             if feed is not None:
                 try:
@@ -222,6 +260,8 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
                                             info["desc"], info["event"], info["money"], info["rounds_done"],
                                             info["lives"], r)
         agent.remember(obs, a, r, obs2, env.valid_mask(), float(done))
+        if session is not None:
+            session.note_step(env, obs, mask, a, reason, info)
         obs, ret, steps = obs2, ret + r, steps + 1
         if done or steps >= max_steps:
             break
@@ -236,11 +276,12 @@ def run_episode(env, agent, cfg, stop, max_steps=3000, verbose=False):
         savingnote.NOTE.say("Game over (round %d)." % env.rounds_done, "   (starting the next game)")
     d_ret, pops_report = pop_lessons(env, agent, cfg)
     ret += d_ret
-    # The weights move once the field has been read and the score is final. Nothing is learned mid-game.
-    for _ in range(int(cfg["agent"].get("episode_updates", 0))):
-        loss = agent.learn()
-        if loss is not None:
-            losses.append(loss)
+    # Standalone: the weights move once the score is final. Distributed: the replay is uploaded as it stands.
+    if session is None and not getattr(agent, "distributed", False):
+        for _ in range(int(cfg["agent"].get("episode_updates", 0))):
+            loss = agent.learn()
+            if loss is not None:
+                losses.append(loss)
     return {"steps": steps, "ret": ret, "losses": losses, "status": info["status"] if done else "truncated",
             "rounds_done": env.rounds_done, "lives": env.lives, "eps": eps, "pops": pops_report,
             "lost_to": info.get("lost_to") or [], "death_round": info.get("death_round")}
@@ -368,7 +409,13 @@ def main():
     ap.add_argument("--map", default=None, help="campaign: only work on this map slug (e.g. skull_tweak)")
     ap.add_argument("--now", action="store_true",
                     help="start training in this terminal instead of opening the control panel")
+    ap.add_argument("--distributed", action="store_true",
+                    help="play with the server-owned brain and upload finished games")
+    ap.add_argument("--standalone", action="store_true",
+                    help="train on this PC (the default), even if config or the panel asked for distributed")
     args = ap.parse_args()
+    if args.distributed or args.standalone:
+        _write_launch_mode(args.runs, args.distributed and not args.standalone)
     # Before the panel's window exists. A scaled display ignores a later call, and the
     # settings-gear click then misses.
     winutil.enable_dpi_awareness()
@@ -391,6 +438,7 @@ def run_training(stop, args=None, runs=None, config=None, sim=False, hours=0.0, 
             calib_dir=os.path.join(root, "calibration"),
             sim=sim, hours=hours, episodes=episodes, fresh=fresh, seed=seed,
             stage=None, no_curriculum=False, map=None, now=True,
+            distributed=False, standalone=False,
         )
     winutil.enable_dpi_awareness()
     base = load_config(args.config)
@@ -413,6 +461,9 @@ def run_training(stop, args=None, runs=None, config=None, sim=False, hours=0.0, 
 def _train_main(args, base, stop, presence):
     presence.set_phase("training")
     deadline = time.time() + args.hours * 3600 if args.hours else 0
+    if _distributed_requested(args, base):
+        # One map, the server's hero. The medal campaign stays a standalone job.
+        return train_session(args, base, stop, deadline, None)["code"]
     if (base.get("campaign") or {}).get("enabled") and not args.no_curriculum and not args.sim and not args.stage:
         return campaign_main(args, base, stop, deadline)
     stages = [] if args.no_curriculum else (base.get("stages") or [])
@@ -528,6 +579,9 @@ def apply_panel_commands(feed, agent, env, cfg, args, run_dir, model_path, repla
             agent.eps_origin = int(agent.episodes)
             log.info("exploration held at the start rate again from episode %d", agent.episodes)
         elif op == "reseed":
+            if getattr(agent, "distributed", False):
+                log.info("reseed ignored: the server owns this brain")
+                continue
             src = str(cmd.get("run") or brains.get_default(args.runs) or "").strip()
             if not src:
                 log.warning("reseed skipped: set a default algorithm first")
@@ -624,7 +678,13 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
     """Train one run folder (one mode) until it wins (curriculum only), the limit is hit, or something stops it.
     Returns {"code": exit code, "won": bool}."""
     run_name = cfg["run_name"] + ("_sim" if args.sim else "")
-    run_dir = os.path.join(args.runs, run_name)
+    distributed = _distributed_requested(args, cfg)
+    if distributed:
+        from btd6ai.dist.paths import local_dir, safe_id
+        map_id = safe_id((cfg.get("distributed") or {}).get("map_id") or "skull_tweak", "map id")
+        run_dir = local_dir(args.runs, map_id)
+    else:
+        run_dir = os.path.join(args.runs, run_name)
     os.makedirs(run_dir, exist_ok=True)
 
     setup_logging(run_dir)
@@ -639,7 +699,8 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             log.info("closed %d leftover saving-note window(s); the note stays in the trainer window", closed)
         winutil.focus_window()                                  # hand the keyboard back to the game
 
-    _apply_reward(os.path.dirname(os.path.abspath(__file__)), log)
+    if not distributed:
+        _apply_reward(os.path.dirname(os.path.abspath(__file__)), log)
     try:                                   # is this map on the shared spot numbering on this PC, and which spots are off here?
         from btd6ai import screenmap
         if screenmap.apply_shared_state(cfg, os.path.dirname(os.path.abspath(__file__))) and cfg.get("slot_off"):
@@ -649,10 +710,17 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
     brains.apply_settings(cfg, args.runs)
     from btd6ai.heroes import apply_hero, reconcile_trained_hero
     apply_hero(cfg, brains.read_settings(args.runs))
+    session = None
+    if distributed:
+        from btd6ai.dist.session import DistSession
+        session = DistSession(args, cfg, stop, log, run_dir)
+        session.bootstrap()
+        log.info("Distributed mode (%s). This PC will not train or overwrite a local brain. %s",
+                 session.connection, session.block_reason or "server cache is the brain")
     rng = np.random.default_rng(args.seed)
     model_path = os.path.join(run_dir, "model.npz")
     warm = False
-    if not os.path.exists(model_path) and not args.fresh and not cfg.get("seed_from"):
+    if not distributed and not os.path.exists(model_path) and not args.fresh and not cfg.get("seed_from"):
         dflt = brains.get_default(args.runs)
         src = os.path.join(args.runs, dflt) if dflt else ""
         if dflt and dflt != run_name and os.path.isfile(os.path.join(src, "model.npz")):
@@ -661,19 +729,27 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                 cfg["seed_from"] = dflt
                 log.info("No brain for this map yet. Foundation copied from runs/%s (the default algorithm). "
                          "This map keeps its own network from here on.", dflt)
-    if cfg.get("seed_from") and not os.path.exists(model_path) and not args.fresh:
+    if not distributed and cfg.get("seed_from") and not os.path.exists(model_path) and not args.fresh:
         warm = seed_run_from(os.path.join(args.runs, cfg["seed_from"] + ("_sim" if args.sim else "")), run_dir, log,
                              len(cfg["towers"]), fresh_slots=bool(cfg.get("seed_fresh_slots")))
         if warm:
             log.info("Warm start: weights + knowledge copied from runs/%s", cfg["seed_from"])
-    knowledge = Knowledge(os.path.join(run_dir, "knowledge.json"))
-    if args.fresh:
-        knowledge = Knowledge(None)
-        knowledge.path = os.path.join(run_dir, "knowledge.json")
+    if distributed:
+        kpath = session.cache.knowledge_path()
+        knowledge = Knowledge(kpath if os.path.exists(kpath) else None)
+        # Observations this game makes are not written back over the server's knowledge file.
+        knowledge.path = os.path.join(run_dir, "working_knowledge.json")
+    else:
+        knowledge = Knowledge(os.path.join(run_dir, "knowledge.json"))
+        if args.fresh:
+            knowledge = Knowledge(None)
+            knowledge.path = os.path.join(run_dir, "knowledge.json")
     try:
         env = build_env(args, cfg, knowledge, rng, stop)
     except (GameStateError, RuntimeError, ImportError) as e:
         log.error("Cannot start: %s", e)
+        if session is not None:
+            session.close()
         return {"code": 2, "won": False}
     agent = DQNAgent(env.obs_dim, env.n_actions, cfg["agent"], rng)
     if getattr(env.model, "slot_pick", False):
@@ -683,8 +759,8 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
     env.visits = agent.visits
     replay_path = os.path.join(run_dir, "replay.npz")
     csv_path = os.path.join(run_dir, "episodes.csv")
-    reseeded = brains.consume_reseed(run_dir, model_path, replay_path, env.model, args.runs, log)
-    if os.path.exists(model_path) and not args.fresh:
+    reseeded = None if distributed else brains.consume_reseed(run_dir, model_path, replay_path, env.model, args.runs, log)
+    if not distributed and os.path.exists(model_path) and not args.fresh:
         try:
             expanded = False
             with np.load(model_path) as zf:
@@ -766,7 +842,11 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
         except Exception as e:  # shape mismatch after editing the tower list, etc.
             log.error("Could not load the saved brain (%s). Use a new run_name in config.json or pass --fresh.", e)
             return {"code": 2, "won": False}
-    reconcile_trained_hero(agent, env.model, knowledge, log)
+    if distributed:
+        agent.distributed = True
+        session.attach(agent, env)
+    else:
+        reconcile_trained_hero(agent, env.model, knowledge, log)
     if args.fresh and os.path.exists(csv_path):
         os.replace(csv_path, csv_path + ".old")
 
@@ -810,8 +890,12 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
               "debug/error_*/full.png); the last line says why it stopped. Full detail is in train.log / episodes.csv.")
     root = os.path.dirname(os.path.abspath(__file__))
     # the simulator never touches a shared folder, unless a test asks for it (it would otherwise mix fake games into the real pile)
-    syncer, pool = ((None, None) if args.sim and not os.environ.get("BTD6_SIM_SHARED") else
-                    _shared_setup(cfg, agent, run_dir, root, log))
+    if distributed:
+        syncer, pool = None, None
+        log.info("Distributed mode: shared-folder import, export and the experience pool are off.")
+    else:
+        syncer, pool = ((None, None) if args.sim and not os.environ.get("BTD6_SIM_SHARED") else
+                        _shared_setup(cfg, agent, run_dir, root, log))
     if syncer is not None:
         syncer.interval_s = float((cfg.get("sync") or {}).get("interval_s", 120))
         rep0 = (_read_last_report(syncer) or {})
@@ -834,7 +918,32 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             if stop.is_set():
                 stop_reason = "stopped from the control panel"
                 break
-            _shared_tick(syncer, pool, agent, root, log, notes)
+            if not distributed:
+                _shared_tick(syncer, pool, agent, root, log, notes)
+            if session is not None:
+                session.poll(env, agent)
+                if session.killed:
+                    session.hud["task"] = "killed"
+                    session.publish_status()
+                    if stop.wait(0.5):
+                        break
+                    continue
+                if not session.ready_for_game():
+                    session.hud["task"] = session.block_reason or "waiting for a server model"
+                    session.publish_status()
+                    log.info("Not starting a game: %s", session.hud["task"])
+                    if stop.wait(2.0):
+                        break
+                    try:
+                        session.full_sync()
+                        session.attach(agent, env)
+                    except Exception as exc:
+                        log.warning("still waiting for the server (%s)", exc)
+                    continue
+                if not session.begin_game(env, agent):
+                    if stop.wait(1.0):
+                        break
+                    continue
             if deadline and time.time() > deadline:
                 log.info("Time limit reached.")
                 stop_reason = "time limit reached (%.2f h)" % args.hours
@@ -851,15 +960,23 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                 if not args.sim:
                     from btd6ai.slotscan import ensure_zone_scan
                     ensure_zone_scan(env, stop)
-                res = run_episode(env, agent, cfg, stop, verbose=not args.sim)
+                res = run_episode(env, agent, cfg, stop, verbose=not args.sim, session=session)
                 errors = 0
             except UserStop:
                 stop_reason = "stopped by user (F10)"
                 savingnote.NOTE.say("Bot stopped.")
+                try:
+                    agent.flush()
+                except Exception:
+                    pass
                 _learn_from_stopped_game(env, agent, cfg, log)
+                if session is not None and session.in_game:
+                    session.finish(env, agent, "abort")
                 break
             except GameStateError as e:
                 agent.flush()
+                if session is not None and session.in_game:
+                    session.finish(env, agent, "tracking_loss")
                 errors += 1
                 total_errors += 1
                 log.error("Lost track of the game (%d/%d): %s", errors, MAX_ERRORS_IN_A_ROW, e)
@@ -904,6 +1021,12 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
                     stop_reason = "mouse failsafe (cursor hit the top-left corner)"
                     break
                 stop_reason = "CRASH: %s: %s" % (type(e).__name__, e)
+                if session is not None and session.in_game:
+                    try:
+                        agent.flush()
+                        session.finish(env, agent, "crash")
+                    except Exception:
+                        pass
                 raise
 
             agent.episodes += 1
@@ -921,8 +1044,13 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
             writer.writerow(row)
             csv_file.flush()
             agent.flush_visits()
-            agent.save(model_path, replay_path)
-            knowledge.save()
+            if session is not None:
+                outcome = res["status"] if res["status"] in ("victory", "defeat") else "timeout"
+                session.finish(env, agent, outcome, {"rounds_done": res["rounds_done"], "ret": res["ret"]})
+                log.info("Uploaded game evidence. Weights were not saved on this PC.")
+            else:
+                agent.save(model_path, replay_path)
+                knowledge.save()
             if pool is not None:
                 try:
                     out = pool.export_game(agent, {"episode": int(agent.episodes), "rounds": int(res["rounds_done"]),
@@ -1005,8 +1133,11 @@ def train_session(args, cfg, stop, deadline, stage, completed=()):
         stop_reason = "Ctrl+C"
     finally:
         agent.flush_visits()
-        agent.save(model_path, replay_path)
-        knowledge.save()
+        if session is None:
+            agent.save(model_path, replay_path)
+            knowledge.save()
+        else:
+            session.close()
         csv_file.close()
         if not args.sim:
             winutil.keep_awake(False)

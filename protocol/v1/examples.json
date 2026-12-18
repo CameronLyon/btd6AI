@@ -1,0 +1,632 @@
+{
+  "status": "DRAFT protocol v1. Endpoint names and bodies are what the client and mock_server.py implement. Confirm before the real server freezes them.",
+  "auth": "Authorization: Bearer <trainer_token> on every call after the token exists. The token is also in the register body. Do not log it.",
+  "fingerprint": {
+    "sha256": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f",
+    "body": {
+      "protocol": "1",
+      "map_id": "skull_tweak",
+      "map_revision": 1,
+      "mode": "test",
+      "hero": "silas",
+      "towers": [
+        "dart_monkey",
+        "boomerang",
+        "bomb_shooter",
+        "tack_shooter",
+        "ice_monkey",
+        "sniper_monkey",
+        "wizard_monkey",
+        "banana_farm",
+        "glue_gunner",
+        "desperado",
+        "monkey_sub",
+        "monkey_buccaneer",
+        "monkey_ace",
+        "heli_pilot",
+        "super_monkey",
+        "ninja_monkey",
+        "alchemist",
+        "druid",
+        "mermonkey",
+        "skywarden",
+        "spike_factory",
+        "monkey_village",
+        "engineer",
+        "bloonscrapper",
+        "beast_handler",
+        "mortar",
+        "dartling",
+        "silas"
+      ],
+      "slots": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.03125,
+          0.5
+        ],
+        [
+          0.0625,
+          0.5
+        ],
+        [
+          0.09375,
+          0.5
+        ],
+        [
+          0.125,
+          0.5
+        ],
+        [
+          0.15625,
+          0.5
+        ],
+        [
+          0.1875,
+          0.5
+        ],
+        [
+          0.21875,
+          0.5
+        ],
+        [
+          0.25,
+          0.5
+        ],
+        [
+          0.28125,
+          0.5
+        ],
+        [
+          0.3125,
+          0.5
+        ],
+        [
+          0.34375,
+          0.5
+        ],
+        [
+          0.375,
+          0.5
+        ],
+        [
+          0.40625,
+          0.5
+        ],
+        [
+          0.4375,
+          0.5
+        ],
+        [
+          0.46875,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.53125,
+          0.5
+        ],
+        [
+          0.5625,
+          0.5
+        ],
+        [
+          0.59375,
+          0.5
+        ],
+        [
+          0.625,
+          0.5
+        ],
+        [
+          0.65625,
+          0.5
+        ],
+        [
+          0.6875,
+          0.5
+        ],
+        [
+          0.71875,
+          0.5
+        ],
+        [
+          0.75,
+          0.5
+        ],
+        [
+          0.78125,
+          0.5
+        ],
+        [
+          0.8125,
+          0.5
+        ],
+        [
+          0.84375,
+          0.5
+        ],
+        [
+          0.875,
+          0.5
+        ],
+        [
+          0.90625,
+          0.5
+        ],
+        [
+          0.9375,
+          0.5
+        ],
+        [
+          0.96875,
+          0.5
+        ]
+      ],
+      "obs_dim": 392,
+      "obs_schema": "7+5T+T_target+9_threat+16*13",
+      "n_actions": 1038,
+      "hidden": [
+        128,
+        128
+      ],
+      "board_slots": 16,
+      "tower_feats": 13,
+      "preprocessing": "legacy-screen-normalized-v1",
+      "gamma": 0.98,
+      "n_step": 8,
+      "scoring": {
+        "round": 1.0,
+        "perfect_round": 1.1,
+        "win": 50.0,
+        "loss": -20.0,
+        "per_life_lost": -0.1,
+        "per_life_gained": 0.1,
+        "source": "btd6ai.scoring"
+      },
+      "monkey_knowledge": false
+    },
+    "canonical": "{\"board_slots\":16,\"gamma\":0.98,\"hero\":\"silas\",\"hidden\":[128,128],\"map_id\":\"skull_tweak\",\"map_revision\":1,\"mode\":\"test\",\"monkey_knowledge\":false,\"n_actions\":1038,\"n_step\":8,\"obs_dim\":392,\"obs_schema\":\"7+5T+T_target+9_threat+16*13\",\"preprocessing\":\"legacy-screen-normalized-v1\",\"protocol\":\"1\",\"scoring\":{\"loss\":-20.0,\"per_life_gained\":0.1,\"per_life_lost\":-0.1,\"perfect_round\":1.1,\"round\":1.0,\"source\":\"btd6ai.scoring\",\"win\":50.0},\"slots\":[[0.0,0.5],[0.03125,0.5],[0.0625,0.5],[0.09375,0.5],[0.125,0.5],[0.15625,0.5],[0.1875,0.5],[0.21875,0.5],[0.25,0.5],[0.28125,0.5],[0.3125,0.5],[0.34375,0.5],[0.375,0.5],[0.40625,0.5],[0.4375,0.5],[0.46875,0.5],[0.5,0.5],[0.53125,0.5],[0.5625,0.5],[0.59375,0.5],[0.625,0.5],[0.65625,0.5],[0.6875,0.5],[0.71875,0.5],[0.75,0.5],[0.78125,0.5],[0.8125,0.5],[0.84375,0.5],[0.875,0.5],[0.90625,0.5],[0.9375,0.5],[0.96875,0.5]],\"tower_feats\":13,\"towers\":[\"dart_monkey\",\"boomerang\",\"bomb_shooter\",\"tack_shooter\",\"ice_monkey\",\"sniper_monkey\",\"wizard_monkey\",\"banana_farm\",\"glue_gunner\",\"desperado\",\"monkey_sub\",\"monkey_buccaneer\",\"monkey_ace\",\"heli_pilot\",\"super_monkey\",\"ninja_monkey\",\"alchemist\",\"druid\",\"mermonkey\",\"skywarden\",\"spike_factory\",\"monkey_village\",\"engineer\",\"bloonscrapper\",\"beast_handler\",\"mortar\",\"dartling\",\"silas\"]}"
+  },
+  "geometry": {
+    "json": {
+      "map_id": "skull_tweak",
+      "revision": 1,
+      "reference_screen": {
+        "w": 1920,
+        "h": 1080
+      },
+      "field": {
+        "left": 0,
+        "top": 0,
+        "width": 1920,
+        "height": 1080
+      },
+      "slots": [
+        {
+          "i": 0,
+          "u": 0.0,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 1,
+          "u": 0.03125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 2,
+          "u": 0.0625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 3,
+          "u": 0.09375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 4,
+          "u": 0.125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 5,
+          "u": 0.15625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 6,
+          "u": 0.1875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 7,
+          "u": 0.21875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 8,
+          "u": 0.25,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 9,
+          "u": 0.28125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 10,
+          "u": 0.3125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 11,
+          "u": 0.34375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 12,
+          "u": 0.375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 13,
+          "u": 0.40625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 14,
+          "u": 0.4375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 15,
+          "u": 0.46875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 16,
+          "u": 0.5,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 17,
+          "u": 0.53125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 18,
+          "u": 0.5625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 19,
+          "u": 0.59375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 20,
+          "u": 0.625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 21,
+          "u": 0.65625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 22,
+          "u": 0.6875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 23,
+          "u": 0.71875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 24,
+          "u": 0.75,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 25,
+          "u": 0.78125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 26,
+          "u": 0.8125,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 27,
+          "u": 0.84375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 28,
+          "u": 0.875,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 29,
+          "u": 0.90625,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 30,
+          "u": 0.9375,
+          "v": 0.5,
+          "kind": "land"
+        },
+        {
+          "i": 31,
+          "u": 0.96875,
+          "v": 0.5,
+          "kind": "land"
+        }
+      ],
+      "land": [],
+      "water": [],
+      "paths": [],
+      "obstacles": [],
+      "boundaries": [],
+      "restrictions": []
+    },
+    "sha256_of_canonical_utf8": "c66b0aa3398781bb6d75dff22cac0e620a88d83955caf2468570bf8b6ebaa39e",
+    "note": "The client stores the raw response bytes. It does not re-encode them. GET /maps/{map_id} is served even when the fingerprint query is empty. Models and knowledge require an exact fingerprint."
+  },
+  "register_request": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "trainer_token": "client-generated-secret",
+    "display_name": "desk-pc",
+    "requested_at": "2026-12-17T20:00:00Z",
+    "client_version": "2.0.0",
+    "protocol_version": "1"
+  },
+  "register_response_200": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "trainer_id": "server-uuid",
+    "display_name": "desk-pc"
+  },
+  "register_response_409": {
+    "error": "device already registered with a different token"
+  },
+  "connect_request": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "display_name": "desk-pc",
+    "requested_at": "2026-12-17T20:00:01Z",
+    "client_version": "2.0.0",
+    "protocol_version": "1",
+    "map_id": "skull_tweak",
+    "mode": "test",
+    "hero": "",
+    "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f",
+    "session_id": ""
+  },
+  "connect_response_200": {
+    "session_id": "server-session-uuid",
+    "server_time": "2026-12-17T20:00:01Z",
+    "map_id": "skull_tweak",
+    "mode": "test",
+    "hero": "silas",
+    "hero_locked": true,
+    "map_revision": 1,
+    "kill_latched": false,
+    "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f"
+  },
+  "inventory_request": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "session_id": "server-session-uuid",
+    "requested_at": "2026-12-17T20:00:02Z",
+    "maps": [
+      {
+        "map_id": "skull_tweak",
+        "games": [
+          {
+            "game_id": "game-uuid",
+            "sha256": "abc",
+            "uploaded": false
+          }
+        ],
+        "unsent_packets": [
+          {
+            "game_id": "game-uuid",
+            "sha256": "abc",
+            "bytes": 12000
+          }
+        ],
+        "legacy": {
+          "replay": {
+            "present": false
+          },
+          "knowledge": {
+            "present": false
+          },
+          "model": {
+            "sha256": "informational-only"
+          },
+          "unknown_ancestry": false
+        },
+        "model": {
+          "sha256": "informational-only",
+          "note": "client weights are never uploaded and never replace the server brain"
+        }
+      }
+    ]
+  },
+  "inventory_response_200": {
+    "upload": [
+      {
+        "map_id": "skull_tweak",
+        "game_id": "game-uuid",
+        "kind": "game"
+      }
+    ],
+    "already_stored": [],
+    "models": [
+      {
+        "map_id": "skull_tweak",
+        "model_id": "model-uuid",
+        "version": 1,
+        "sha256": "64-hex",
+        "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f",
+        "schema": "btd6ai-npz-1"
+      }
+    ],
+    "knowledge": [
+      {
+        "map_id": "skull_tweak",
+        "sha256": "64-hex",
+        "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f"
+      }
+    ],
+    "geometry": [
+      {
+        "map_id": "skull_tweak",
+        "revision": 1,
+        "sha256": "c66b0aa3398781bb6d75dff22cac0e620a88d83955caf2468570bf8b6ebaa39e",
+        "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f"
+      }
+    ]
+  },
+  "heartbeat_request": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "session_id": "server-session-uuid",
+    "requested_at": "2026-12-17T20:00:05Z",
+    "state": "in game",
+    "map_id": "skull_tweak",
+    "mode": "test",
+    "hero": "silas",
+    "round": 12,
+    "lives": 100,
+    "money": 450,
+    "task": "in game",
+    "game_id": "game-uuid",
+    "exploration": 22,
+    "active_model_id": "model-uuid",
+    "outstanding_uploads": 0,
+    "kill_latched": false,
+    "kill_reachable": true,
+    "paused": false,
+    "pending_model_id": null
+  },
+  "heartbeat_response_200": {
+    "ok": true,
+    "server_time": "2026-12-17T20:00:05Z",
+    "kill": false,
+    "pending_commands": []
+  },
+  "command": {
+    "type": "command",
+    "id": "action-uuid",
+    "action": "exploration",
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "expires_at": "2026-12-17T20:05:00Z",
+    "params": {
+      "percent": 40
+    }
+  },
+  "ack_request": {
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "session_id": "server-session-uuid",
+    "action_id": "action-uuid",
+    "result": "applied",
+    "reason": "exploration set to 40",
+    "applied_at": "2026-12-17T20:00:06Z"
+  },
+  "ack_response_200": {
+    "ok": true,
+    "id": "action-uuid",
+    "result": "applied"
+  },
+  "games_start_request": {
+    "game_id": "game-uuid",
+    "device_id": "8f1c0b2e-0000-4000-8000-000000000001",
+    "session_id": "server-session-uuid",
+    "map_id": "skull_tweak",
+    "map_revision": 1,
+    "mode": "test",
+    "hero": "silas",
+    "fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f",
+    "model_id": "model-uuid",
+    "started_at": "2026-12-17T20:00:10Z",
+    "exploration": 22
+  },
+  "games_start_response_200": {
+    "ok": true,
+    "accepted": true,
+    "game_id": "game-uuid"
+  },
+  "upload_headers": {
+    "Content-Type": "application/zip",
+    "X-Game-Id": "game-uuid",
+    "X-Map-Id": "skull_tweak",
+    "X-Sha256": "sha256-of-zip-bytes",
+    "X-Fingerprint": "4a611f42b23f0bf27021b2b5ec07c034fd13ef2ecbfda317710cf8642fc4558f"
+  },
+  "receipt_200": {
+    "game_id": "game-uuid",
+    "sha256": "sha256-of-zip-bytes",
+    "stored": true,
+    "duplicate": false,
+    "review_state": "accepted",
+    "training": "queued",
+    "reason": ""
+  },
+  "receipt_duplicate_200": {
+    "game_id": "game-uuid",
+    "sha256": "sha256-of-zip-bytes",
+    "stored": true,
+    "duplicate": true,
+    "review_state": "accepted",
+    "training": "not_promised",
+    "reason": ""
+  },
+  "conflict_409": {
+    "error": "conflict",
+    "game_id": "game-uuid",
+    "existing_sha256": "original",
+    "got_sha256": "different"
+  },
+  "hash_mismatch_422": {
+    "error": "hash mismatch",
+    "game_id": "game-uuid"
+  }
+}

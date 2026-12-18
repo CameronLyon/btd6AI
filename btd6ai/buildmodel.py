@@ -704,6 +704,8 @@ class BuildModel:
         rec["start"] = int(start)
         rec["after"] = int(after)
         self.k.open_dud[key] = rec
+        from .dist.trace import note
+        note("startup", key=key, start=int(start), after=int(after))
         return key
 
     def _pick_opening_slot(self, t, free):
@@ -823,6 +825,9 @@ class BuildModel:
             logging.getLogger("env").info("new-type trial done: %s is on the board%s", self.name(t),
                                           "" if self.trial_t is None or self.name(t) == self.name(self.trial_t) else
                                           " (it counts as well as %s: any type not bought lately does)" % self.name(self.trial_t))
+        from .dist.trace import note
+        note("place_ok", tower=self.name(t), tower_id=len(self.towers) - 1, slot=int(slot),
+             cost=int(cost), round=int(self.round_now), upgrades=list(tw.tiers))
 
     SLOT_DEAD_GAMES = 3
 
@@ -883,6 +888,8 @@ class BuildModel:
             self.k.hero_eff[key] = [round(old[0] + max(self.hero_alpha, 1.0 / n) * (share - old[0]), 4), n]
         else:
             self.k.hero_eff[key] = [round(share, 4), 1]
+        from .dist.trace import note
+        note("hero", slot=int(slot), pops=int(hero_pops), share=round(share, 4))
         return " | Silas@%d: %d pops, %.0f%% of the board's pops" % (slot, hero_pops, 100 * share)
 
     def rescan_wanted(self, scanned):
@@ -895,6 +902,8 @@ class BuildModel:
     def apply_place_fail(self, t, slot):
         self.actions_since_start += 1
         self.place_fails_phase += 1
+        from .dist.trace import note
+        note("place_fail", tower=self.name(t), slot=int(slot))
         gate = self.slot_gate[slot]
         if gate is not None:
             # A tower space whose tree may simply not have fallen yet: leave it alone for the rest of this round. Only a
@@ -1125,6 +1134,9 @@ class BuildModel:
             self.k.upg_cost[key] = int(cost)
         self.k.upg_fail.pop(key, None)
         tw.merged[p] = False         # upgrading a handler whose beast was merged away gives it a fresh beast
+        from .dist.trace import note
+        note("upgrade_ok", tower=self.name(tw.t), slot=int(tw.slot), path=int(p),
+             tier=int(tw.tiers[p]), cost=int(cost), upgrades=list(tw.tiers))
 
     # ------------------------------------------------------------------ Beast Handler merging
     def beast_power(self, tw, p):
@@ -1182,6 +1194,8 @@ class BuildModel:
                 self.k.path_closed[ck] = self.k.path_closed.get(ck, 0) + 1
                 logging.getLogger("env").info("%s on slot %d: its water path was refused with $%d in the bank - no water in range "
                                               "there, not tried again on that slot", self.name(tw.t), tw.slot, money)
+                from .dist.trace import note
+                note("upgrade_fail", tower=self.name(tw.t), slot=int(tw.slot), path=int(p), money=int(money), water=True)
                 return
         self.phase_fails += 1
         self.note_key_fail(tw, p)
@@ -1190,6 +1204,8 @@ class BuildModel:
             del self.k.upg_cost[key]       # the remembered price was wrong (misread counter) - relearn it
         cnt, mx = self.k.upg_fail.get(key, [0, 0])
         self.k.upg_fail[key] = [cnt + 1, max(mx, int(money))]
+        from .dist.trace import note
+        note("upgrade_fail", tower=self.name(tw.t), slot=int(tw.slot), path=int(p), money=int(money))
 
     # ------------------------------------------------------------------ learning from pop counters
     def zero_pop_towers(self, min_rounds=2):
@@ -1458,6 +1474,9 @@ class BuildModel:
             rec["n"] = int(rec.get("n", 0)) + 1
             book[key] = rec
             banned.append(key)
+        if banned:
+            from .dist.trace import note
+            note("ban", keys=list(banned))
         return banned
 
     def features(self, money, lives, rounds_done):

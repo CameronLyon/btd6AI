@@ -112,6 +112,8 @@ def tower_actions(model, t):
 def forget_tower(agent, model, t):
     """Zero one tower's outputs, and the optimizer's memory of them, so a newly
     equipped hero does not inherit the previous hero's scores."""
+    if getattr(agent, "distributed", False):
+        return
     cols = tower_actions(model, t)
     if not cols:
         return
@@ -139,6 +141,10 @@ def reconcile_trained_hero(agent, model, knowledge, log=None):
             name = spec["name"]
             break
     if hero_t is None:
+        return
+    if getattr(agent, "distributed", False):
+        if log is not None:
+            log.info("Distributed mode leaves the server weights alone. A local hero change does not clear them.")
         return
     prev = getattr(knowledge, "hero_trained", "")
     prev = prev if isinstance(prev, str) else ""

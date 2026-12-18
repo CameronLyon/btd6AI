@@ -1,0 +1,684 @@
+"""Mock server for the distributed trainer.
+
+This is not the real server. It speaks the draft protocol on /api/v1 so the client can be
+built and tested before the server exists. Run: python mock_server.py --port 8765
+
+POST /api/v1/admin/publish is mock-only. The real server publishes models its own way.
+"""
+import argparse
+import base64
+import json
+import os
+import socket
+import threading
+import uuid
+from datetime import datetime, timezone
+
+from btd6ai.dist.protocol import API, PROTOCOL_VERSION, sha256_bytes, utc_now
+from btd6ai.dist.ws import SocketWS, accept_value
+
+
+def _now():
+    return datetime.now(timezone.utc)
+
+
+class Store:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.trainers = {}
+        self.games = {}
+        self.published = {}
+        self.legacy = []
+        self.commands = {}
+        self.acks = []
+        self.training = []
+        self.held = []
+        self.heartbeats = {}
+        self.fail_next = None
+        self.lie_sha = False
+        self.lie_receipt = False
+        self.geometry_as_json = False
+        self.last_upload_headers = {}
+        self.seen_names = []
+        self.calls = []
+        self.require_approval = False
+        self.approved = set()
+        self.revoked = set()
+        self.stale_once = False
+        self.register_error = None
+        self.connect_error = None
+        self.omit_session = False
+
+    def publish(self, body, model_bytes):
+        key = (body["map_id"], body["fingerprint"])
+        current = self.published.get(key)
+        version = int(body.get("version") or ((current["version"] + 1) if current else 1))
+        record = {
+            "map_id": body["map_id"],
+            "fingerprint": body["fingerprint"],
+            "hero": body.get("hero") or "silas",
+            "mode": body.get("mode") or "test",
+            "revision": int(body.get("revision") or 1),
+            "model_id": body.get("model_id") or str(uuid.uuid4()),
+            "version": version,
+            "model": model_bytes,
+            "model_sha256": sha256_bytes(model_bytes),
+            "knowledge": json.dumps(body.get("knowledge") or {}, sort_keys=True).encode("utf-8"),
+            "geometry": json.dumps(body.get("geometry") or {}, sort_keys=True).encode("utf-8"),
+        }
+        record["knowledge_sha256"] = sha256_bytes(record["knowledge"])
+        record["geometry_sha256"] = sha256_bytes(record["geometry"])
+        self.published[key] = record
+        return record
+
+
+def _status_line(code):
+    text = {200: "OK", 201: "Created", 400: "Bad Request", 401: "Unauthorized",
+            403: "Forbidden", 404: "Not Found", 409: "Conflict", 422: "Unprocessable Entity",
+            429: "Too Many Requests", 500: "Server Error"}.get(code, "OK")
+    return "HTTP/1.1 %d %s" % (code, text)
+
+
+def _send(conn, code, body, content_type="application/json; charset=utf-8", extra=None):
+    if isinstance(body, (dict, list)):
+        raw = json.dumps(body).encode("utf-8")
+    elif isinstance(body, str):
+        raw = body.encode("utf-8")
+    else:
+        raw = body or b""
+    headers = [_status_line(code), "Content-Type: " + content_type, "Content-Length: %d" % len(raw), "Connection: close"]
+    for key, value in (extra or {}).items():
+        headers.append("%s: %s" % (key, value))
+    conn.sendall(("\r\n".join(headers) + "\r\n\r\n").encode("iso-8859-1") + raw)
+
+
+def _read_http(conn):
+    data = b""
+    while b"\r\n\r\n" not in data:
+        chunk = conn.recv(65536)
+        if not chunk:
+            return None
+        data += chunk
+        if len(data) > 64 * 1024 * 1024:
+            return None
+    head, rest = data.split(b"\r\n\r\n", 1)
+    lines = head.decode("iso-8859-1", "replace").split("\r\n")
+    method, target, _proto = lines[0].split(" ", 2)
+    headers = {}
+    for line in lines[1:]:
+        if ":" in line:
+            key, value = line.split(":", 1)
+            headers[key.strip().lower()] = value.strip()
+    length = int(headers.get("content-length") or 0)
+    while len(rest) < length:
+        chunk = conn.recv(min(1024 * 1024, length - len(rest)))
+        if not chunk:
+            break
+        rest += chunk
+    path, _, query = target.partition("?")
+    qs = {}
+    if query:
+        for part in query.split("&"):
+            if not part:
+                continue
+            k, _, v = part.partition("=")
+            qs[k] = v
+    body = rest[:length]
+    return {"method": method, "path": path, "query": qs, "headers": headers, "body": body, "rest": rest[length:]}
+
+
+def _json_body(req):
+    if not req["body"]:
+        return {}
+    try:
+        data = json.loads(req["body"].decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _auth_device(store, req):
+    """Bearer token identifies the device. The token itself is never written to a log."""
+    header = req["headers"].get("authorization", "")
+    token = header[7:].strip() if header.lower().startswith("bearer ") else ""
+    if not token:
+        return None
+    body = {}
+    if req["body"][:1] == b"{":
+        try:
+            body = json.loads(req["body"].decode("utf-8"))
+        except (UnicodeDecodeError, ValueError):
+            body = {}
+    device = str((body or {}).get("device_id") or req["headers"].get("x-device-id") or "")
+    with store.lock:
+        if device:
+            trainer = store.trainers.get(device)
+            if trainer is None or trainer["token"] != token:
+                return None
+            return trainer
+        for trainer in store.trainers.values():
+            if trainer["token"] == token:
+                return trainer
+    return None
+
+
+class MockServer:
+    def __init__(self, host="127.0.0.1", port=8765):
+        self.host = host
+        self.store = Store()
+        self._sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        self._sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        self._sock.bind((host, int(port)))
+        self.port = self._sock.getsockname()[1]
+        self._stop = threading.Event()
+        self._thread = None
+
+    def start(self):
+        self._sock.listen(32)
+        self._thread = threading.Thread(target=self._accept, name="btd6-mock", daemon=True)
+        self._thread.start()
+        return self
+
+    def stop(self):
+        self._stop.set()
+        try:
+            self._sock.close()
+        except OSError:
+            pass
+
+    def url(self):
+        return "http://%s:%d" % (self.host if self.host != "0.0.0.0" else "127.0.0.1", self.port)
+
+    def _accept(self):
+        while not self._stop.is_set():
+            try:
+                conn, _addr = self._sock.accept()
+            except OSError:
+                return
+            threading.Thread(target=self._handle, args=(conn,), daemon=True).start()
+
+    def _handle(self, conn):
+        try:
+            req = _read_http(conn)
+            if req is None:
+                return
+            upgrade = req["headers"].get("upgrade", "").lower()
+            if upgrade == "websocket" and req["path"] == API + "/live":
+                self._websocket(conn, req)
+                return
+            self._route(conn, req)
+        except Exception:
+            try:
+                _send(conn, 500, {"error": "mock failure"})
+            except OSError:
+                pass
+        finally:
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+    def _maybe_fail(self, conn):
+        with self.store.lock:
+            spec = self.store.fail_next
+            self.store.fail_next = None
+        if not spec:
+            return False
+        extra = {}
+        if spec.get("retry_after") is not None:
+            extra["Retry-After"] = str(spec["retry_after"])
+        _send(conn, int(spec.get("status") or 500), {"error": spec.get("error") or "forced"}, extra=extra)
+        return True
+
+    def _route(self, conn, req):
+        path = req["path"]
+        method = req["method"]
+        with self.store.lock:
+            self.store.calls.append((method, path))
+        if self._maybe_fail(conn):
+            return
+        if method == "GET" and path == API + "/health":
+            _send(conn, 200, {"ok": True, "protocol_version": PROTOCOL_VERSION, "time": utc_now()})
+            return
+        if method == "POST" and path == API + "/trainers/register":
+            self._register(conn, req)
+            return
+        if method == "POST" and path == API + "/admin/publish":
+            self._admin_publish(conn, req)
+            return
+        if method == "POST" and path == API + "/admin/command":
+            self._admin_command(conn, req)
+            return
+        trainer = None
+        if path != API + "/health":
+            header = req["headers"].get("authorization", "")
+            token = header[7:].strip() if header.lower().startswith("bearer ") else ""
+            with self.store.lock:
+                revoked = bool(token) and token in self.store.revoked
+            if revoked:
+                _send(conn, 401, {"error": "token revoked"})
+                return
+            trainer = _auth_device(self.store, req)
+            if path.startswith(API + "/trainers/register"):
+                trainer = trainer
+            if trainer is None and path != API + "/trainers/register":
+                _send(conn, 401, {"error": "bad credentials"})
+                return
+            with self.store.lock:
+                waiting = bool(trainer) and self.store.require_approval and trainer["device_id"] not in self.store.approved
+            if waiting:
+                _send(conn, 403, {"error": "awaiting approval"})
+                return
+        if method == "POST" and path == API + "/trainers/connect":
+            self._connect(conn, req, trainer)
+            return
+        if method == "POST" and path == API + "/trainers/heartbeat":
+            self._heartbeat(conn, req, trainer)
+            return
+        if method == "POST" and path == API + "/trainers/disconnect":
+            _send(conn, 200, {"ok": True})
+            return
+        if method == "POST" and path == API + "/sync/inventory":
+            self._inventory(conn, req, trainer)
+            return
+        if method == "POST" and path == API + "/sync/import":
+            self._import(conn, req, trainer)
+            return
+        if method == "GET" and path.startswith(API + "/models/") and path.endswith("/knowledge"):
+            model_id = path[len(API + "/models/"):-len("/knowledge")]
+            self._model_knowledge(conn, req, model_id)
+            return
+        if method == "GET" and path.startswith(API + "/models/"):
+            self._model(conn, req, path[len(API + "/models/"):])
+            return
+        if method == "GET" and path == API + "/knowledge/latest":
+            self._artifact(conn, req, "knowledge")
+            return
+        if method == "GET" and path.startswith(API + "/maps/"):
+            self._artifact(conn, req, "geometry", path[len(API + "/maps/"):])
+            return
+        if method == "POST" and path == API + "/games/start":
+            _send(conn, 200, {"ok": True, "accepted": True, "game_id": (_json_body(req) or {}).get("game_id")})
+            return
+        if method == "POST" and path == API + "/games/upload":
+            self._upload(conn, req, trainer)
+            return
+        if method == "GET" and path.startswith(API + "/games/") and path.endswith("/status"):
+            game_id = path[len(API + "/games/"):-len("/status")]
+            self._game_status(conn, req, game_id)
+            return
+        if method == "POST" and path.startswith(API + "/commands/") and path.endswith("/ack"):
+            action_id = path[len(API + "/commands/"):-len("/ack")]
+            body = _json_body(req) or {}
+            with self.store.lock:
+                self.store.acks.append({"id": action_id, **body})
+                queued = self.store.commands.get(trainer["device_id"], [])
+                self.store.commands[trainer["device_id"]] = [c for c in queued if str(c.get("id")) != action_id]
+            _send(conn, 200, {"ok": True, "id": action_id, "result": body.get("result")})
+            return
+        _send(conn, 404, {"error": "not found", "path": path})
+
+    def _register(self, conn, req):
+        body = _json_body(req)
+        if not body or not body.get("device_id") or not body.get("trainer_token"):
+            _send(conn, 400, {"error": "device_id and trainer_token are required"})
+            return
+        device = str(body["device_id"])
+        token = str(body["trainer_token"])
+        name = str(body.get("display_name") or "")
+        with self.store.lock:
+            spec = dict(self.store.register_error) if self.store.register_error else None
+            revoked = token in self.store.revoked
+        if revoked:
+            _send(conn, 401, {"error": "token revoked"})
+            return
+        if spec:
+            _send(conn, int(spec.get("status") or 400), {"error": spec.get("error") or "rejected"})
+            return
+        with self.store.lock:
+            self.store.seen_names.append(name)
+            current = self.store.trainers.get(device)
+            if current is None:
+                current = {"device_id": device, "token": token, "display_name": name,
+                           "trainer_id": str(uuid.uuid4()), "session_id": ""}
+                self.store.trainers[device] = current
+            elif current["token"] != token:
+                _send(conn, 409, {"error": "device already registered with a different token"})
+                return
+            else:
+                current["display_name"] = name or current["display_name"]
+            public = {"device_id": device, "trainer_id": current["trainer_id"], "display_name": current["display_name"]}
+            waiting = self.store.require_approval and device not in self.store.approved
+        # The token is not echoed. Approval keeps this same device id and token.
+        if waiting:
+            _send(conn, 403, {"error": "awaiting approval"})
+            return
+        _send(conn, 200, public)
+
+    def _connect(self, conn, req, trainer):
+        body = _json_body(req) or {}
+        with self.store.lock:
+            spec = dict(self.store.connect_error) if self.store.connect_error else None
+        if spec:
+            _send(conn, int(spec.get("status") or 409), {"error": spec.get("error") or "rejected"})
+            return
+        if self.store.omit_session:
+            _send(conn, 200, {"hero": body.get("hero") or "", "map_revision": 1})
+            return
+        published = self._match(body.get("map_id"), "")
+        session_id = str(uuid.uuid4())
+        with self.store.lock:
+            trainer["session_id"] = session_id
+        hero = (published or {}).get("hero") or body.get("hero") or ""
+        _send(conn, 200, {
+            "session_id": session_id,
+            "server_time": utc_now(),
+            "map_id": body.get("map_id"),
+            "mode": (published or {}).get("mode") or body.get("mode") or "test",
+            "hero": hero,
+            "hero_locked": bool(hero),
+            "map_revision": (published or {}).get("revision") or 0,
+            "kill_latched": False,
+            "fingerprint": body.get("fingerprint"),
+        })
+
+    def _match(self, map_id, fingerprint):
+        """An exact fingerprint selects one brain. An empty fingerprint means the latest publish for the map."""
+        with self.store.lock:
+            if fingerprint:
+                return self.store.published.get((map_id, fingerprint))
+            rows = [row for (mid, _fp), row in self.store.published.items() if mid == map_id]
+        if not rows:
+            return None
+        return sorted(rows, key=lambda row: int(row["version"]))[-1]
+
+    def _heartbeat(self, conn, req, trainer):
+        body = _json_body(req) or {}
+        with self.store.lock:
+            stale = bool(self.store.stale_once)
+            if stale:
+                self.store.stale_once = False
+        if stale:
+            _send(conn, 401, {"error": "stale session"})
+            return
+        with self.store.lock:
+            self.store.heartbeats[trainer["device_id"]] = {"at": utc_now(), "body": {k: v for k, v in body.items() if k != "trainer_token"}}
+            pending = list(self.store.commands.get(trainer["device_id"]) or [])
+        _send(conn, 200, {"ok": True, "server_time": utc_now(), "kill": False, "pending_commands": pending})
+
+    def _inventory(self, conn, req, trainer):
+        body = _json_body(req) or {}
+        upload = []
+        models = []
+        knowledge = []
+        geometry = []
+        with self.store.lock:
+            known = {}
+            for (map_id, gid), row in self.store.games.items():
+                known.setdefault(map_id, {})[gid] = row
+            published = list(self.store.published.values())
+            have_legacy = {(row.get("map_id"), row.get("kind"), row.get("sha256")) for row in self.store.legacy}
+        already = []
+        for item in body.get("maps") or []:
+            map_id = item.get("map_id")
+            for game in item.get("games") or []:
+                gid = game.get("game_id")
+                digest = game.get("sha256")
+                have = known.get(map_id, {}).get(gid)
+                if have is not None:
+                    already.append({
+                        "map_id": map_id, "game_id": gid, "sha256": have["sha256"],
+                        "review_state": have["review_state"], "stored": True, "durable": True,
+                        "duplicate": True, "training": "not_promised",
+                    })
+                elif not game.get("uploaded"):
+                    upload.append({"map_id": map_id, "game_id": gid, "kind": "game"})
+            for label, kind in (("replay", "legacy_replay"), ("knowledge", "legacy_knowledge")):
+                legacy = (item.get("legacy") or {}).get(label) or {}
+                if not legacy.get("present"):
+                    continue
+                mark = (map_id, kind, legacy.get("sha256"))
+                if mark in have_legacy:
+                    continue
+                run = ""
+                label_path = legacy.get("path_label") or ""
+                parts = label_path.split("/")
+                if len(parts) >= 2:
+                    run = parts[1]
+                upload.append({"map_id": map_id, "kind": kind, "sha256": legacy.get("sha256"),
+                               "run": run,
+                               "unknown_ancestry": bool((item.get("legacy") or {}).get("unknown_ancestry"))})
+        for row in published:
+            models.append({"map_id": row["map_id"], "model_id": row["model_id"], "version": row["version"],
+                           "sha256": row["model_sha256"], "fingerprint": row["fingerprint"], "schema": "btd6ai-npz-1"})
+            knowledge.append({"map_id": row["map_id"], "sha256": row["knowledge_sha256"], "fingerprint": row["fingerprint"]})
+            geometry.append({"map_id": row["map_id"], "revision": row["revision"], "sha256": row["geometry_sha256"],
+                             "fingerprint": row["fingerprint"]})
+        _send(conn, 200, {"upload": upload, "models": models, "knowledge": knowledge, "geometry": geometry,
+                          "already_stored": already, "conflicts": []})
+
+    def _import(self, conn, req, trainer):
+        digest = req["headers"].get("x-sha256", "")
+        got = sha256_bytes(req["body"])
+        if digest and got != digest:
+            _send(conn, 422, {"error": "hash mismatch"})
+            return
+        with self.store.lock:
+            self.store.legacy.append({
+                "kind": req["headers"].get("x-kind"),
+                "map_id": req["headers"].get("x-map-id"),
+                "sha256": got,
+                "bytes": len(req["body"]),
+                "unknown_ancestry": req["headers"].get("x-unknown-ancestry") == "1",
+            })
+        _send(conn, 200, {
+            "stored": True, "durable": True, "duplicate": False, "sha256": got,
+            "review_state": "held", "training": "not_promised",
+        })
+
+    def _published_for(self, req, map_hint=""):
+        fingerprint = req["query"].get("fingerprint", "")
+        map_id = req["query"].get("map_id", "") or map_hint
+        row = self._match(map_id, fingerprint)
+        if row is None:
+            return None
+        if fingerprint and row["fingerprint"] != fingerprint:
+            return None
+        return row
+
+    def _model_knowledge(self, conn, req, model_id):
+        row = self._published_for(req)
+        if row is None or (model_id and model_id not in ("latest", "") and model_id != row["model_id"]):
+            _send(conn, 404, {"error": "no knowledge"})
+            return
+        self._artifact(conn, req, "knowledge")
+
+    def _model(self, conn, req, model_id):
+        row = self._published_for(req)
+        if row is None or (model_id not in ("latest", "") and model_id != row["model_id"]):
+            _send(conn, 404, {"error": "no compatible model"})
+            return
+        digest = row["model_sha256"]
+        with self.store.lock:
+            if self.store.lie_sha:
+                digest = "0" * 64
+                self.store.lie_sha = False
+        _send(conn, 200, row["model"], content_type="application/octet-stream", extra={
+            "X-Sha256": digest,
+            "X-Model-Id": row["model_id"],
+            "X-Version": str(row["version"]),
+        })
+
+    def _artifact(self, conn, req, kind, map_hint=""):
+        if kind == "geometry":
+            # Slot order is an input to the fingerprint, so this file is served before the fingerprint matches.
+            row = self._match(map_hint or req["query"].get("map_id", ""), "")
+        else:
+            row = self._published_for(req, map_hint)
+        if row is None:
+            _send(conn, 404, {"error": "no %s" % kind})
+            return
+        blob = row["knowledge"] if kind == "knowledge" else row["geometry"]
+        digest = row["knowledge_sha256"] if kind == "knowledge" else row["geometry_sha256"]
+        ctype = "application/octet-stream"
+        if kind == "geometry" and self.store.geometry_as_json:
+            ctype = "application/json"
+        _send(conn, 200, blob, content_type=ctype, extra={"X-Sha256": digest, "X-Revision": str(row["revision"]), "X-Model-ID": row["model_id"]})
+
+    def _upload(self, conn, req, trainer):
+        game_id = req["headers"].get("x-game-id", "")
+        map_id = req["headers"].get("x-map-id", "")
+        digest = req["headers"].get("x-sha256", "")
+        got = sha256_bytes(req["body"])
+        with self.store.lock:
+            self.store.last_upload_headers = dict(req["headers"])
+        if not game_id or not map_id:
+            _send(conn, 400, {"error": "game id and map id are required"})
+            return
+        if digest and got != digest:
+            _send(conn, 422, {"error": "hash mismatch", "game_id": game_id})
+            return
+        review, training = self._review(req["body"])
+        with self.store.lock:
+            key = (map_id, game_id)
+            existing = self.store.games.get(key)
+            if existing is not None and existing["sha256"] != got:
+                _send(conn, 409, {"error": "conflict", "game_id": game_id,
+                                  "existing_sha256": existing["sha256"], "got_sha256": got})
+                return
+            duplicate = existing is not None
+            if not duplicate:
+                self.store.games[key] = {"game_id": game_id, "map_id": map_id, "sha256": got,
+                                         "review_state": review, "blob": req["body"], "trainer": trainer["device_id"]}
+                if review == "accepted":
+                    self.store.training.append(game_id)
+                else:
+                    self.store.held.append(game_id)
+            else:
+                review = existing["review_state"]
+            lie = self.store.lie_receipt
+            self.store.lie_receipt = False
+        _send(conn, 200 if duplicate else 201, {
+            "game_id": game_id,
+            "map_id": map_id,
+            "sha256": ("0" * 64) if lie else got,
+            "stored": True,
+            "durable": True,
+            "duplicate": duplicate,
+            "review_state": review,
+            "training": "queued" if review == "accepted" and not duplicate and not lie else "not_promised",
+            "reason": "" if review == "accepted" else "held for review",
+            "state": "queued" if review == "accepted" and not duplicate else review,
+            "published": None,
+        })
+
+    def _review(self, blob):
+        flags = []
+        try:
+            import io
+            import zipfile
+            with zipfile.ZipFile(io.BytesIO(blob)) as zf:
+                diag = json.loads(zf.read("diagnostics.json").decode("utf-8"))
+                flags = list(diag.get("flags") or [])
+        except Exception:
+            flags = ["unreadable"]
+        if "low_ocr_confidence" in flags or "repeated_observation_hash" in flags or "unreadable" in flags:
+            return "held", "blocked"
+        return "accepted", "queued"
+
+    def _game_status(self, conn, req, game_id):
+        with self.store.lock:
+            rows = [row for (_m, gid), row in self.store.games.items() if gid == game_id]
+        if not rows:
+            _send(conn, 404, {"error": "unknown game"})
+            return
+        row = rows[0]
+        _send(conn, 200, {
+            "game_id": game_id, "map_id": row["map_id"], "sha256": row["sha256"],
+            "review_state": row["review_state"], "stored": True, "durable": True, "duplicate": True,
+            "training": "not_promised",
+            "state": "queued" if row["review_state"] == "accepted" else row["review_state"],
+        })
+
+    def _admin_publish(self, conn, req):
+        body = _json_body(req)
+        if not body or not body.get("map_id") or not body.get("fingerprint") or not body.get("model_b64"):
+            _send(conn, 400, {"error": "map_id, fingerprint and model_b64 are required"})
+            return
+        try:
+            raw = base64.b64decode(body["model_b64"])
+        except (ValueError, TypeError):
+            _send(conn, 400, {"error": "model_b64"})
+            return
+        with self.store.lock:
+            row = self.store.publish(body, raw)
+        _send(conn, 200, {"model_id": row["model_id"], "version": row["version"], "sha256": row["model_sha256"]})
+
+    def _admin_command(self, conn, req):
+        body = _json_body(req) or {}
+        device = str(body.get("device_id") or "")
+        cmd = body.get("command") or {}
+        if not device or not cmd.get("id"):
+            _send(conn, 400, {"error": "device_id and command.id are required"})
+            return
+        with self.store.lock:
+            self.store.commands.setdefault(device, []).append(cmd)
+        _send(conn, 200, {"queued": True})
+
+    def _websocket(self, conn, req):
+        key = req["headers"].get("sec-websocket-key", "")
+        if not key:
+            _send(conn, 400, {"error": "missing websocket key"})
+            return
+        accept = accept_value(key)
+        response = (
+            "HTTP/1.1 101 Switching Protocols\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            "Sec-WebSocket-Accept: %s\r\n"
+            "\r\n"
+        ) % accept
+        conn.sendall(response.encode("ascii"))
+        # Bytes already read past the headers belong to the first frames.
+        ws = SocketWS(conn, mask_send=False)
+        device = ""
+        try:
+            hello = ws.recv_text(timeout=5)
+            if hello:
+                msg = json.loads(hello)
+                device = str(msg.get("device_id") or "")
+                token = str(msg.get("trainer_token") or "")
+                trainer = self.store.trainers.get(device)
+                if trainer is None or trainer["token"] != token:
+                    ws.send_text(json.dumps({"type": "error", "error": "bad credentials"}))
+                    return
+            while not self._stop.is_set():
+                with self.store.lock:
+                    queued = list(self.store.commands.get(device) or [])
+                if queued:
+                    ws.send_text(json.dumps({"type": "commands", "commands": queued}))
+                try:
+                    incoming = ws.recv_text(timeout=1.0)
+                except (socket.timeout, TimeoutError):
+                    continue
+                if incoming is None:
+                    return
+        except Exception:
+            return
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Mock BTD6 distributed server")
+    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    server = MockServer(args.host, args.port).start()
+    print("mock server on %s:%d  (protocol %s)" % (args.host, server.port, PROTOCOL_VERSION))
+    try:
+        threading.Event().wait()
+    except KeyboardInterrupt:
+        server.stop()
+
+
+if __name__ == "__main__":
+    main()

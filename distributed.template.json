@@ -1,0 +1,21 @@
+{
+  "_notes": [
+    "Copy the distributed object into config.json, or leave it out and the defaults in btd6ai/config.py apply.",
+    "enabled false keeps this PC training its own brain. The panel checkbox and 00_btd6_distributed.bat turn the mode on for the next Start.",
+    "base_url is the trainer server on the private Tailscale network. The mock server listens on port 8765.",
+    "hero is left empty so the server's published hero is the one that is played. A name here is only a hint until connect returns.",
+    "allow_offline_cache lets a PC that already verified a server model keep playing if the link drops. A first-time PC with no cache waits.",
+    "Identity (device UUID and trainer token) is created under runs/_distributed/identity.json and is not in this file. Do not commit that folder."
+  ],
+  "distributed": {
+    "enabled": false,
+    "base_url": "http://100.116.78.100:8765",
+    "map_id": "skull_tweak",
+    "mode": "test",
+    "hero": "",
+    "display_name": "",
+    "allow_offline_cache": true,
+    "heartbeat_s": 5,
+    "background": true
+  }
+}

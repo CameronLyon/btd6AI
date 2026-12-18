@@ -771,6 +771,9 @@ class RealEnv(BaseEnv):
         n_off = len(offsets)
         for n, (x, y, dx, dy) in enumerate(planned):
             ok, after, spent = self._place_try(hotkey, x, y, expect_cost, allow_free)
+            from .dist.trace import note
+            note("place_attempt", slot=int(slot), intended=[int(x0), int(y0)], actual=[int(x), int(y)],
+                 ok=bool(ok), price=int(spent))
             if ok:
                 if n < n_off and (dx, dy) != (0, 0):
                     self.model.k.space_off[str(slot)] = [dx, dy]

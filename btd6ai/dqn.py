@@ -128,7 +128,11 @@ class DQNAgent:
     # ---------------------------------------------------------------- acting
     def epsilon(self):
         """High for `eps_hold_episodes` games, then a straight ease-down to `eps_end` over `eps_decay_episodes` games.
-        Counted from `eps_origin`, so loading another map's brain can start the schedule over without wiping the game log."""
+        Counted from `eps_origin`, so loading another map's brain can start the schedule over without wiping the game log.
+        A distributed trainer can pin one percentage. That replaces the schedule until the next pin."""
+        over = getattr(self, "explore_override", None)
+        if over is not None:
+            return min(1.0, max(0.0, float(over)))
         c = self.cfg
         seen = max(0, int(self.episodes) - int(getattr(self, "eps_origin", 0) or 0))
         hold = int(c.get("eps_hold_episodes", 0) or 0)
@@ -257,6 +261,8 @@ class DQNAgent:
         """Lower the stored value of action `a` at once by `amount`: the output bias of the online and the target network. The
         gradient of a single punished transition moves one slot's value only a little per replay, so a dud ('buy tower t on slot s'
         and it popped nothing) is also written straight into that one value; later play corrects it if it was wrong."""
+        if getattr(self, "distributed", False):
+            return False
         if amount <= 0 or not (0 <= a < self.n_actions):
             return False
         self.net.b[-1][a] -= amount
@@ -291,6 +297,9 @@ class DQNAgent:
             self._emit()
 
     def learn(self):
+        # Distributed mode keeps the replay and the rewards, and leaves the weights where the server put them.
+        if getattr(self, "distributed", False):
+            return None
         c = self.cfg
         if self.replay.n < max(c["batch"], c["learn_start"]):
             return None
@@ -325,6 +334,10 @@ class DQNAgent:
 
     # ---------------------------------------------------------------- persistence
     def save(self, model_path, replay_path):
+        if getattr(self, "distributed", False):
+            # The server file and the standalone checkpoint stay as they were. This game's transitions
+            # leave in the upload archive, not by rewriting either brain.
+            return False
         d = {"episodes": self.episodes, "updates": self.updates, "env_steps": self.env_steps,
              "adam_t": self.opt.t, "eps_origin": int(getattr(self, "eps_origin", 0) or 0)}
         for i, p in enumerate(self.net.params()):
@@ -357,6 +370,31 @@ class DQNAgent:
         self.eps_origin = int(z["eps_origin"]) if "eps_origin" in z.files else 0
         if replay_path and os.path.exists(replay_path):
             self.replay.load(replay_path)
+
+    def install_published(self, model_path):
+        """Copy a server weight file into memory. Does not write the file back and does not resume its optimizer."""
+        z = np.load(model_path)
+        try:
+            for i, p in enumerate(self.net.params()):
+                key = "net%d" % i
+                if key not in z.files:
+                    raise ValueError("published model is missing %s" % key)
+                if tuple(z[key].shape) != tuple(p.shape):
+                    raise ValueError("published %s is %s, this brain is %s" % (key, z[key].shape, p.shape))
+                p[...] = z[key]
+            if "tgt0" in z.files:
+                for i, p in enumerate(self.target.params()):
+                    key = "tgt%d" % i
+                    if tuple(z[key].shape) != tuple(p.shape):
+                        raise ValueError("published target %s does not match" % key)
+                    p[...] = z[key]
+            else:
+                self.target.copy_from(self.net)
+        finally:
+            z.close()
+        self.opt = Adam(self.net.params(), self.cfg["lr"])
+        self.distributed = True
+        return True
 
 
 def _obs_core_len(n_in, n_out):

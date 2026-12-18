@@ -182,6 +182,19 @@ DEFAULT_CONFIG = {
         "big_min_room": 8,             # towers marked "big" (Heli, Ace, Super, Banana Farm) need this many of the 8 cells around a slot free
         "neighbor_px": 95,             # a failed placement this close to another tower is not blamed on the spot
     },
+    # Server-owned brain. Off by default, so a normal launch keeps training on this PC.
+    # The template with every field explained is distributed.template.json.
+    "distributed": {
+        "enabled": False,
+        "base_url": "http://127.0.0.1:8765",
+        "map_id": "skull_tweak",
+        "mode": "test",
+        "hero": "",
+        "display_name": "",
+        "allow_offline_cache": True,
+        "heartbeat_s": 5,
+        "background": True,
+    },
     "agent": {
         "hidden": [128, 128], "lr": 5e-4, "gamma": 0.98, "batch": 64, "tau": 0.01,
         "replay_size": 50000, "learn_start": 300, "updates_per_step": 4, "episode_updates": 200,

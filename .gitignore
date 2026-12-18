@@ -3,4 +3,5 @@ __pycache__/
 *.pyc
 discord_bot.json
 runs/_ui/
+runs/_distributed/
 debug/

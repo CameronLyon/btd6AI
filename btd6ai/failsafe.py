@@ -79,6 +79,7 @@ class Watchdog:
         self.fired = 0                     # how many actions were given up on, since the program started
         self.last_why = ""                 # "timeout" or "skip": what gave the last action up
         self.runs_dir = ""                 # where the skip button's flag file is looked for ("" = no button)
+        self.hold_automation = False       # pause or kill latch: the watchdog must not start the round on its own
 
     # -- the training thread --------------------------------------------------------------------------------------
     def arm(self, label):
@@ -116,6 +117,9 @@ class Watchdog:
                 log.error("failsafe check failed: %r", exc)
 
     def _check(self):
+        # A pause or a kill latch owns the trainer. Timing out, or the skip flag, must not push a round through it.
+        if self.hold_automation:
+            return
         skip_ts = self._take_skip()
         with self._lock:
             now = time.time()

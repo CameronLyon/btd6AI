@@ -1,0 +1,51 @@
+{
+  "schema": "btd6ai.gamezip.v1",
+  "files": {
+    "actions.jsonl": {
+      "sha256": "84e565a30726aafc1dedb7a71488b988eec00a76c4a8c5d2da88f9ceacf6875b",
+      "bytes": 8
+    },
+    "diagnostics.json": {
+      "sha256": "e0189800ad3b1e39d04e2eeeabc8dbd4c9c00a36d7c95dbdfdbe679ca9950787",
+      "bytes": 13
+    },
+    "knowledge_delta.json": {
+      "sha256": "3b40a425f78efa80d125d74c214b044923ab0745afd7dfd637fd5494d362343e",
+      "bytes": 12
+    },
+    "metadata.json": {
+      "sha256": "8a5f816ee30928638b1f0b2585f0fac397ce84409a9bfeda1ba05e2484c31961",
+      "bytes": 151
+    },
+    "pops.jsonl": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "replay.npz": {
+      "sha256": "cac1fd49c150abba9d750d53af7a348f2ff8b9e62113578ce1a1b912d74d0e1a",
+      "bytes": 2182
+    },
+    "result.json": {
+      "sha256": "b7b4d6a4bca9568ef5ad626810d3ffcbaeb36f5edc9fe32d8eaffcdc75962fa0",
+      "bytes": 35
+    },
+    "rewards.json": {
+      "sha256": "4dfdf4c2e8f3f3c86a3ca3c75648d3ce52c2f43b9cda2a72ff2fc563c3825886",
+      "bytes": 13
+    },
+    "towers.json": {
+      "sha256": "d6053dda260da778dcad98434c1a672afd317805d1079b735aa87943b454e6cf",
+      "bytes": 14
+    }
+  },
+  "game_id": "g",
+  "trainer_id": "t",
+  "device_id": "d",
+  "map_id": "skull_tweak",
+  "map_revision": 1,
+  "fingerprint": "f",
+  "mode": "test",
+  "hero": "silas",
+  "model_id": "m",
+  "replay_partial": false
+}
